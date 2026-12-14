@@ -1,3 +1,4 @@
+const { authHeaders, tokenDeCookie } = require("./helpers/auth-fixtures.cjs");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
@@ -25,7 +26,7 @@ test("Reservas: concurrencia, snapshots, acceso privado recuperable y permisos",
   async function req(label,method,path,body,options={}){
     const r=await fetch(baseUrl+path,{method,headers:{
       ...(body===undefined?{}:{"Content-Type":"application/json"}),
-      ...(options.admin?{Authorization:"Bearer "+tokenAdmin}:options.jwt?{Authorization:"Bearer "+options.jwt}:{}),
+      ...authHeaders(options.admin ? tokenAdmin : options.jwt),
       ...(options.key?{"Idempotency-Key":options.key}:{}),...(options.access?{"X-Appointment-Token":options.access}:{})
     },body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
     const text=await r.text(), data=text?(r.headers.get("content-type")?.includes("application/json")?JSON.parse(text):null):null;

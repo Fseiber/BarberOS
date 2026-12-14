@@ -73,7 +73,7 @@ test("Errores de la API: ocupado, catálogo, combo, sesión y permisos", () => {
   assert.match(interpretarErrorTurno(e(403, "SIN_PERMISOS")).mensaje, /permisos/u);
 });
 
-test("POST /api/appointments con Bearer e Idempotency-Key (solo simulación)", async (t) => {
+test("POST /api/appointments con cookie e Idempotency-Key (solo simulación)", async (t) => {
   const llamadas: { url: string; metodo?: string; headers: Record<string, string>; cuerpo: unknown }[] = [];
   t.mock.method(globalThis, "fetch", async (url: string, o: RequestInit) => {
     llamadas.push({ url: new URL(url).pathname, metodo: o.method, headers: o.headers as Record<string, string>, cuerpo: JSON.parse(o.body as string) });
@@ -86,7 +86,8 @@ test("POST /api/appointments con Bearer e Idempotency-Key (solo simulación)", a
   assert.equal(llamadas.length, 1);
   assert.equal(llamadas[0]!.url, "/api/appointments");
   assert.equal(llamadas[0]!.metodo, "POST");
-  assert.equal(llamadas[0]!.headers.Authorization, "Bearer tk");
+  assert.equal(llamadas[0]!.headers.Authorization, undefined);
+  assert.equal(llamadas[0]!.headers["X-BarberOS-CSRF"], "1");
   assert.equal(llamadas[0]!.headers["Idempotency-Key"], "k".repeat(43));
   assert.deepEqual(llamadas[0]!.cuerpo, datos);
 });

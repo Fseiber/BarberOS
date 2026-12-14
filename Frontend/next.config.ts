@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { obtenerUrlBackend } from "./config/backend-url";
 
 // URL del backend Express. Solo la usa el servidor de Next.js; nunca llega al navegador.
-const urlBackend = (process.env.BARBEROS_API_URL ?? "http://127.0.0.1:3000").replace(/\/+$/u, "");
+const urlBackend = obtenerUrlBackend({ NODE_ENV: process.env.NODE_ENV, BARBEROS_API_URL: process.env.BARBEROS_API_URL });
 
 const nextConfig: NextConfig = {
   // El navegador llama a /api/* en el mismo origen (puerto 3001) y Next.js

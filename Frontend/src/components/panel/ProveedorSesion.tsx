@@ -2,97 +2,76 @@
 
 import { MarcoPanel } from "./MarcoPanel";
 import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { EstadoCarga } from "@/components/ui/EstadoCarga";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useConsulta } from "@/hooks/useConsulta";
-import { api, ErrorApi } from "@/lib/api";
-import { borrarSesion, interpretarSesion, leerSesionCruda, suscribirSesion } from "@/lib/sesion";
+import { api, aErrorApi, ErrorApi } from "@/lib/api";
+import { destinoLogin, limpiarSesionAnterior } from "@/lib/sesion";
 import type { Usuario } from "@/types/api";
 
 type ContextoSesion = {
+  /** Argumento legado de las llamadas del panel; no contiene un JWT ni autoriza solicitudes. */
   token: string;
   usuario: Usuario;
   cerrarSesion: () => void;
-  /** Revisa un error de la API: si es 401 cierra la sesión y lleva al login. */
   revisarError: (error: unknown) => void;
 };
-
 const Contexto = createContext<ContextoSesion | null>(null);
-
 export function useSesion(): ContextoSesion {
   const sesion = useContext(Contexto);
   if (!sesion) throw new Error("useSesion debe usarse dentro de ProveedorSesion.");
   return sesion;
 }
 
-
-/** Protege las páginas del panel: valida el JWT con GET /api/auth/me antes de mostrarlas. */
+/** Consulta la cookie en el servidor antes de mostrar contenido privado. */
 export function ProveedorSesion({ children }: { children: ReactNode }) {
   const router = useRouter();
-  // undefined en el servidor; null si no hay sesión válida en esta pestaña.
-  const crudo = useSyncExternalStore(suscribirSesion, leerSesionCruda, () => undefined);
-  const sesion = crudo === undefined ? undefined : interpretarSesion(crudo);
-  const token = sesion?.token;
-
-  // Evita una segunda redirección (sin motivo) cuando borrar la sesión vuelve a renderizar.
+  const [errorSalida, setErrorSalida] = useState<ErrorApi | null>(null);
+  const [cerrando, setCerrando] = useState(false);
   const redirigido = useRef(false);
-  const salir = useCallback((motivo?: "expirada") => {
+  const redirigir = useCallback((expirada = false) => {
     if (redirigido.current) return;
     redirigido.current = true;
-    router.replace(motivo ? `/panel/login?motivo=${motivo}` : "/panel/login");
-    borrarSesion();
+    router.replace(destinoLogin(expirada));
+    router.refresh();
   }, [router]);
+  const identidad = useConsulta("sesion-cookie", (signal) => api.autenticacion.sesionActual({ signal }));
 
-  const identidad = useConsulta(token ? `yo|${token.slice(-12)}` : null, async (signal) => {
-    try {
-      return await api.autenticacion.usuarioActual(token!, { signal });
-    } catch (error) {
-      if (error instanceof ErrorApi && error.estado === 401) salir("expirada");
-      throw error;
-    }
-  });
-
-  // Sin sesión: al login. Con sesión: cerrar automáticamente al vencer los 15 minutos.
+  const { datos, error: errorConsulta, recargar } = identidad;
+  useEffect(() => { limpiarSesionAnterior(); }, []);
   useEffect(() => {
-    if (crudo === undefined) return;
-    const actual = interpretarSesion(crudo);
-    if (!actual) {
-      salir(crudo ? "expirada" : undefined);
-      return;
-    }
-    const temporizador = window.setTimeout(() => salir("expirada"), Math.max(0, actual.vence - Date.now()));
-    return () => window.clearTimeout(temporizador);
-  }, [crudo, salir]);
+    if (errorConsulta?.estado === 401) redirigir(true);
+    const sesion = datos;
+    if (!sesion) return;
+    if (sesion.datos.role.name === "CLIENT") { router.replace("/cuenta"); return; }
+    const temporizador = window.setTimeout(() => redirigir(true), Math.max(0, sesion.expiresAt - Date.now()));
+    const verificar = () => { recargar(); };
+    window.addEventListener("focus", verificar);
+    return () => { window.clearTimeout(temporizador); window.removeEventListener("focus", verificar); };
+  }, [datos, errorConsulta, recargar, redirigir, router]);
 
+  const cerrarSesion = useCallback(async () => {
+    if (cerrando) return;
+    setCerrando(true);
+    setErrorSalida(null);
+    try { await api.autenticacion.cerrarSesion(); redirigir(); }
+    catch (error) { setErrorSalida(aErrorApi(error)); setCerrando(false); }
+  }, [cerrando, redirigir]);
   const revisarError = useCallback((error: unknown) => {
-    if (error instanceof ErrorApi && error.estado === 401) salir("expirada");
-  }, [salir]);
+    if (error instanceof ErrorApi && error.estado === 401) redirigir(true);
+  }, [redirigir]);
 
-  if (!sesion) return <EstadoCarga mensaje="Verificando la sesión…" />;
-  if (identidad.error) {
-    return (
-      <div>
-        <MensajeError
-          error={identidad.error}
-          titulo="No pudimos verificar tu sesión"
-          onReintentar={identidad.error.estado === 401 ? undefined : identidad.recargar}
-        />
-        <Button type="button" variant="secondary" className="mt-4" onClick={() => salir()}>
-          Cerrar sesión
-        </Button>
-      </div>
-    );
-  }
-  if (!identidad.datos) return <EstadoCarga mensaje="Verificando la sesión…" />;
-
-  const usuario = identidad.datos;
-  return (
-    <Contexto.Provider value={{ token: sesion.token, usuario, cerrarSesion: () => salir(), revisarError }}>
-      <MarcoPanel usuario={usuario} cerrarSesion={() => salir()}>
-        {children}
-      </MarcoPanel>
-    </Contexto.Provider>
-  );
+  if (identidad.error) return <div>
+    <MensajeError error={identidad.error} titulo="No pudimos verificar tu sesión" onReintentar={identidad.recargar} />
+    <Button className="mt-4" onClick={() => { void cerrarSesion(); }}>Cerrar sesión</Button>
+    {errorSalida && <MensajeError error={errorSalida} titulo="No pudimos cerrar la sesión" />}
+  </div>;
+  if (!identidad.datos || identidad.datos.datos.role.name === "CLIENT" || cerrando) return <EstadoCarga mensaje="Verificando la sesión…" />;
+  const usuario = identidad.datos.datos;
+  return <Contexto.Provider value={{ token: "", usuario, cerrarSesion: () => { void cerrarSesion(); }, revisarError }}>
+    {errorSalida && <MensajeError error={errorSalida} titulo="No pudimos cerrar la sesión" />}
+    <MarcoPanel usuario={usuario} cerrarSesion={() => { void cerrarSesion(); }}>{children}</MarcoPanel>
+  </Contexto.Provider>;
 }

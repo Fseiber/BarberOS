@@ -1,5 +1,8 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
+import { urlMigraciones } from "./src/config/production";
+
+const migrationUrl = urlMigraciones(process.env);
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -7,7 +10,5 @@ export default defineConfig({
     path: "prisma/migrations",
     seed: "tsx prisma/seed.ts",
   },
-  datasource: {
-    url: process.env["DATABASE_URL"],
-  },
+  datasource: migrationUrl ? { url: migrationUrl } : {},
 });

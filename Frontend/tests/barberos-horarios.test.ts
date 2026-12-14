@@ -86,7 +86,7 @@ function simular(t: test.TestContext, responder: (l: Llamada) => Response) {
   return llamadas;
 }
 
-test("Barberos: contratos reales con Bearer (solo simulación)", async (t) => {
+test("Barberos: contratos reales con cookie (solo simulación)", async (t) => {
   const llamadas = simular(t, (l) => l.metodo === "DELETE" ? new Response(null, { status: 204 })
     : l.metodo === "GET" ? Response.json({ datos: [perfil("1", "Facu", true)], paginacion: { totalPaginas: 1 } })
       : Response.json({ datos: l.ruta.endsWith("/services") ? [] : perfil("1", "Facu", true) }, { status: l.metodo === "POST" ? 201 : 200 }));
@@ -98,7 +98,7 @@ test("Barberos: contratos reales con Bearer (solo simulación)", async (t) => {
   assert.deepEqual(llamadas.map((l) => `${l.metodo} ${l.ruta}`), [
     "GET /api/barbers/admin", "POST /api/barbers", "PATCH /api/barbers/1", "DELETE /api/barbers/1", "PUT /api/barbers/1/services",
   ]);
-  assert.ok(llamadas.every((l) => l.auth === "Bearer tk"));
+  assert.ok(llamadas.every((l) => l.auth === undefined));
   assert.deepEqual(llamadas[1]!.cuerpo, { userId: "u-9", displayName: "Nuevo", bio: null });
   assert.deepEqual(llamadas[2]!.cuerpo, { active: true });
   assert.deepEqual(llamadas[4]!.cuerpo, { serviceIds: ["s1", "s2"] });

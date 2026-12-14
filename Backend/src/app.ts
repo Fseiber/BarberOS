@@ -1,5 +1,6 @@
 import express from "express";
-import cors from "cors";
+import { env } from "./config/env";
+import { crearConfianzaProxy } from "./config/production";
 import { prisma } from "./shared/db/connection";
 import rutasAutenticacion from "./modules/auth/auth.routes";
 import rutasUsuarios from "./modules/users/users.routes";
@@ -10,11 +11,10 @@ import rutasTurnos from "./modules/appointments/appointments.routes";
 import rutasTurnosPublicos from "./modules/appointments/appointments.public.routes";
 
 
-const app = express(); 
-
-// descomentar cuando tengamos el frontend corriendo en Vite
-// app.use(cors({origin: "http://localhost:5173"})); // Vite local en 5173
-// app.use(express.json());
+const app = express();
+// Se recorre X-Forwarded-For de derecha a izquierda hasta el primer salto no confiable.
+// Sin allowlist se ignoran cabeceras externas; nunca trust proxy=true ni saltos fijos.
+app.set("trust proxy", env.TRUST_PROXY_CIDRS?.length ? crearConfianzaProxy(env.TRUST_PROXY_CIDRS) : false);
 
 app.use("/api/auth", rutasAutenticacion);
 app.use("/api/users", rutasUsuarios);

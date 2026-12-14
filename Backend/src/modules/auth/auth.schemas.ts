@@ -4,8 +4,10 @@ import { esquemaCrearUsuario } from "../users/users.schemas";
 export const esquemaLogin = z.strictObject({
   email: z.string().trim().toLowerCase().max(255).pipe(z.email()),
   // No normalizar ni recortar contraseñas.
-  password: z.string().min(1).max(128),
+  password: z.string().min(1).max(1024),
 });
+export const esquemaRegistro = esquemaCrearUsuario.omit({ roleId: true });
+export type DatosRegistro = z.infer<typeof esquemaRegistro>;
 export const esquemaAdministradorInicial = esquemaCrearUsuario.omit({ roleId: true });
 export const esquemaRol = z.enum(["ADMIN", "BARBER", "CLIENT"]);
 export const opcionesValidacion = { error: z.locales.es().localeError };

@@ -1,15 +1,16 @@
 import type { RequestHandler } from "express";
 import { sesionInvalida } from "../../modules/auth/auth.errors";
 import { obtenerIdentidad } from "../../modules/auth/auth.service";
-import { verificarToken } from "../../modules/auth/auth.tokens";
+import { verificarSesion } from "../../modules/auth/auth.tokens";
+import { leerCookie } from "../../modules/auth/auth.cookies";
+import { protegerOrigen } from "./csrf.middleware";
 
-export const autenticar: RequestHandler = async (solicitud, _respuesta, siguiente) => {
-  const autorizacion = solicitud.headers.authorization;
-  // Límite defensivo y formato estricto; no se admiten tokens en query ni body.
-  if (!autorizacion || autorizacion.length > 4096) throw sesionInvalida();
-  const resultado = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/iu.exec(autorizacion);
-  if (!resultado?.[1]) throw sesionInvalida();
-  const id = verificarToken(resultado[1]);
-  solicitud.user = await obtenerIdentidad(id);
-  siguiente();
+export const autenticar: RequestHandler = async (solicitud, respuesta, siguiente) => {
+  respuesta.set("Cache-Control", "no-store");
+  const token = leerCookie(solicitud);
+  if (!token) throw sesionInvalida();
+  const sesion = verificarSesion(token);
+  solicitud.user = await obtenerIdentidad(sesion.sub);
+  respuesta.locals.sessionExpiresAt = sesion.exp * 1000;
+  protegerOrigen(solicitud, respuesta, siguiente);
 };

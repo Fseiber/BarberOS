@@ -28,6 +28,10 @@ export function generarToken(id: string) {
 }
 
 export function verificarToken(token: string) {
+  return verificarSesion(token).sub;
+}
+
+export function verificarSesion(token: string) {
   try {
     const contenido = jwt.verify(token, clave, {
       algorithms: ["HS256"],
@@ -37,7 +41,7 @@ export function verificarToken(token: string) {
     });
     const resultado = contenidoToken.safeParse(contenido);
     if (!resultado.success) throw sesionInvalida();
-    return resultado.data.sub;
+    return resultado.data;
   } catch (error) {
     if (error instanceof jwt.JsonWebTokenError) throw sesionInvalida();
     throw error;

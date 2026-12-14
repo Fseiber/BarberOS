@@ -168,10 +168,8 @@ export type Usuario = {
   role: { id: string; name: Rol };
 };
 
-/** Respuesta de POST /api/auth/login. El token dura expiresIn segundos (900). */
+/** Login/registro: el JWT viaja solo en Set-Cookie httpOnly. */
 export type Sesion = {
-  accessToken: string;
-  tokenType: "Bearer";
   expiresIn: number;
   usuario: Usuario;
 };

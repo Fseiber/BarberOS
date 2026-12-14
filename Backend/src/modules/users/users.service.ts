@@ -1,4 +1,4 @@
-import { argon2id, hash } from "argon2";
+import { hashPassword } from "../auth/passwords";
 import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "../../shared/db/connection";
 import type {
@@ -83,12 +83,7 @@ export async function crearUsuario(datos: DatosCrearUsuario) {
     throw new ErrorUsuarios("ROL_INEXISTENTE", "El rol indicado no existe.");
   }
 
-  const hashContrasena = await hash(datos.password, {
-    type: argon2id,
-    memoryCost: 19_456,
-    timeCost: 2,
-    parallelism: 1,
-  });
+  const hashContrasena = await hashPassword(datos.password);
 
   try {
     return await prisma.user.create({

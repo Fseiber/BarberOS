@@ -38,12 +38,12 @@ const simbolo = String.fromCodePoint(0x1f512);
 for (const [nombre,valor,aceptada] of [
   ["11 caracteres", "a".repeat(11), false],
   ["12 caracteres", "a".repeat(12), true],
-  ["128 caracteres", "a".repeat(128), true],
-  ["129 caracteres", "a".repeat(129), false],
+  ["72 caracteres", "a".repeat(72), true],
+  ["73 caracteres", "a".repeat(73), false],
   ["entrada vacía", "", false],
   ["solo espacios", " ".repeat(12), false],
-  ["65 símbolos Unicode", simbolo.repeat(65), true],
-  ["128 símbolos Unicode", simbolo.repeat(128), true],
+  ["18 símbolos Unicode", simbolo.repeat(18), true],
+  ["19 símbolos Unicode", simbolo.repeat(19), false],
   ["129 símbolos Unicode", simbolo.repeat(129), false],
 ]) {
   test("Validación: " + nombre, () => {
@@ -64,7 +64,7 @@ test("Los requisitos aparecen antes de la captura y luego se confirma", async ()
     escribir: (mensaje) => eventos.push(mensaje),
     leer: async (pregunta) => { eventos.push(pregunta); return valor; },
   });
-  assert.match(eventos[0], /12.*128.*espacios/);
+  assert.match(eventos[0], /12.*72.*espacios/);
   assert.match(eventos[1], /^Contraseña/);
   assert.match(eventos[2], /^Repetir/);
   assert.ok(resultado === valor);
@@ -89,7 +89,7 @@ test("La confirmación exige igualdad exacta", async () => {
 
 for (const [nombre,valor,patron] of [
   ["mínimo", "a".repeat(11), /12/],
-  ["máximo", "a".repeat(129), /128/],
+  ["máximo", "a".repeat(73), /72/],
   ["espacios", " ".repeat(12), /únicamente espacios/],
 ]) {
   test("Mensaje específico y sin valor recibido: " + nombre, () => {
@@ -112,18 +112,18 @@ for (const fin of ["\r", "\n", "\r\n"]) {
   });
 }
 
-test("El lector permite 128 símbolos Unicode, igual que Zod", async () => {
-  const c = consola(), valor = simbolo.repeat(128);
+test("El lector permite 18 símbolos Unicode (72 bytes), igual que Zod", async () => {
+  const c = consola(), valor = simbolo.repeat(18);
   const resultado = await capturar(c, [Buffer.from(valor + "\r")]);
   assert.ok(validarContrasena(resultado) === valor);
   assert.ok(!c.texto().includes(simbolo));
   comprobarLimpieza(c);
 });
 
-test("El lector rechaza 129 símbolos con el error máximo de Zod", async () => {
+test("El lector rechaza 19 símbolos (76 bytes) con el error máximo de Zod", async () => {
   const c = consola();
-  await assert.rejects(capturar(c, [Buffer.from(simbolo.repeat(129) + "\r")]),
-    (error) => error instanceof ZodError && /128/.test(formatearErrorValidacion(error)));
+  await assert.rejects(capturar(c, [Buffer.from(simbolo.repeat(19) + "\r")]),
+    (error) => error instanceof ZodError && /72/.test(formatearErrorValidacion(error)));
   assert.ok(!c.texto().includes(simbolo));
   comprobarLimpieza(c);
 });

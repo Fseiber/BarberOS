@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { MensajeError, type ErrorMostrable } from "@/components/ui/MensajeError";
 import { aErrorApi, api } from "@/lib/api";
-import { guardarSesion, interpretarSesion, leerSesionCruda, suscribirSesion } from "@/lib/sesion";
+import { destinoSesion, limpiarSesionAnterior } from "@/lib/sesion";
 
 const claseCampo = "panel-control mt-2 text-base";
 
@@ -17,12 +18,15 @@ export function FormularioLogin({ sesionExpirada }: { sesionExpirada: boolean })
   const [error, setError] = useState<ErrorMostrable | null>(null);
   const enviandoRef = useRef(false);
 
-  // Si ya hay una sesión vigente en esta pestaña, ir directo al panel.
-  const crudo = useSyncExternalStore(suscribirSesion, leerSesionCruda, () => undefined);
-  const yaIngresado = crudo !== undefined && interpretarSesion(crudo) !== null;
   useEffect(() => {
-    if (yaIngresado) router.replace("/panel/agenda");
-  }, [yaIngresado, router]);
+    limpiarSesionAnterior();
+    const controller = new AbortController();
+    api.autenticacion.sesionActual({ signal: controller.signal }).then(
+      ({ datos }) => { if (!controller.signal.aborted) router.replace(destinoSesion(datos.role.name)); },
+      () => {},
+    );
+    return () => controller.abort();
+  }, [router]);
 
   async function ingresar() {
     if (enviandoRef.current) return;
@@ -36,14 +40,14 @@ export function FormularioLogin({ sesionExpirada }: { sesionExpirada: boolean })
     try {
       const sesion = await api.autenticacion.iniciarSesion(email.trim(), password);
       setPassword("");
-      guardarSesion(sesion.accessToken, sesion.expiresIn);
-      router.replace("/panel/agenda");
+      router.replace(destinoSesion(sesion.usuario.role.name));
+      router.refresh();
     } catch (causa) {
       const fallo = aErrorApi(causa);
       setPassword("");
       setError(
         fallo.codigo === "CREDENCIALES_INVALIDAS"
-          ? { message: "Correo o contraseña incorrectos, o la cuenta no tiene acceso al panel.", detalles: [] }
+          ? { message: "Correo o contraseña incorrectos, o cuenta deshabilitada.", detalles: [] }
           : fallo.codigo === "DATOS_INVALIDOS"
             ? { message: "Revisá el formato del correo electrónico.", detalles: [] }
             : { message: fallo.message, detalles: [] },
@@ -83,7 +87,7 @@ export function FormularioLogin({ sesionExpirada }: { sesionExpirada: boolean })
           className={claseCampo}
           type="password"
           autoComplete="current-password"
-          maxLength={128}
+          maxLength={1024}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
@@ -93,6 +97,7 @@ export function FormularioLogin({ sesionExpirada }: { sesionExpirada: boolean })
       <Button type="submit" disabled={enviando} aria-busy={enviando} className="public-primary w-full">
         {enviando ? "Ingresando…" : "Ingresar"}
       </Button>
+      <p className="text-center text-sm text-muted">¿Todavía no tenés cuenta? <Link href="/registro" className="text-accent underline underline-offset-4">Registrate</Link></p>
     </form>
   );
 }

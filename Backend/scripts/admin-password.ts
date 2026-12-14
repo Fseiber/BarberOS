@@ -92,7 +92,7 @@ export async function solicitarContrasenaAdministrador({
   leer?: (pregunta: string) => Promise<string>;
   escribir?: (mensaje: string) => void;
 } = {}) {
-  escribir("Requisitos: entre 12 y 128 caracteres Unicode; no puede contener únicamente espacios.\n");
+  escribir("Requisitos: al menos 12 caracteres, máximo 72 bytes UTF-8; no puede contener únicamente espacios.\n");
   const password = validarContrasena(await leer("Contraseña (entrada oculta): "));
   const confirmacion = await leer("Repetir contraseña (entrada oculta): ");
   if (password !== confirmacion) {

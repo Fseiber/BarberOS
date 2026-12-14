@@ -1,3 +1,4 @@
+const { authHeaders, tokenDeCookie } = require("./helpers/auth-fixtures.cjs");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
@@ -33,7 +34,7 @@ test("JWT, permisos, límites e inicialización administrativa",
       const r = await fetch(base + path, {
         method,
         headers: { ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-          ...(token ? { Authorization: "Bearer " + token } : {}) },
+          ...authHeaders(token) },
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(10000),
       });
@@ -117,15 +118,15 @@ test("JWT, permisos, límites e inicialización administrativa",
         { email: "no-existe-" + crypto.randomUUID() + "@example.com", password: "no-se-muestra" }, 401);
       const inactive = await http("Cuenta desactivada", "POST", "/api/auth/login",
         { email: disabled.email, password: disabled.password }, 401);
-      const rejectedClient = await http("CLIENT sin acceso al login", "POST", "/api/auth/login",
-        { email: client.email, password: client.password }, 401);
+      const acceptedClient = await http("CLIENT con acceso al login", "POST", "/api/auth/login",
+        { email: client.email, password: client.password }, 200);
       assert.deepEqual(wrong.data, unknown.data);
       assert.deepEqual(wrong.data, inactive.data);
-      assert.deepEqual(wrong.data, rejectedClient.data);
+      assert.equal(acceptedClient.data.datos.usuario.role.name, "CLIENT");
 
       const login = await http("Login ADMIN", "POST", "/api/auth/login",
         { email: admin.email.toUpperCase(), password: admin.password }, 200);
-      const tokenAdmin = login.data.datos.accessToken; secretos.push(tokenAdmin);
+      const tokenAdmin = tokenDeCookie(login.r); secretos.push(tokenAdmin);
       assert.equal(login.data.datos.expiresIn, 900);
       assert.equal(login.r.headers.get("cache-control"), "no-store");
       const claims = jwt.verify(tokenAdmin, clave, { algorithms: ["HS256"], issuer, audience });
@@ -134,7 +135,7 @@ test("JWT, permisos, límites e inicialización administrativa",
       assert.equal(claims.sub, admin.id);
       const loginBarber = await http("Login BARBER", "POST", "/api/auth/login",
         { email: barber.email, password: barber.password }, 200);
-      const tokenBarber = loginBarber.data.datos.accessToken; secretos.push(tokenBarber);
+      const tokenBarber = tokenDeCookie(loginBarber.r); secretos.push(tokenBarber);
       const me = await http("Me ADMIN", "GET", "/api/auth/me", undefined, 200, tokenAdmin);
       assert.equal(me.data.datos.id, admin.id);
       assert.equal(me.data.datos.role.name, "ADMIN");
@@ -151,9 +152,9 @@ test("JWT, permisos, límites e inicialización administrativa",
         await http("JWT inválido/alterado/vencido", "GET", "/api/auth/me", undefined, 401, token);
       }
       await http("Token en query rechazado", "GET", "/api/auth/me?token=omitido", undefined, 401);
-      await http("Registro público inexistente", "POST", "/api/auth/register", {}, 404);
+      await http("Registro público inválido", "POST", "/api/auth/register", {}, 400);
       const clientToken = firmar(client.id);
-      await http("CLIENT autenticado sin permiso", "GET", "/api/auth/me", undefined, 403, clientToken);
+      await http("CLIENT consulta su identidad", "GET", "/api/auth/me", undefined, 200, clientToken);
       await http("Usuarios sin token", "GET", "/api/users", undefined, 401);
       await http("Usuarios ADMIN", "GET", "/api/users", undefined, 200, tokenAdmin);
       for (const [method, path, body] of [
@@ -172,7 +173,7 @@ test("JWT, permisos, límites e inicialización administrativa",
       const roleClient = beforeRoles.find((r) => r.name === "CLIENT");
       const roleBarber = beforeRoles.find((r) => r.name === "BARBER");
       await db.query("UPDATE users SET role_id=$1 WHERE id=$2", [roleClient.id, barber.id]);
-      await http("Rol actual leído desde BD", "GET", "/api/auth/me", undefined, 403, tokenBarber);
+      await http("Rol actual leído desde BD", "GET", "/api/users", undefined, 403, tokenBarber);
       await db.query("UPDATE users SET role_id=$1 WHERE id=$2", [roleBarber.id, barber.id]);
       await http("Permiso restaurado desde BD", "GET", "/api/auth/me", undefined, 200, tokenBarber);
       await http("ADMIN desactiva cuenta de prueba", "DELETE", "/api/users/" + barber.id, undefined, 204, tokenAdmin);

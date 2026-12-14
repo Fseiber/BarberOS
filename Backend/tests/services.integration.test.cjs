@@ -1,3 +1,4 @@
+const { authHeaders, tokenDeCookie } = require("./helpers/auth-fixtures.cjs");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
@@ -34,7 +35,7 @@ test("CRUD de servicios y regresión de usuarios contra la base local",
     async function http(label, method, path, body, expected, raw = false, contentType = "application/json", authenticated = true) {
       const response = await fetch(base + path, {
         method,
-        headers: { ...(body === undefined ? {} : { "Content-Type": contentType }), ...(tokenAdmin && authenticated ? { Authorization: "Bearer " + tokenAdmin } : {}) },
+        headers: { ...(body === undefined ? {} : { "Content-Type": contentType }), ...authHeaders(tokenAdmin && authenticated ? tokenAdmin : undefined) },
         body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
         signal: AbortSignal.timeout(10_000),
       });

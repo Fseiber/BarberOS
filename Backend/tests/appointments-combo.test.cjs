@@ -124,7 +124,7 @@ test("HTTP real contra Express con repositorio simulado, sin PostgreSQL", async 
   async function post(route, body, key, admin = false) {
     return fetch(base + route, { method: "POST", headers: {
       "Content-Type": "application/json", "Idempotency-Key": key,
-      ...(admin ? { Authorization: "Bearer " + adminToken } : {}),
+      ...(admin ? { Cookie: "barberos-session=" + adminToken, Origin: "http://127.0.0.1:3001", "X-BarberOS-CSRF": "1" } : {}),
     }, body: JSON.stringify(body) });
   }
   try {

@@ -1,15 +1,17 @@
-import { argon2id, hash } from "argon2";
+import { hashPassword } from "./passwords";
 import { Prisma } from "../../generated/prisma/client";
-import { prisma } from "../../shared/db/connection";
+import type { PrismaClient } from "../../generated/prisma/client";
 import { esquemaAdministradorInicial, type DatosAdministradorInicial } from "./auth.schemas";
 
 export class ErrorAdministradorInicial extends Error {}
 
-export async function crearAdministradorInicial(entrada: DatosAdministradorInicial) {
+export async function crearAdministradorInicial(
+  entrada: DatosAdministradorInicial,
+  database?: Pick<PrismaClient, "$transaction">,
+) {
   const datos = esquemaAdministradorInicial.parse(entrada);
-  const passwordHash = await hash(datos.password, {
-    type: argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1,
-  });
+  const prisma = database ?? (await import("../../shared/db/connection.js")).prisma;
+  const passwordHash = await hashPassword(datos.password);
   try {
     return await prisma.$transaction(async (tx) => {
       // Mismo bloqueo para todas las ejecuciones de este comando en esta base.

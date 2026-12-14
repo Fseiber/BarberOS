@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { esquemaContrasenaNueva } from "../auth/passwords";
 
 const nombre = z.string().trim().min(1).max(100).regex(/^[^\u0000]*$/u);
 const correo = z.string().trim().toLowerCase().max(255).pipe(z.email());
@@ -10,10 +11,7 @@ export const esquemaCrearUsuario = z.strictObject({
   name: nombre,
   surname: nombre,
   email: correo,
-  password: z.string().min(12).max(128).refine(
-    (contrasena) => contrasena.trim().length > 0,
-    { error: "La contraseña no puede contener únicamente espacios." },
-  ),
+  password: esquemaContrasenaNueva,
   roleId: z.uuid(),
   phone: telefono.optional(),
 });

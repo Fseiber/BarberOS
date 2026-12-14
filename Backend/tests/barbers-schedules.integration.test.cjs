@@ -1,3 +1,4 @@
+const { authHeaders, tokenDeCookie } = require("./helpers/auth-fixtures.cjs");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
@@ -28,7 +29,7 @@ test("Barberos, jornadas, bloqueos, concurrencia y disponibilidad",
     async function request(label, method, path, body, token = tokenAdmin) {
       const r = await fetch(baseUrl + path, {
         method, headers: { ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-          ...(token ? { Authorization: "Bearer " + token } : {}) },
+          ...authHeaders(token) },
         body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(10000),
       });
       const text = await r.text(), data = text ? JSON.parse(text) : null;

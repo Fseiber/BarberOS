@@ -1,51 +1,63 @@
 # Autenticación y revisión de dependencias
 
-## Configuración y ejecución
+## Sesión y registro (fase 8.1)
 
-Ejecutar los comandos desde Backend. La aplicación requiere DATABASE_URL y JWT_SECRET.
-JWT_SECRET contiene de 32 a 64 bytes aleatorios codificados en base64, sin valor por defecto.
-JWT_ISSUER y JWT_AUDIENCE tienen valores predeterminados documentados en .env.example.
-El secreto local no se registra en Git ni debe compartirse entre entornos.
+- POST /api/auth/login: email y password; admite ADMIN, BARBER y CLIENT habilitados.
+- POST /api/auth/register: name, surname, email, password, phone opcional. El servidor
+  impone CLIENT; cualquier roleId/role adicional se rechaza. Email duplicado: 409.
+  El registro inicia sesión. No concede acceso al panel interno.
+- GET /api/auth/me: identidad actual y expiresAt (milisegundos); requiere cookie.
+- POST /api/auth/logout: elimina la cookie incluso si ya venció; respuesta 204.
 
-- npm run build: compila el backend y verifica los tipos del script administrativo.
-- npm run dev: inicia el servidor de desarrollo.
-- npm run admin:create: solicita datos y contraseña con entrada oculta en una terminal interactiva.
-  No se ejecuta automáticamente. No pasar contraseñas como argumentos.
-- Para pruebas, iniciar el servidor en otra terminal y luego ejecutar:
-  $env:BARBEROS_INTEGRATION="1"; npm run test:integration
+Login y registro devuelven solo usuario y expiresIn (900 s). JWT HS256 viaja
+exclusivamente por Set-Cookie: HttpOnly, SameSite=Lax, Path=/, sin Domain y Max-Age=900.
+En producción agrega Secure y usa __Host-barberos-session; localmente barberos-session.
+Se validan algoritmo, firma, emisor, audiencia, duración máxima, usuario y rol actual.
+No se admiten tokens Bearer/query/body. No hay refresh token ni renovación por actividad.
+Todas las respuestas autenticadas llevan Cache-Control: no-store.
 
-Las pruebas usan exclusivamente barberos en localhost; crean filas ficticias y las conservan
-desactivadas. No borran ni alteran registros preexistentes.
-La prueba del administrador inicial puede crear una cuenta ficticia mediante el servicio interno,
-pero la desactiva al terminar; nunca crea un administrador real para el proyecto.
-El comando interactivo rechaza entrada no TTY. La interacción visual de contraseña debe revisarse
-manualmente antes del primer alta real, que requiere autorización del responsable.
+El navegador usa /api por el proxy de Next y credentials=same-origin. Nunca guarda el JWT
+ni lo lee. Al entrar elimina el almacenamiento legado barberos.panel.sesion.
+Panel: consulta /me antes de mostrar contenido, bloquea CLIENT y redirige por 401 o
+vencimiento; vuelve a consultar al recuperar foco. CLIENT usa /cuenta. El logout espera
+confirmación del servidor; si falla informa el error y permite reintentar.
+Las firmas antiguas token de las llamadas del panel se conservan como argumentos ignorados
+para evitar cambios en los módulos de reservas; no transportan ni autorizan credenciales.
 
-## Contrato y permisos
+Cada POST de autenticación y cada operación autenticada de escritura exige:
+Origin exacto incluido en AUTH_ALLOWED_ORIGINS y X-BarberOS-CSRF: 1. Se rechaza Origin
+faltante, null o ajeno, aunque haya cookie. La cabecera no simple, la allowlist estricta
+y SameSite forman la defensa CSRF; no se habilita CORS cross-origin. No inferir confianza
+de Host ni X-Forwarded-Host. No se altera la autorización privada de reservas mediante
+X-Appointment-Token ni la lógica de disponibilidad.
 
-POST /api/auth/login recibe email y password; solo ADMIN y BARBER activos pueden ingresar.
-Devuelve datos.accessToken, tokenType, expiresIn (900 segundos) y usuario sin hash.
-GET /api/auth/me requiere Authorization: Bearer <token> y rol ADMIN o BARBER.
+AUTH_ALLOWED_ORIGINS es una lista separada por comas, sin rutas ni barra final.
+Valores locales por defecto: http://127.0.0.1:3001,http://localhost:3001.
+Producción requiere orígenes HTTPS explícitos. El proxy debe preservar Origin, cookies y
+Set-Cookie. Antes del deploy validar ese comportamiento y configurar trust proxy para
+los rate limits; no habilitar confianza universal. El despliegue queda fuera de esta fase.
+JWT_SECRET requiere 32–64 bytes aleatorios en base64; issuer/audience conservan defaults.
+No editar ni copiar .env real. Los secretos nunca van en logs o argumentos.
 
-JWT se firma con HS256. Solo contiene sub, iat, exp, iss y aud.
-La verificación fija algoritmo, emisor, audiencia, vencimiento y duración máxima de 15 minutos.
-El middleware consulta el usuario y rol actual en la base en cada petición protegida.
+Nuevas contraseñas: Bcrypt mediante bcryptjs, coste 12, mínimo 12 caracteres y máximo
+72 bytes UTF-8, sin normalizar ni recortar. Esto se aplica a registro, altas administrativas,
+bootstrap y seed demo. Los hashes Argon2id existentes se verifican sin rehash ni escrituras;
+el login permite su longitud histórica. No se cambia Prisma ni se requiere migración.
 
-GET /api/services y GET /api/services/:id siguen públicos y solo devuelven servicios activos.
-Todo /api/users y POST/PATCH/DELETE /api/services requieren ADMIN.
-No existe registro público. El rol solo puede asignarlo un administrador autenticado.
-Un administrador no puede desactivarse a sí mismo.
-Credenciales incorrectas, cuenta inexistente, desactivada o CLIENT reciben el mismo 401.
-JWT inválido o vencido: 401; permisos insuficientes: 403; demasiados intentos: 429.
+Login: máximo 10 fallos por cuenta y 100 por IP cada 15 minutos. Registro: 10 solicitudes
+por IP cada 15 minutos. Los contadores viven en memoria por instancia.
+No hay revocación individual del JWT: logout elimina la sesión del navegador, pero una
+copia robada antes del logout sigue válida hasta vencer (máximo 15 minutos), salvo baja
+de la cuenta. Revocación persistente requeriría una decisión de modelo fuera de esta fase.
+No hay verificación de email ni recuperación de contraseña.
 
-El login limita 10 intentos fallidos por cuenta normalizada y 100 por IP cada 15 minutos.
-Los contadores están en memoria por proceso. Para varias instancias se requiere un store compartido.
-No habilitar trust proxy indiscriminadamente; configurar el proxy real antes de desplegar.
+## Verificación sin escrituras reales
 
-No hay refresh token ni revocación individual. Borrar el token del cliente no invalida una copia
-robada antes del vencimiento. Desactivar la cuenta sí bloquea sus siguientes peticiones.
-Para el frontend se recomienda conservar el token en memoria. Usar HTTPS fuera de localhost,
-definir CORS para el origen real y no registrar tokens, contraseñas ni cuerpos de login.
+Desde Backend: npm run test:auth, npm run test:admin-password, npm run test:seed:demo,
+npm run typecheck y npm run build. El nuevo test HTTP reemplaza config y conexión antes
+de importar la app: solo escribe en memoria. Desde Frontend: typecheck, lint y build;
+las pruebas de transporte usan fetch simulado. No ejecutar test:integration sobre barberos:
+las suites históricas crean filas. No se ejecutaron en esta fase.
 
 ## Administrador inicial
 

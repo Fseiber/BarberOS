@@ -20,18 +20,28 @@ async function crearCuentaPrueba(db, roleName) {
   return { id, email, password };
 }
 
+function authHeaders(token) {
+  const cookieName = process.env.NODE_ENV === "production" ? "__Host-barberos-session" : "barberos-session";
+  return { Origin: (process.env.AUTH_ALLOWED_ORIGINS || "http://127.0.0.1:3001").split(",")[0].trim(),
+    "X-BarberOS-CSRF": "1", ...(token ? { Cookie: cookieName + "=" + token } : {}) };
+}
+function tokenDeCookie(response) {
+  const header = response.headers.get("set-cookie");
+  if (!header) throw new Error("Falta cookie de sesión");
+  return header.split(";")[0].split("=").slice(1).join("=");
+}
 async function iniciarSesionPrueba(cuenta) {
   const r = await fetch(baseUrl + "/api/auth/login", {
-    method: "POST", headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
     body: JSON.stringify({ email: cuenta.email, password: cuenta.password }),
     signal: AbortSignal.timeout(10000),
   });
   if (r.status !== 200) throw new Error("No se pudo autenticar la cuenta de prueba");
-  const data = await r.json();
-  return data.datos.accessToken;
+  await r.json();
+  return tokenDeCookie(r);
 }
 
 async function desactivarCuentaPrueba(db, cuenta) {
   await db.query("UPDATE users SET enabled=false WHERE id=$1 AND email=$2", [cuenta.id, cuenta.email]);
 }
-module.exports = { baseUrl, crearCuentaPrueba, iniciarSesionPrueba, desactivarCuentaPrueba };
+module.exports = { authHeaders, tokenDeCookie, baseUrl, crearCuentaPrueba, iniciarSesionPrueba, desactivarCuentaPrueba };

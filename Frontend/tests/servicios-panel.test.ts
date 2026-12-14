@@ -48,7 +48,7 @@ test("Listado recorre páginas sin enviar filtros inexistentes", async (t) => {
   assert.deepEqual([...urls[0].searchParams.keys()].sort(), ["limite", "pagina"]);
 });
 
-test("Crear, editar y desactivar usan los contratos reales y Bearer (solo simulación)", async (t) => {
+test("Crear, editar y desactivar usan los contratos reales y cookie (solo simulación)", async (t) => {
   const llamadas: { metodo: string; cuerpo: unknown; auth: string | undefined; url: string }[] = [];
   t.mock.method(globalThis, "fetch", async (url: string, opciones: RequestInit) => {
     const headers = opciones.headers as Record<string, string>;
@@ -60,13 +60,13 @@ test("Crear, editar y desactivar usan los contratos reales y Bearer (solo simula
   await api.panel.editarServicio("token-simulado", "servicio-simulado", datos);
   await api.panel.desactivarServicio("token-simulado", "servicio-simulado");
   assert.deepEqual(llamadas.map((x) => x.metodo), ["POST", "PATCH", "DELETE"]);
-  assert.ok(llamadas.every((x) => x.auth === "Bearer token-simulado"));
+  assert.ok(llamadas.every((x) => x.auth === undefined));
   assert.equal((llamadas[0].cuerpo as { price: string }).price, "17000.00");
   assert.equal(llamadas[2].cuerpo, undefined);
   assert.equal(llamadas[1].url, "/api/services/servicio-simulado");
 });
 
-test("Inactivos usan estado=inactivos con Bearer y activar es PATCH /activar (solo simulación)", async (t) => {
+test("Inactivos usan estado=inactivos con cookie y activar es PATCH /activar (solo simulación)", async (t) => {
   const llamadas: { url: URL; metodo: string; auth: string | undefined; cuerpo: unknown }[] = [];
   t.mock.method(globalThis, "fetch", async (url: string, opciones: RequestInit) => {
     const headers = opciones.headers as Record<string, string>;
@@ -76,7 +76,7 @@ test("Inactivos usan estado=inactivos con Bearer y activar es PATCH /activar (so
   });
   assert.equal((await consultarServiciosInactivos("token-simulado", new AbortController().signal)).length, 1);
   assert.equal(llamadas[0].url.searchParams.get("estado"), "inactivos");
-  assert.equal(llamadas[0].auth, "Bearer token-simulado");
+  assert.equal(llamadas[0].auth, undefined);
   assert.equal((await api.panel.activarServicio("token-simulado", "s")).active, true);
   assert.equal(llamadas[1].metodo, "PATCH");
   assert.equal(llamadas[1].url.pathname, "/api/services/s/activar");

@@ -1,5 +1,8 @@
 import { randomBytes } from "node:crypto";
-import { argon2id, hash, verify } from "argon2";
+import { hashPassword, verifyPassword } from "./passwords";
+import { Prisma } from "../../generated/prisma/client";
+import { ErrorAutenticacion } from "./auth.errors";
+import type { DatosRegistro } from "./auth.schemas";
 import { prisma } from "../../shared/db/connection";
 import { credencialesInvalidas, sesionInvalida } from "./auth.errors";
 import { esquemaRol, type DatosLogin } from "./auth.schemas";
@@ -29,9 +32,7 @@ export type IdentidadUsuario = {
 
 let hashAuxiliar: Promise<string> | undefined;
 function obtenerHashAuxiliar() {
-  hashAuxiliar ??= hash(randomBytes(32).toString("hex"), {
-    type: argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1,
-  });
+  hashAuxiliar ??= hashPassword(randomBytes(32).toString("hex"));
   return hashAuxiliar;
 }
 
@@ -42,9 +43,9 @@ export async function iniciarSesion(datos: DatosLogin) {
   });
   // Verificar también cuando no existe la cuenta reduce diferencias evidentes de tiempo.
   const hashGuardado = usuario?.passwordHash ?? await obtenerHashAuxiliar();
-  const coincide = await verify(hashGuardado, datos.password);
+  const coincide = await verifyPassword(hashGuardado, datos.password);
   if (!usuario || !coincide || !usuario.enabled
-    || !["ADMIN", "BARBER"].includes(usuario.role.name)) {
+    || !["ADMIN", "BARBER", "CLIENT"].includes(usuario.role.name)) {
     throw credencialesInvalidas();
   }
   const { passwordHash: _hash, ...identidad } = usuario;
@@ -54,6 +55,24 @@ export async function iniciarSesion(datos: DatosLogin) {
     expiresIn: DURACION_TOKEN_SEGUNDOS,
     usuario: identidad,
   };
+}
+
+export async function registrarCliente(datos: DatosRegistro) {
+  const role = await prisma.role.findUnique({ where: { name: "CLIENT" }, select: { id: true } });
+  if (!role) throw new Error("Falta el rol CLIENT");
+  const passwordHash = await hashPassword(datos.password);
+  try {
+    const usuario = await prisma.user.create({ data: {
+      name: datos.name, surname: datos.surname, email: datos.email,
+      phone: datos.phone ?? null, roleId: role.id, passwordHash,
+    }, select: camposIdentidad });
+    return { accessToken: generarToken(usuario.id), expiresIn: DURACION_TOKEN_SEGUNDOS, usuario };
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      throw new ErrorAutenticacion("REGISTRO_NO_DISPONIBLE", 409, "No se pudo registrar ese correo. Si ya tenés una cuenta, iniciá sesión.");
+    }
+    throw error;
+  }
 }
 
 export async function obtenerIdentidad(id: string): Promise<IdentidadUsuario> {

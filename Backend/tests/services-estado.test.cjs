@@ -47,7 +47,7 @@ test("Filtro de estado, permisos y reactivación (HTTP real, Prisma simulado)", 
   const server = app.listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
   const base = "http://127.0.0.1:" + server.address().port + "/api/services";
-  const auth = (id) => ({ Authorization: "Bearer " + generarToken(id) });
+  const auth = (id) => ({ Cookie: "barberos-session=" + generarToken(id), Origin: "http://127.0.0.1:3001", "X-BarberOS-CSRF": "1" });
   try {
     await t.test("Catálogo público sin filtro: solo activos", async () => {
       const r = await fetch(base);

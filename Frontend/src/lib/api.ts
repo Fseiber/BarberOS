@@ -1,3 +1,4 @@
+import { obtenerUrlBackend } from "../../config/backend-url";
 import type {
   AgendaBarbero,
   Barbero,
@@ -32,7 +33,7 @@ import type {
 // En el servidor de Next.js (componentes de servidor) no hay origen, así que se llama directo a Express.
 function urlBase() {
   if (typeof window !== "undefined") return "";
-  return (process.env.BARBEROS_API_URL ?? "http://127.0.0.1:3000").replace(/\/+$/u, "");
+  return obtenerUrlBackend({ NODE_ENV: process.env.NODE_ENV, BARBEROS_API_URL: process.env.BARBEROS_API_URL });
 }
 
 /** Error uniforme para cualquier fallo al hablar con la API. */
@@ -73,7 +74,7 @@ type OpcionesSolicitud = {
   metodo?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
   consulta?: Consulta;
   cuerpo?: unknown;
-  /** JWT del panel interno. */
+  /** Compatibilidad de llamadas del panel; la autenticación usa exclusivamente cookie. */
   token?: string;
   cabeceras?: Record<string, string>;
   signal?: AbortSignal;
@@ -90,15 +91,16 @@ function armarUrl(ruta: string, consulta?: Consulta) {
 }
 
 async function solicitar<T>(ruta: string, opciones: OpcionesSolicitud = {}): Promise<T> {
-  const { metodo = "GET", consulta, cuerpo, token, cabeceras, signal } = opciones;
+  const { metodo = "GET", consulta, cuerpo, cabeceras, signal } = opciones;
   const headers: Record<string, string> = { Accept: "application/json", ...cabeceras };
   if (cuerpo !== undefined) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (metodo !== "GET") headers["X-BarberOS-CSRF"] = "1";
 
   let respuesta: Response;
   try {
     respuesta = await fetch(armarUrl(ruta, consulta), {
       method: metodo,
+      credentials: "same-origin",
       headers,
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
       cache: "no-store",
@@ -197,6 +199,11 @@ export const api = {
       (await solicitar<RespuestaDatos<Sesion>>("/auth/login", { metodo: "POST", cuerpo: { email, password } })).datos,
     usuarioActual: async (token: string, { signal }: ConSenal = {}) =>
       (await solicitar<RespuestaDatos<Usuario>>("/auth/me", { token, signal })).datos,
+    sesionActual: ({ signal }: ConSenal = {}) =>
+      solicitar<RespuestaDatos<Usuario> & { expiresAt: number }>("/auth/me", { signal }),
+    registrar: async (datos: { name: string; surname: string; email: string; password: string }) =>
+      (await solicitar<RespuestaDatos<Sesion>>("/auth/register", { metodo: "POST", cuerpo: datos })).datos,
+    cerrarSesion: () => solicitar<void>("/auth/logout", { metodo: "POST" }),
   },
 
   panel: {
