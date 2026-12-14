@@ -1,166 +1,280 @@
 # BarberOS
 
-Sistema de reserva de turnos para barberías.
+**Sistema de gestión y reserva de turnos para barberías.**
 
-El proyecto está en etapa inicial: hoy existe la base del backend. El frontend todavía no está creado.
+BarberOS es una aplicación web full stack que permite a los clientes reservar turnos en línea y a los administradores gestionar profesionales, servicios, horarios y reservas desde un panel centralizado.
 
-## Stack
+El proyecto fue desarrollado como trabajo grupal de bootcamp, utilizando una arquitectura con frontend y backend independientes.
 
-| Parte | Tecnología | Estado |
-|---|---|---|
-| Runtime | Node.js 20.19 o superior | Definido |
-| Lenguaje | TypeScript | Definido |
-| Servidor HTTP | Express 5 | Definido |
-| Validación | Zod 4 | Definido |
-| Base de datos | PostgreSQL | Definido |
-| ORM | Prisma 7 con `@prisma/adapter-pg` | Definido |
-| Autenticación | JWT | Previsto |
-| Frontend | React con Vite | Previsto, sin crear |
-| Tests | - | Por definir |
+## Tecnologías utilizadas
+
+| Componente | Tecnología |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript |
+| Estilos | Tailwind CSS 4 |
+| Backend | Node.js, Express 5, TypeScript |
+| Validaciones | Zod 4 |
+| Base de datos | PostgreSQL |
+| ORM | Prisma 7 con `@prisma/adapter-pg` |
+| Autenticación | JWT |
+| Seguridad | Argon2id, autorización por roles |
+| Pruebas | Node.js Test Runner y pruebas HTTP |
+
+## Funcionalidades
+
+### Sitio público
+
+- Página principal con información de la barbería.
+- Catálogo de servicios con precios y duraciones.
+- Presentación de los profesionales.
+- Reservas en línea sin necesidad de crear una cuenta.
+- Selección de uno o varios servicios.
+- Selección de un profesional específico o cualquiera disponible.
+- Consulta de fechas y horarios disponibles.
+- Validación de disponibilidad en tiempo real.
+- Confirmación de reservas con protección contra duplicados.
+- Consulta y cancelación mediante un token privado.
+- Interfaz adaptable a dispositivos móviles.
+
+### Panel administrativo — ADMIN
+
+- Inicio de sesión con JWT.
+- Agenda semanal de turnos.
+- Filtros por fecha, estado y profesional.
+- Creación manual de reservas.
+- Consulta, cancelación y actualización del estado de turnos.
+- Administración de servicios: crear, editar, desactivar y reactivar.
+- Administración de profesionales y asignación de servicios.
+- Configuración de horarios semanales.
+- Gestión de días y franjas horarias bloqueadas.
+- Administración de usuarios mediante la API.
+
+### Panel de profesionales — BARBER
+
+- Inicio de sesión individual.
+- Agenda personal de turnos.
+- Consulta del detalle de las reservas asignadas.
+- Actualización de estados según las reglas del backend.
+- Restricción de acceso a funciones administrativas.
+
+## Reglas de negocio
+
+- Las reservas están sujetas a la disponibilidad del profesional.
+- Los horarios se calculan utilizando `America/Argentina/Buenos_Aires`.
+- Las reservas públicas se realizan dentro de la ventana de fechas habilitada por la API.
+- Se impiden reservas superpuestas para un mismo profesional.
+- La creación de reservas utiliza claves de idempotencia.
+- El combo completo no puede seleccionarse junto con sus servicios componentes.
+- La cancelación y actualización de estados respetan las restricciones del backend.
+- Los servicios y profesionales se desactivan lógicamente, conservando sus registros históricos.
+- Los permisos son validados en el backend.
+
+## Estructura del proyecto
+
+```text
+BarberOS/
+├── Backend/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   ├── src/
+│   │   ├── config/
+│   │   ├── modules/
+│   │   │   ├── appointments/
+│   │   │   ├── auth/
+│   │   │   ├── barbers/
+│   │   │   ├── schedules/
+│   │   │   ├── services/
+│   │   │   └── users/
+│   │   ├── shared/
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── tests/
+│   ├── .env.example
+│   └── package.json
+├── Frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── config/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   └── types/
+│   ├── tests/
+│   └── package.json
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
 ## Requisitos
 
-- Node.js 20.19 o superior
-- npm
-- PostgreSQL corriendo en tu máquina (cualquier versión actual; se probó con la 18)
+- Node.js 20.19 o superior, compatible con las dependencias instaladas.
+- npm.
+- PostgreSQL.
+- Git.
 
-## Levantar el backend
+## Instalación
 
-La primera vez:
+Clonar el repositorio:
 
-1. Instalar dependencias. Al terminar, `postinstall` corre `prisma generate` y crea el cliente en `src/generated/prisma/`.
+```bash
+git clone https://github.com/Fseiber/BarberOS.git
+cd BarberOS
+```
 
-   ```bash
-   cd Backend
-   npm install
-   ```
+### 1. Configurar el backend
 
-2. Crear la base de datos vacía en tu Postgres local, con pgAdmin o con:
+Ingresar a la carpeta:
 
-   ```bash
-   createdb -U postgres psqlDB
-   ```
+```bash
+cd Backend
+npm install
+```
 
-3. Crear el `.env` y poner tu usuario y contraseña de Postgres en `DATABASE_URL`:
+Crear el archivo `.env` a partir de `.env.example`.
 
-   ```bash
-   cp .env.example .env
-   ```
+Ejemplo de configuración:
 
-4. Crear las tablas aplicando las migraciones del repo:
+```env
+PORT=3000
+NODE_ENV=development
+DATABASE_URL=postgresql://USUARIO:CONTRASENA@localhost:5432/barberos?schema=public
+```
 
-   ```bash
-   npm run db:migrate
-   ```
+La autenticación JWT requiere además las variables correspondientes indicadas en `Backend/.env.example`.
 
-5. Cargar los datos base (por ahora solo roles). Se puede correr las veces que quieras:
+Los valores anteriores son ilustrativos. Cada desarrollador debe utilizar su propia configuración local.
 
-   ```bash
-   npm run db:seed
-   ```
+### 2. Configurar PostgreSQL
 
-6. Arrancar el servidor:
+Crear una base de datos vacía llamada `barberos`.
 
-   ```bash
-   npm run dev
-   ```
+Aplicar las migraciones existentes:
 
-Las siguientes veces alcanza con `npm run dev` dentro de `Backend/`. Después de un `git pull` que traiga migraciones nuevas, corre `npm run db:migrate` antes.
+```bash
+npm run db:migrate
+```
 
-El servidor queda en `http://localhost:3000`. Para comprobar que funciona: `GET http://localhost:3000/api/health`.
+Generar el cliente Prisma, si fuera necesario:
 
-### Base de datos (Prisma)
+```bash
+npm run db:generate
+```
 
-- `prisma/schema.prisma`: los modelos (tablas).
-- `prisma/migrations/`: el SQL de cada cambio. Se sube a git.
-- `prisma.config.ts`: configuración de la CLI. Lee `DATABASE_URL` del `.env`.
-- `src/generated/prisma/`: el cliente generado. **No** se sube a git; se crea con `npm install` o `npm run db:generate`.
-- `src/shared/db/connection.ts`: exporta `prisma`, la única instancia del cliente. Los services la importan de ahí.
+Ejecutar el seed:
 
-- `prisma/seed.ts`: carga los datos base (roles). Se corre con `npm run db:seed`.
+```bash
+npm run db:seed
+```
 
-Convenciones:
+El seed inicial configura los roles del sistema. No se debe asumir que crea automáticamente los servicios, barberos y horarios de demostración.
 
-| Qué | Convención | Ejemplo |
-|---|---|---|
-| Clave primaria | UUID v7 en todas las tablas | `id String @id @default(uuid(7)) @db.Uuid` |
-| Foreign key | Mismo tipo que la PK | `roleId String @map("role_id") @db.Uuid` |
-| Modelo | PascalCase singular, `@@map` a tabla en plural snake_case | `model User` → tabla `users` |
-| Campos | camelCase, `@map` a columna snake_case | `passwordHash` → `password_hash` |
-| Auditoría | `createdAt` y `updatedAt` en todas las tablas | `@default(now())` / `@updatedAt` |
-| Fechas | Con zona horaria | `@db.Timestamptz(3)` |
+### 3. Iniciar el backend
 
-Para cambiar el modelo de datos:
+```bash
+npm run dev
+```
 
-1. Editar `prisma/schema.prisma`.
-2. `npm run db:migrate -- --name descripcion_del_cambio` (crea la migración y la aplica).
-3. `npm run db:generate` (actualiza los tipos del cliente).
-4. Subir a git el schema y la carpeta nueva en `prisma/migrations/`.
+La API estará disponible en:
 
-### Problemas comunes
+`http://localhost:3000`
 
-| Síntoma | Causa | Solución |
-|---|---|---|
-| `Cannot find module '../../generated/prisma/client'` | El cliente no se generó | `npm run db:generate`. Si VS Code sigue marcándolo, `Ctrl+Shift+P` → "TypeScript: Restart TS Server" |
-| `P1000: Authentication failed` | Usuario o contraseña incorrectos en `DATABASE_URL` | Revisar `.env` |
-| `P1003: Database does not exist` | No se creó la base | Paso 2 |
-| `Variables de entorno inválidas` al arrancar | Falta `.env` o `DATABASE_URL` | Paso 3 |
+Verificar su funcionamiento:
 
-### Variables de entorno
+```http
+GET http://localhost:3000/api/health
+```
 
-Se definen en `Backend/.env` y se validan al arrancar en `src/config/env.ts`. Si alguna es inválida, el servidor no inicia y muestra cuál falla.
+### 4. Configurar el frontend
 
-| Variable | Obligatoria | Default | Descripción |
-|---|---|---|---|
-| `PORT` | No | `3000` | Puerto del servidor |
-| `NODE_ENV` | No | `development` | `development`, `production` o `test` |
-| `DATABASE_URL` | Sí | - | Conexión a PostgreSQL: `postgresql://USUARIO:PASSWORD@localhost:5432/psqlDB?schema=public` |
+Abrir otra terminal desde la raíz del proyecto:
 
-### Scripts
+```bash
+cd Frontend
+npm install
+```
 
-| Comando | Descripción |
+Configurar la dirección del backend mediante la variable `BARBEROS_API_URL` si la instalación lo requiere.
+
+Iniciar el frontend:
+
+```bash
+npm run dev
+```
+
+Por defecto, Next.js utiliza `http://localhost:3000`, pero ese puerto ya está ocupado por el backend. Para trabajar en el puerto 3001:
+
+```bash
+npm run dev -- -p 3001
+```
+
+Acceder a:
+
+`http://localhost:3001`
+
+El frontend utiliza un proxy para comunicarse con la API.
+
+## Roles
+
+| Rol | Permisos |
 |---|---|
-| `npm run dev` | Corre el servidor con recarga automática (tsx) |
-| `npm run build` | Compila TypeScript a `dist/` |
-| `npm start` | Corre la versión compilada |
-| `npm run db:migrate` | Aplica las migraciones pendientes y, si cambiaste el schema, crea una nueva |
-| `npm run db:generate` | Regenera el cliente de Prisma |
-| `npm run db:studio` | Abre Prisma Studio para ver y editar datos en el navegador |
-| `npm run db:seed` | Carga los datos base (roles). No duplica si ya existen |
+| ADMIN | Gestión de turnos, servicios, barberos, horarios y usuarios |
+| BARBER | Consulta y gestión autorizada de sus propios turnos |
+| CLIENT | Rol definido en el backend; la reserva pública no requiere iniciar sesión |
 
-## Estructura
+El primer administrador se puede crear mediante el mecanismo de inicialización administrativa incluido en el backend. Consultar `Backend/package.json` y `Backend/docs/auth-and-security.md` para conocer los comandos y requisitos de configuración.
 
-```
-BarberOS/
-└── Backend/
-    ├── src/
-    │   ├── server.ts           Arranque: pone la app a escuchar en el puerto
-    │   ├── app.ts              Configuración de Express: middlewares y rutas
-    │   ├── config/
-    │   │   └── env.ts          Lectura y validación de variables de entorno
-    │   ├── modules/            Un directorio por funcionalidad (users, turnos, clientes...)
-    │   │   └── users/          Módulo de ejemplo
-    │   └── shared/             Código usado por más de un módulo
-    │       ├── db/             Conexión a la base de datos
-    │       ├── middleware/     Auth, roles, validación, 404 y manejo de errores
-    │       └── utils/          Funciones auxiliares
-    ├── docs/                   Notas técnicas (ej: cómo se configuró Prisma)
-    ├── prisma/
-    │   ├── schema.prisma       Modelos de la base de datos
-    │   └── migrations/         Historial de migraciones (se crea con la primera)
-    ├── prisma.config.ts        Configuración de la CLI de Prisma
-    ├── .env.example
-    ├── package.json
-    └── tsconfig.json
-```
+## Endpoints principales
 
-Cada módulo agrupa su propia capa HTTP y su lógica:
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/health` | Estado del servidor |
+| POST | `/api/auth/login` | Iniciar sesión |
+| GET | `/api/auth/me` | Consultar usuario autenticado |
+| GET | `/api/services` | Consultar servicios |
+| GET | `/api/barbers` | Consultar profesionales activos |
+| GET | `/api/appointments/availability` | Consultar disponibilidad |
+| POST | `/api/public/appointments` | Crear reserva pública |
+| GET | `/api/public/appointments/:id` | Consultar una reserva con token |
+| POST | `/api/public/appointments/:id/cancel` | Cancelar una reserva con token |
+| GET | `/api/appointments/me` | Agenda del profesional |
+| GET | `/api/appointments` | Agenda administrativa |
+| POST | `/api/appointments` | Crear turno administrativo |
 
-```
-modules/users/
-├── users.routes.ts       Define los endpoints de /api/users
-├── users.controller.ts   Lee la request, llama al service y arma la response
-└── users.service.ts      Lógica de negocio y acceso a datos
-```
+Los endpoints protegidos requieren autenticación y permisos según el rol.
 
-Si algo lo usa un solo módulo, va dentro de ese módulo. Si lo usan varios, va en `shared/`.
+## Pruebas
+
+El proyecto incluye pruebas para:
+
+- Autenticación y permisos.
+- Servicios.
+- Profesionales y horarios.
+- Disponibilidad.
+- Validación de combinaciones de servicios.
+- Reservas e idempotencia.
+- Reglas de agenda.
+- Validaciones de formularios.
+
+Antes de ejecutar pruebas de integración del backend, revisar su configuración: algunas escriben datos en PostgreSQL. Se recomienda utilizar una base de pruebas independiente.
+
+## Consideraciones importantes
+
+- El repositorio contiene el código fuente, no la base de datos local.
+- Los servicios, profesionales, horarios y cuentas de demostración deben configurarse en cada instalación.
+- No se deben subir archivos `.env` con credenciales reales.
+- Las contraseñas y tokens JWT deben mantenerse fuera del repositorio.
+- Para utilizar el sistema en producción se requiere configurar un entorno seguro, una base de datos accesible y las variables correspondientes.
+
+## Estado del proyecto
+
+**MVP funcional desarrollado y probado localmente.**
+
+El sistema cuenta con reservas públicas, gestión de profesionales, administración de servicios, agenda semanal y creación manual de turnos.
+
+## Licencia
+
+Consultar el archivo `LICENSE` incluido en el repositorio.
