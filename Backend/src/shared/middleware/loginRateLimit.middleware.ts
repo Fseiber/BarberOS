@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { rateLimit } from "express-rate-limit";
+import { claveIpLimitador } from "./rateLimitKey";
 
 const respuestaLimite = {
   error: { codigo: "INTENTOS_EXCEDIDOS", mensaje: "Demasiados intentos. Intentá nuevamente más tarde." },
@@ -7,12 +8,22 @@ const respuestaLimite = {
 
 // Memoria local: apropiado para una instancia. Revisar el store al escalar.
 export const limiteLoginIp = rateLimit({
+  keyGenerator: claveIpLimitador,
   windowMs: 15 * 60 * 1000,
   limit: 100,
   standardHeaders: "draft-8",
   legacyHeaders: false,
   skipSuccessfulRequests: true,
   message: respuestaLimite,
+});
+
+export const limiteRegistroIp = rateLimit({
+  keyGenerator: claveIpLimitador,
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: { codigo: "INTENTOS_EXCEDIDOS", mensaje: "Demasiados registros. Intentá más tarde." } },
 });
 
 export const limiteLoginCuenta = rateLimit({

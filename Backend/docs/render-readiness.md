@@ -1,7 +1,8 @@
 # Backend listo para configuración Render — revisión final
 
-El backend compila; no necesita nuevos cambios funcionales para Render. La publicación
-queda condicionada a completar el origen HTTPS frontend y los CIDR de ingreso confiables.
+La configuración actual admite `TRUST_PROXY_MODE=socket` explícito para Render sin
+CIDR de ingreso verificados. Conserva cuotas compartidas por peer, cookies y CSRF.
+El resto de este informe conserva las comprobaciones históricas de preparación local.
 No se hizo deploy, conexión de base, migración, seed ni operación Git de escritura.
 
 ## Verificación realizada
@@ -38,7 +39,8 @@ Pre-deploy Command: dejar vacío. Neon ya está migrada y cargada.
 | DIRECT_DATABASE_URL | Secreto: conexión directa Neon con TLS; necesaria durante postinstall/Prisma CLI |
 | JWT_SECRET | Secreto propio de producción: 32–64 bytes aleatorios codificados en base64 canónico; no reutilizar credenciales de usuarios |
 | AUTH_ALLOWED_ORIGINS | Origen HTTPS exacto de Vercel o dominio propio, sin barra final; separar varios orígenes explícitos por coma |
-| TRUST_PROXY_CIDRS | IPs/CIDR reales y verificados del ingreso confiable; lista separada por coma |
+| TRUST_PROXY_MODE | `socket` explícito para esta demo; `cidr` conserva la configuración anterior y es el default |
+| TRUST_PROXY_CIDRS | Omitido/vacío en socket; en cidr, IPs/CIDR reales y verificadas del ingreso confiable |
 | JWT_ISSUER | Opcional; valor predeterminado barberos-api |
 | JWT_AUDIENCE | Opcional; valor predeterminado barberos-admin |
 | PORT | Lo suministra Render automáticamente; no es necesario fijarlo manualmente |
@@ -61,12 +63,18 @@ cuando NODE_ENV=production. Se conserva la defensa de origen exacto y X-BarberOS
 El frontend debe mantener /api bajo el proxy de Next y configurar BARBEROS_API_URL al origen
 HTTPS de Render, sin /api. No hace falta habilitar CORS cross-origin para ese diseño.
 
-AUTH_ALLOWED_ORIGINS y TRUST_PROXY_CIDRS son obligatorias en producción. Todavía deben
-completarse con el dominio elegido y la topología real; usar valores vacíos impide arrancar.
+AUTH_ALLOWED_ORIGINS sigue siendo obligatorio en producción. TRUST_PROXY_CIDRS solo
+es obligatorio en el modo cidr. En socket debe omitirse o estar vacío: Express usa
+trust proxy=false y el helper de cuotas usa la IP del socket sin leer headers de IP.
+Varios navegadores pueden compartir el mismo cupo y recibir 429 por tráfico de otros.
+En esta demo usar `AUTH_ALLOWED_ORIGINS=https://barberos-web-alpha.vercel.app` y
+`TRUST_PROXY_MODE=socket`, conservando Neon y JWT privados. No se ejecuta ningún deploy
+como parte de la corrección local; los límites mantienen sus valores y las escrituras
+de las pruebas se simulan en memoria.
 No hay CIDR universal preconfigurado para Render. No usar true, *, un número arbitrario de
 saltos ni rangos compartidos de Vercel sin una garantía de saneamiento de cabeceras.
 Verificar IP resuelta y separación de clientes por acceso directo/Next antes de habilitar
-la demo: una IP de egreso compartida puede agrupar usuarios en el mismo límite.
+el modo cidr: una IP de egreso compartida puede agrupar usuarios en el mismo límite.
 No se debilitó esta validación para ocultar el pendiente.
 
 ## Scripts automáticos

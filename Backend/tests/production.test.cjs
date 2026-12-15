@@ -14,8 +14,29 @@ test("configuración de producción válida y defaults locales sin proxies", () 
   assert.equal(envSchema.safeParse(good).success, true);
   const local = envSchema.parse({ DATABASE_URL: "postgresql://localhost/demo", JWT_SECRET: secret });
   assert.equal(local.NODE_ENV, "development");
+  assert.equal(local.TRUST_PROXY_MODE, "cidr");
   assert.deepEqual(local.TRUST_PROXY_CIDRS, []);
   assert.ok(local.AUTH_ALLOWED_ORIGINS.includes("http://127.0.0.1:3001"));
+});
+
+test("socket debe elegirse explícitamente; permite producción sin CIDR y rechaza configuración ambigua", () => {
+  const socket = { ...good, TRUST_PROXY_MODE: "socket" }; delete socket.TRUST_PROXY_CIDRS;
+  assert.deepEqual(envSchema.parse(socket).TRUST_PROXY_CIDRS, []);
+  assert.equal(envSchema.safeParse({ ...socket, TRUST_PROXY_CIDRS: "" }).success, true);
+  assert.equal(envSchema.safeParse({ ...socket, TRUST_PROXY_CIDRS: good.TRUST_PROXY_CIDRS }).success, false);
+  assert.equal(envSchema.safeParse({ ...good, TRUST_PROXY_MODE: "cidr" }).success, true);
+  for (const mode of ["", "true", "1", "SOCKET", "auto"]) {
+    assert.equal(envSchema.safeParse({ ...socket, TRUST_PROXY_MODE: mode }).success, false);
+  }
+  for (const key of ["DATABASE_URL", "JWT_SECRET", "AUTH_ALLOWED_ORIGINS"]) {
+    const input = { ...socket }; delete input[key];
+    assert.equal(envSchema.safeParse(input).success, false);
+  }
+  for (const change of [{ DATABASE_URL: "postgresql://localhost/demo?sslmode=require" },
+    { DATABASE_URL: "postgresql://db.example.invalid/demo?sslmode=disable" },
+    { AUTH_ALLOWED_ORIGINS: "http://barberos.example" }, { TRUST_PROXY_CIDRS: "true" }]) {
+    assert.equal(envSchema.safeParse({ ...socket, ...change }).success, false);
+  }
 });
 
 for (const key of ["DATABASE_URL", "JWT_SECRET", "AUTH_ALLOWED_ORIGINS", "TRUST_PROXY_CIDRS"]) {
@@ -75,6 +96,19 @@ test("inicio en producción falla antes de construir Prisma, sin filtrar valores
   }
 });
 
+test("validación de arranque socket en producción no requiere CIDR ni importa Prisma", () => {
+  const code = `require.cache[require.resolve('dotenv/config')]={exports:{}};
+    const {env}=require('./src/config/env.ts');
+    if(env.TRUST_PROXY_MODE!=='socket'||env.TRUST_PROXY_CIDRS.length) process.exit(2);
+    if(Object.keys(require.cache).some(k=>k.endsWith('connection.ts'))) process.exit(3);`;
+  const input = { ...process.env, ...good, TRUST_PROXY_MODE: "socket" }; delete input.TRUST_PROXY_CIDRS;
+  const run = spawnSync(process.execPath, ["--import", "tsx", "-e", code], {
+    cwd: require("node:path").resolve(__dirname, ".."), env: input, encoding: "utf8", timeout: 10000,
+  });
+  assert.equal(run.status, 0);
+  assert.equal(run.stderr, "");
+});
+
 async function serve(t, app) {
   const server = app.listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
@@ -128,8 +162,10 @@ test("rate limits reales de login y reservas separan clientes detrás de proxies
 });
 
 test("cookie de producción y CSRF a través de un proxy HTTP simulado, con Prisma en memoria", async (t) => {
-  const { app, writes } = require("./helpers/auth-memory.cjs").crearAppMemoria();
-  app.set("trust proxy", crearConfianzaProxy(["127.0.0.1/32", "10.1.2.0/24"]));
+  const { app, writes } = require("./helpers/auth-memory.cjs").crearAppMemoria({
+    proxyMode: "cidr", proxyCidrs: ["127.0.0.1/32", "10.1.2.0/24"],
+  });
+  assert.equal(typeof app.get("trust proxy"), "function");
   const backend = await serve(t, app);
   const http = require("node:http");
   // Simula la capa Next/ingreso: preserva cabeceras de aplicación, añade los saltos conocidos.

@@ -1,10 +1,11 @@
 const { randomBytes, randomUUID } = require("node:crypto");
 
 // Fixture exclusiva de pruebas: ninguna instancia de Prisma ni conexión de PostgreSQL.
-exports.crearAppMemoria = ({ production = true, origin = "https://barberos.example" } = {}) => {
+exports.crearAppMemoria = ({ production = true, origin = "https://barberos.example", proxyMode = "socket", proxyCidrs = [] } = {}) => {
 // Bloquear la conexión ANTES de importar la aplicación. No se carga dotenv ni PrismaPg.
 const settings = { NODE_ENV: production ? "production" : "test", JWT_SECRET: randomBytes(32).toString("base64"),
-  JWT_ISSUER: "auth-mock", JWT_AUDIENCE: "auth-mock", AUTH_ALLOWED_ORIGINS: [origin] };
+  JWT_ISSUER: "auth-mock", JWT_AUDIENCE: "auth-mock", AUTH_ALLOWED_ORIGINS: [origin],
+  TRUST_PROXY_MODE: proxyMode, TRUST_PROXY_CIDRS: proxyCidrs };
 require.cache[require.resolve("../../src/config/env.ts")] = { exports: { env: settings } };
 const users = [], writes = [];
 const roles = ["ADMIN", "BARBER", "CLIENT"].map((name) => ({ id: randomUUID(), name }));

@@ -12,9 +12,10 @@ import rutasTurnosPublicos from "./modules/appointments/appointments.public.rout
 
 
 const app = express();
-// Se recorre X-Forwarded-For de derecha a izquierda hasta el primer salto no confiable.
-// Sin allowlist se ignoran cabeceras externas; nunca trust proxy=true ni saltos fijos.
-app.set("trust proxy", env.TRUST_PROXY_CIDRS?.length ? crearConfianzaProxy(env.TRUST_PROXY_CIDRS) : false);
+// Socket ignora cabeceras externas. CIDR recorre los saltos hasta el primero no confiable.
+// Nunca se habilitan trust proxy=true ni cantidades fijas de saltos.
+app.set("trust proxy", env.TRUST_PROXY_MODE === "socket" ? false
+  : env.TRUST_PROXY_CIDRS?.length ? crearConfianzaProxy(env.TRUST_PROXY_CIDRS) : false);
 
 app.use("/api/auth", rutasAutenticacion);
 app.use("/api/users", rutasUsuarios);
