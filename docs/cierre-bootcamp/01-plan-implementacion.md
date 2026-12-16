@@ -1,5 +1,7 @@
 # Plan de cierre mínimo — 16/12/2026
 
+Seguimiento fase 2: el propietario autorizó cambios locales y commits. F01 se completó con 14 regresiones; el resto del plan mantiene sus restricciones. Ver [implementación](02-implementacion.md), [procedimiento S01](02-procedimiento-S01.md) y [fase 3](02-continuidad-fase-3.md). Sin autorización de publicación, rotación ni escrituras de producción.
+
 ## Decisión y dependencias
 
 Este documento es una propuesta ejecutable, **no autorización de cambios**. No ampliar el producto. La aplicación pasa compilación y tests; la conformidad integral queda bloqueada por la rúbrica inaccesible. El defecto de sesión ya está publicado en d05270c y probado visualmente: no volver a implementarlo.

@@ -1,5 +1,7 @@
 # Matriz de requisitos y evidencia — 16/12/2026
 
+Actualización de fase 2: F01 corregido y probado **solo localmente**, ver [resultado](02-implementacion.md). No se publicó ni se volvió a certificar producción. Las demás filas conservan el alcance y la evidencia de fase 1.
+
 La obligatoriedad solo se afirma para el texto visible de la exportación oficial de Academy, páginas 1–2, hash y límites descritos en [auditoría](01-auditoria.md). La rúbrica adjunta no está disponible: su enlace devuelve 401. Los checkpoints no sustituyen requisitos técnicos.
 
 Niveles: R producción observada; M mocks; I inspección; H evidencia anterior de la misma sesión; P pendiente. Cumplido significa satisfecho dentro del alcance indicado, no garantía universal. P1 de evaluación puede ser falta de evidencia, no un defecto de código.
@@ -12,7 +14,7 @@ Niveles: R producción observada; M mocks; I inspección; H evidencia anterior d
 | O02 | Next o React, TypeScript y Tailwind | Cumplido | I: Frontend/package.json, tsconfig.json, globals.css; build aprobado | — |
 | O03 | Backend correspondiente a Node | Cumplido | I: Backend/package.json, src/app.ts, server.ts, módulos Express | — |
 | O04 | Temática libre | Cumplido | Barbería, catálogo, disponibilidad y agenda | — |
-| O05 | App publicada y funcionando | Parcial | R health directo/proxy y 404; H navegación/login/logout; F01 limita catálogo nuevo; no todo flujo fue probado contra DB hoy | P1 MVP F01 |
+| O05 | App publicada y funcionando | Parcial en producción | R/H fase 1: health, navegación/login/logout; F01 corregido localmente con 14 regresiones; no todo flujo fue probado contra DB | Pendiente publicar F01 con autorización |
 | O06 | URL GitHub | Cumplido | R git ls-remote: Fseiber/BarberOS main d05270c | — |
 | O07 | README instalar/configurar variables/ejecutar | Cumplido en contenido | I README versionado, ejemplos, scripts y advertencias; instalación limpia no repetida | P2 actualización histórica |
 | O08 | URL desplegada | Cumplido | R/H https://barberos-web-alpha.vercel.app; Vercel success d05270c | — |
@@ -42,7 +44,7 @@ Para esta tabla, la obligatoriedad exacta en la rúbrica queda **por confirmar**
 | T11 | User→perfil único y elegibilidad | Cumplido M/I | userId @unique; barbers.service; selector usuariosSinPerfil | Regla histórica backend admite también ADMIN; CLIENT rechazado |
 | T12 | Consulta/edición/baja lógica de profesional | Cumplido M/I | barbers.service; BarberosPanel y formularios | R escritura pendiente si se exige demo real |
 | T13 | Asignar/retirar servicios | Cumplido M/I | PUT barbers/:id/services; AsignarServicios | No se cambiaron asignaciones reales |
-| T14 | Catálogo de nuevos profesionales | Parcial; defecto confirmado | negocio.ts equipoPublico; Inicio y Barberos filtran por nombres demo | F01 P1 MVP; /reservar no aplica filtro |
+| T14 | Catálogo de nuevos profesionales | Cumplido localmente M/I; producción pendiente | equipoPublico conserva todos los perfiles; Inicio/Barberos sin textos rígidos; 14 regresiones con render real y datos simulados | F01 resuelto localmente, sin push/deploy; disponibilidad intacta |
 | T15 | Servicios CRUD lógico/reactivación | Cumplido M/I | services rutas/controller/service; ServiciosPanel; services-estado tests | F02 P2 límites de duración |
 | T16 | Precio/duración/validación de formularios | Parcial | Zod y validarServicio; alta acepta 481, cotización no | F02 P2, catálogo demo no afectado |
 | T17 | Combo exclusivo | Cumplido M/I | appointments.selection.ts; seleccion-servicios; appointments-combo tests | No alterar nombres ni regla en esta fase |
@@ -73,3 +75,7 @@ Para esta tabla, la obligatoriedad exacta en la rúbrica queda **por confirmar**
 ## INSTRUCCIONES DE CONTINUIDAD PARA FASE 2
 
 Completar O09–O14 con evidencia oficial actual antes de afirmar conformidad total. Si el adjunto agrega requisitos, crear filas nuevas con referencia a página; no reinterpretar esta tabla como rúbrica. Conservar los niveles M/I/H al reutilizar resultados. Aplicar únicamente las tareas priorizadas del [plan](01-plan-implementacion.md) con autorización correspondiente.
+
+## INSTRUCCIONES DE CONTINUIDAD PARA FASE 3
+
+Consultar [continuidad de fase 3](02-continuidad-fase-3.md). No volver a corregir F01 ni la sesión d05270c. T14 está validado localmente, no en Vercel. S01 sigue P0 y requiere autorización específica; O09–O14 siguen sin evidencia oficial actual. F02/P2 no se modificó.

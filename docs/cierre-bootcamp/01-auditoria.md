@@ -1,5 +1,7 @@
 # Auditoría integral del MVP — 16/12/2026
 
+Seguimiento posterior: [fase 2](02-implementacion.md) corrige F01 solo localmente. Este informe conserva los hallazgos y resultados de fase 1; consultar la matriz actualizada y la continuidad de fase 3 para el estado de resolución, sin inferir publicación.
+
 ## Resumen ejecutivo
 
 El MVP compila, sus pruebas seleccionadas pasan y producción responde. No se puede certificar conformidad con **todos** los requisitos oficiales: falta el PDF de mínimos y rúbrica que Academy protege con autenticación. Tampoco se certifica la entrega académica actual a partir de una exportación antigua.
