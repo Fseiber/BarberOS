@@ -69,12 +69,14 @@ function AdministracionBarberos() {
     <section className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><p className="eyebrow mb-3">Equipo</p><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Barberos</h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Gestioná los perfiles, su estado y los servicios que ofrece cada barbero.</p></div>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Gestioná los perfiles, su estado y los servicios que ofrece cada barbero.</p>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Desactivar retira al barbero del catálogo y de nuevas reservas. Su perfil se conserva en Todos e Inactivos para consultar el historial. Elegí Activos para ocultar los desactivados.</p></div>
         <Button onClick={() => abrir({ tipo: "nuevo" })} disabled={ocupado}>Nuevo barbero</Button>
       </div>
       {aviso && <div className="space-y-3"><p role="status" className="panel-success">{aviso}</p>
         <p className="text-sm text-muted">Para recibir reservas necesita cuenta y perfil activos, servicios asignados y semana laboral guardada.</p>
         <EnlaceBoton href="/panel/horarios" variant="secondary">Configurar horarios del barbero</EnlaceBoton></div>}
+      {edicion && <p role="status" className="text-sm text-muted">Para activar o desactivar un barbero, terminá o cerrá primero el formulario abierto.</p>}
       <div className="grid gap-4 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2">
         <label className="panel-filter" htmlFor="buscar-barbero">Buscar por nombre
           <input id="buscar-barbero" type="search" className="panel-control" placeholder="Ej.: Facu" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
@@ -119,7 +121,7 @@ function AdministracionBarberos() {
               <Button variant="secondary" disabled={ocupado} onClick={() => abrir({ tipo: "editar", barbero })}>Editar {barbero.displayName}</Button>
               {barbero.active && <Button variant="secondary" disabled={ocupado} onClick={() => abrir({ tipo: "servicios", barbero })}>Servicios</Button>}
               <Button variant="secondary" disabled={ocupado} onClick={() => { setConfirmacion(barbero); setErrorAccion(null); setAviso(null); }}>
-                {barbero.active ? "Desactivar" : "Activar"}</Button>
+                {barbero.active ? "Desactivar barbero" : "Activar barbero"}</Button>
             </div>
             {confirmacion?.id === barbero.id && <div role="group" aria-label={(barbero.active ? "Confirmar desactivación de " : "Confirmar activación de ") + barbero.displayName}
               className="mt-4 rounded-xl border border-amber-300/50 p-4">
@@ -132,6 +134,7 @@ function AdministracionBarberos() {
                 <Button variant="secondary" disabled={procesando} onClick={() => { setConfirmacion(null); setErrorAccion(null); }}>Volver</Button>
               </div>
               {errorAccion && <MensajeError error={errorAccion} titulo={barbero.active ? "No se pudo desactivar" : "No se pudo activar"} className="mt-4" />}
+              {errorAccion?.codigo === "TURNOS_AFECTADOS" && <div className="mt-2 space-y-2"><p className="text-sm text-muted">Revisá la agenda y resolvé las reservas pendientes antes de volver a intentar la baja. No se modificó el estado del profesional.</p><EnlaceBoton href="/panel/agenda" variant="secondary">Ir a la agenda</EnlaceBoton></div>}
             </div>}
           </article>)}
         </div>
