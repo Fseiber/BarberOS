@@ -7,6 +7,7 @@ import {
   crearUsuario,
   desactivarUsuario,
   listarUsuarios,
+  listarRoles,
   manejarErroresUsuarios,
   obtenerUsuario,
 } from "./users.controller";
@@ -15,6 +16,7 @@ const rutasUsuarios = Router();
 
 rutasUsuarios.use(autenticar, requerirRol("ADMIN"), json({ limit: "16kb" }));
 rutasUsuarios.get("/", listarUsuarios);
+rutasUsuarios.get("/roles", listarRoles);
 rutasUsuarios.get("/:id", obtenerUsuario);
 rutasUsuarios.post("/", crearUsuario);
 rutasUsuarios.patch("/:id", actualizarUsuario);

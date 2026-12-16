@@ -16,6 +16,10 @@ export async function listarUsuarios(solicitud: Request, respuesta: Response) {
   respuesta.status(200).json(resultado);
 }
 
+export async function listarRoles(_solicitud: Request, respuesta: Response) {
+  respuesta.json({ datos: await servicioUsuarios.listarRoles() });
+}
+
 export async function obtenerUsuario(solicitud: Request, respuesta: Response) {
   const { id } = esquemaIdUsuario.parse(solicitud.params, opcionesValidacion);
   const usuario = await servicioUsuarios.obtenerUsuario(id);

@@ -25,9 +25,15 @@ const camposPublicosUsuario = {
   phone: true,
   enabled: true,
   roleId: true,
+  role: { select: { id: true, name: true } },
+  barberProfile: { select: { id: true } },
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.UserSelect;
+
+export async function listarRoles() {
+  return prisma.role.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } });
+}
 
 function traducirErrorPrisma(error: unknown): never {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
