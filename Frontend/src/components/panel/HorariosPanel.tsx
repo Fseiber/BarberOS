@@ -11,7 +11,7 @@ import { aErrorApi, api, type ErrorApi } from "@/lib/api";
 import { consultarBarberosAdmin } from "@/lib/barberos-panel";
 import {
   construirBloqueo, describirBloqueo, DIAS_SEMANA, hoyLocal, intervalosParaGuardar, MAX_INTERVALOS,
-  semanaModificada, sumarDias, TIPOS_BLOQUEO, validarSemana, type FilaIntervalo, type FormBloqueo,
+  normalizarHoraSemanal, semanaModificada, sumarDias, TIPOS_BLOQUEO, validarSemana, type FilaIntervalo, type FormBloqueo,
 } from "@/lib/horarios-panel";
 import { permisosPanel } from "@/lib/permisos-panel";
 import type { AgendaBarbero, BarberoAdmin, BloqueoAgenda, TipoBloqueo } from "@/types/api";
@@ -81,8 +81,9 @@ function AgendaEditable({ barbero, agenda, recargar, avisar }: {
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<ErrorApi | null>(null);
   const enCurso = useRef(false);
-  const validacion = validarSemana(filas);
-  const modificada = semanaModificada(agenda.intervals, filas);
+  const normalizadas = filas.map((f) => ({ ...f, start: normalizarHoraSemanal(f.start, "start"), end: normalizarHoraSemanal(f.end, "end") }));
+  const validacion = validarSemana(normalizadas);
+  const modificada = semanaModificada(agenda.intervals, normalizadas);
   const desactualizada = error?.codigo === "AGENDA_DESACTUALIZADA";
 
   function cambiar(clave: string, campo: "start" | "end", valor: string) {
@@ -96,10 +97,11 @@ function AgendaEditable({ barbero, agenda, recargar, avisar }: {
   async function guardar() {
     if (enCurso.current) return;
     setMostrarErrores(true);
+    setFilas(normalizadas);
     if (!validacion.valido || !modificada) return;
     enCurso.current = true; setGuardando(true); setError(null);
     try {
-      await api.panel.guardarSemana(token, barbero.id, agenda.version, intervalosParaGuardar(filas));
+      await api.panel.guardarSemana(token, barbero.id, agenda.version, intervalosParaGuardar(normalizadas));
       avisar(`Horario de ${barbero.displayName} guardado.`);
       recargar();
     } catch (causa) { revisarError(causa); setError(aErrorApi(causa)); }
@@ -111,7 +113,7 @@ function AgendaEditable({ barbero, agenda, recargar, avisar }: {
       <section className="rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-labelledby="titulo-semana">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div><h2 id="titulo-semana" className="text-xl font-semibold">Semana de {barbero.displayName}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">Horas locales ({agenda.timeZone}). Podés cargar varios intervalos por día, por ejemplo 09:00–13:00 y 16:00–21:00. Un día sin intervalos queda cerrado.</p></div>
+            <p className="mt-2 text-sm leading-6 text-muted">Horas locales ({agenda.timeZone}). Podés escribir cuatro dígitos, como 0900, o usar 09:00. Podés cargar varios intervalos por día, por ejemplo 09:00–13:00 y 16:00–21:00. Un día sin intervalos queda cerrado.</p></div>
           <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">Versión {agenda.version}</span>
         </div>
         <fieldset disabled={guardando} className="mt-6 grid min-w-0 gap-3">
@@ -127,10 +129,12 @@ function AgendaEditable({ barbero, agenda, recargar, avisar }: {
                   return <div key={f.clave} className="grid min-w-0 gap-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <input aria-label={`${nombre}: inicio`} className="panel-control w-24! min-w-0" inputMode="numeric" placeholder="09:00" maxLength={5}
-                        value={f.start} aria-invalid={!!fallo} onChange={(e) => cambiar(f.clave, "start", e.target.value)} />
+                        value={f.start} aria-invalid={!!fallo} onChange={(e) => cambiar(f.clave, "start", e.target.value)}
+                        onBlur={(e) => cambiar(f.clave, "start", normalizarHoraSemanal(e.target.value, "start"))} />
                       <span aria-hidden="true" className="text-muted">–</span>
                       <input aria-label={`${nombre}: fin`} className="panel-control w-24! min-w-0" inputMode="numeric" placeholder="13:00" maxLength={5}
-                        value={f.end} aria-invalid={!!fallo} onChange={(e) => cambiar(f.clave, "end", e.target.value)} />
+                        value={f.end} aria-invalid={!!fallo} onChange={(e) => cambiar(f.clave, "end", e.target.value)}
+                        onBlur={(e) => cambiar(f.clave, "end", normalizarHoraSemanal(e.target.value, "end"))} />
                       <Button variant="secondary" className="min-h-11! px-4! py-2!" onClick={() => quitar(f.clave)} aria-label={`Quitar intervalo de ${nombre}`}>Quitar</Button>
                     </div>
                     {fallo && <span className="text-sm text-red-200">{fallo}</span>}

@@ -19,6 +19,12 @@ export const MAX_INTERVALOS = 56;
 const HORA_INICIO = /^(?:[01]\d|2[0-3]):[0-5]\d$/u;
 const HORA_FIN = /^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/u;
 
+/** Solo convierte horas completas y válidas; nunca corrige ni borra entradas inválidas. */
+export function normalizarHoraSemanal(valor: string, campo: "start" | "end") {
+  const candidata = /^\d{4}$/u.test(valor) ? `${valor.slice(0, 2)}:${valor.slice(2)}` : valor;
+  return (campo === "start" ? HORA_INICIO : HORA_FIN).test(candidata) ? candidata : valor;
+}
+
 export type FilaIntervalo = IntervaloSemanal & { clave: string };
 
 export function minutos(hora: string) {
@@ -32,7 +38,7 @@ export function validarSemana(filas: FilaIntervalo[]) {
   const generales: string[] = [];
   if (filas.length > MAX_INTERVALOS) generales.push(`Se admiten como máximo ${MAX_INTERVALOS} intervalos por semana.`);
   for (const fila of filas) {
-    if (!HORA_INICIO.test(fila.start) || !HORA_FIN.test(fila.end)) errores[fila.clave] = "Usá horas HH:MM (el fin puede ser 24:00).";
+    if (!HORA_INICIO.test(fila.start) || !HORA_FIN.test(fila.end)) errores[fila.clave] = "Ingresá una hora válida con cuatro dígitos (0900) o HH:mm (09:00). Solo el fin admite 2400 o 24:00.";
     else if (minutos(fila.start) >= minutos(fila.end)) errores[fila.clave] = "El inicio debe ser anterior al fin.";
   }
   for (const { weekday } of DIAS_SEMANA) {
