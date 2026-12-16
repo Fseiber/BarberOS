@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import type { BarberoAdmin, DatosEditarBarbero, RespuestaPaginada, UsuarioAdmin } from "@/types/api";
+import type { BarberoAdmin, DatosCuentaBarbero, DatosEditarBarbero, RespuestaPaginada, UsuarioAdmin } from "@/types/api";
 
 export type CamposBarbero = { displayName: string; bio: string };
 export type ErroresBarbero = Partial<Record<keyof CamposBarbero | "userId", string>>;
@@ -22,10 +22,22 @@ export function cambiosBarbero(original: BarberoAdmin, datos: { displayName: str
   return Object.keys(cambios).length ? cambios : null;
 }
 
-/** Cuentas habilitadas que todavía no tienen perfil. El rol lo valida la API (409 CUENTA_NO_ELEGIBLE). */
+/** Solo BARBER habilitados sin perfil, incluyendo perfiles inactivos. La API revalida al vincular. */
 export function usuariosSinPerfil(usuarios: UsuarioAdmin[], barberos: BarberoAdmin[]) {
   const conPerfil = new Set(barberos.map((b) => b.userId));
-  return usuarios.filter((u) => u.enabled && !conPerfil.has(u.id));
+  return usuarios.filter((u) => u.enabled && u.role?.name === "BARBER" && u.barberProfile === null && !conPerfil.has(u.id));
+}
+
+export function validarCuentaBarbero(datos: DatosCuentaBarbero) {
+  const errores: Partial<Record<keyof DatosCuentaBarbero, string>> = {};
+  for (const campo of ["name", "surname"] as const) {
+    if (!datos[campo].trim() || datos[campo].trim().length > 100 || datos[campo].includes("\0")) errores[campo] = "Ingresá entre 1 y 100 caracteres.";
+  }
+  if (datos.email.trim().length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(datos.email.trim())) errores.email = "Ingresá un correo válido.";
+  if (datos.password.length < 12 || datos.password.length > 128 || !datos.password.trim() || new TextEncoder().encode(datos.password).length > 72) {
+    errores.password = "Usá al menos 12 caracteres y como máximo 72 bytes UTF-8. Recomendamos una contraseña aleatoria de un gestor.";
+  }
+  return errores;
 }
 
 export function filtrarBarberos(barberos: BarberoAdmin[], busqueda: string, estado: "todos" | "activos" | "inactivos") {

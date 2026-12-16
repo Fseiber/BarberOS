@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { AsignarServicios } from "@/components/panel/AsignarServicios";
 import { FormularioBarbero } from "@/components/panel/FormularioBarbero";
 import { useSesion } from "@/components/panel/ProveedorSesion";
-import { Button } from "@/components/ui/Button";
+import { Button, EnlaceBoton } from "@/components/ui/Button";
 import { EstadoCarga } from "@/components/ui/EstadoCarga";
 import { EstadoVacio } from "@/components/ui/EstadoVacio";
 import { MensajeError } from "@/components/ui/MensajeError";
@@ -70,9 +70,11 @@ function AdministracionBarberos() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><p className="eyebrow mb-3">Equipo</p><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Barberos</h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Gestioná los perfiles, su estado y los servicios que ofrece cada barbero.</p></div>
-        <Button onClick={() => abrir({ tipo: "nuevo" })} disabled={ocupado}>Nuevo perfil</Button>
+        <Button onClick={() => abrir({ tipo: "nuevo" })} disabled={ocupado}>Nuevo barbero</Button>
       </div>
-      {aviso && <p role="status" className="panel-success">{aviso}</p>}
+      {aviso && <div className="space-y-3"><p role="status" className="panel-success">{aviso}</p>
+        <p className="text-sm text-muted">Para recibir reservas necesita cuenta y perfil activos, servicios asignados y semana laboral guardada.</p>
+        <EnlaceBoton href="/panel/horarios" variant="secondary">Configurar horarios del barbero</EnlaceBoton></div>}
       <div className="grid gap-4 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2">
         <label className="panel-filter" htmlFor="buscar-barbero">Buscar por nombre
           <input id="buscar-barbero" type="search" className="panel-control" placeholder="Ej.: Facu" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
@@ -84,7 +86,9 @@ function AdministracionBarberos() {
         </label>
       </div>
 
-      {edicion?.tipo === "nuevo" && <FormularioBarbero barberos={barberos.datos ?? []} alGuardar={terminado} cerrar={() => setEdicion(null)} alProcesar={setProcesando} />}
+      {edicion?.tipo === "nuevo" && <FormularioBarbero barberos={barberos.datos ?? []} alGuardar={terminado}
+        alCrear={(barbero) => { setBusqueda(""); setEstado("todos"); setEdicion({ tipo: "servicios", barbero }); setAviso(`Perfil de ${barbero.displayName} creado. Paso 2: asigná sus servicios. Paso 3: configurá sus horarios.`); barberos.recargar(); }}
+        cerrar={() => setEdicion(null)} alProcesar={setProcesando} />}
 
       {barberos.cargando && <EstadoCarga mensaje="Cargando barberos…" />}
       {barberos.error && <MensajeError titulo="No pudimos cargar los barberos" error={barberos.error}
@@ -94,7 +98,7 @@ function AdministracionBarberos() {
           <p className="text-sm text-muted">{visibles.length} perfiles{busqueda ? " que coinciden con la búsqueda" : ""}</p>
           <Button variant="secondary" onClick={barberos.recargar} disabled={ocupado}>Actualizar listado</Button>
         </div>
-        {!visibles.length && <EstadoVacio titulo={busqueda ? "Sin coincidencias" : "No hay perfiles"} descripcion={busqueda ? "Probá con otro nombre." : "Creá un perfil con el botón Nuevo perfil."} />}
+        {!visibles.length && <EstadoVacio titulo={busqueda ? "Sin coincidencias" : "No hay perfiles"} descripcion={busqueda ? "Probá con otro nombre." : "Creá una cuenta y su perfil con el botón Nuevo barbero."} />}
         <div className="grid min-w-0 gap-4 xl:grid-cols-2">
           {visibles.map((barbero) => <article key={barbero.id} className="min-w-0 rounded-2xl border border-line bg-surface p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">

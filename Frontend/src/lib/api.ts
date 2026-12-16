@@ -27,6 +27,7 @@ import type {
   TurnoPublico,
   Usuario,
   UsuarioAdmin,
+  DatosCuentaBarbero,
 } from "@/types/api";
 
 // En el navegador se usa la ruta relativa /api, que Next.js reenvía a Express (ver next.config.ts).
@@ -239,6 +240,15 @@ export const api = {
       solicitar<RespuestaPaginada<BarberoAdmin>>("/barbers/admin", { token, consulta: filtros, signal }),
     listarUsuarios: (token: string, filtros: FiltrosPaginacion = {}, { signal }: ConSenal = {}) =>
       solicitar<RespuestaPaginada<UsuarioAdmin>>("/users", { token, consulta: filtros, signal }),
+    listarRoles: async (token: string) =>
+      (await solicitar<RespuestaDatos<Usuario["role"][]>>("/users/roles", { token })).datos,
+    crearCuentaBarbero: async (token: string, datos: DatosCuentaBarbero) => {
+      const rol = (await api.panel.listarRoles(token)).find((r) => r.name === "BARBER");
+      if (!rol) throw new ErrorApi(409, "ROL_INEXISTENTE", "No está configurado el rol BARBER. Contactá al administrador.");
+      return (await solicitar<RespuestaDatos<UsuarioAdmin>>("/users", {
+        metodo: "POST", token, cuerpo: { ...datos, roleId: rol.id },
+      })).datos;
+    },
     crearBarbero: async (token: string, datos: DatosCrearBarbero) =>
       (await solicitar<RespuestaDatos<BarberoAdmin>>("/barbers", { metodo: "POST", token, cuerpo: datos })).datos,
     editarBarbero: async (token: string, id: string, datos: DatosEditarBarbero) =>

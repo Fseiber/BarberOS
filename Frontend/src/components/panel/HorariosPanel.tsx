@@ -43,7 +43,8 @@ function AdministracionHorarios() {
   return (
     <section className="space-y-6">
       <div><p className="eyebrow mb-3">Disponibilidad</p><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Horarios</h1>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Configurá la semana laboral de cada barbero y bloqueá fechas puntuales.</p></div>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Configurá la semana laboral de cada barbero y bloqueá fechas puntuales.</p>
+        <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Para un barbero nuevo: elegilo, agregá intervalos por día, escribí ambas horas (por ejemplo, 09:00 y 13:00) y pulsá Guardar horario. Los días sin intervalos quedan cerrados. También necesita servicios asignados.</p></div>
       {aviso && <p role="status" className="panel-success">{aviso}</p>}
       <div className="grid gap-4 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2">
         <label className="panel-filter" htmlFor="horario-barbero">Barbero

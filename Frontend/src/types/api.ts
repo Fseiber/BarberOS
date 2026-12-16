@@ -179,8 +179,9 @@ export type Sesion = {
 /** GET /api/barbers/admin: incluye perfiles inactivos. */
 export type BarberoAdmin = Barbero & { userId: string; scheduleVersion: number };
 
-/** GET /api/users (sin credenciales ni nombre de rol). */
-export type UsuarioAdmin = Omit<Usuario, "role"> & { createdAt: string; updatedAt: string };
+/** GET /api/users: identidad, rol y asociación, sin credenciales. */
+export type UsuarioAdmin = Usuario & { barberProfile: { id: string } | null; createdAt: string; updatedAt: string };
+export type DatosCuentaBarbero = { name: string; surname: string; email: string; password: string };
 
 /** POST /api/barbers */
 export type DatosCrearBarbero = { userId: string; displayName: string; bio: string | null };

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { api, ErrorApi } from "../src/lib/api";
-import { cambiosBarbero, consultarBarberosAdmin, filtrarBarberos, usuariosSinPerfil, validarBarbero } from "../src/lib/barberos-panel";
+import { cambiosBarbero, consultarBarberosAdmin, filtrarBarberos, usuariosSinPerfil, validarBarbero, validarCuentaBarbero } from "../src/lib/barberos-panel";
 import { construirBloqueo, desfaseZona, intervalosParaGuardar, semanaModificada, validarSemana, type FilaIntervalo } from "../src/lib/horarios-panel";
 import { permisosPanel } from "../src/lib/permisos-panel";
 import type { BarberoAdmin, UsuarioAdmin } from "../src/types/api";
@@ -59,12 +59,51 @@ test("Perfiles: validación, cambios mínimos, cuentas disponibles y filtros", (
   const facu = perfil("1", "Facu", true);
   assert.equal(cambiosBarbero(facu, { displayName: "Facu", bio: null }), null);
   assert.deepEqual(cambiosBarbero(facu, { displayName: "Facundo", bio: null }), { displayName: "Facundo" });
-  const usuarios = [{ id: "u-1", enabled: true }, { id: "u-9", enabled: true }, { id: "u-8", enabled: false }] as UsuarioAdmin[];
+  const usuarios = [
+    { id: "u-1", enabled: true, role: { name: "BARBER" }, barberProfile: null },
+    { id: "u-9", enabled: true, role: { name: "BARBER" }, barberProfile: null },
+    { id: "u-8", enabled: false, role: { name: "BARBER" }, barberProfile: null },
+    { id: "cliente", enabled: true, role: { name: "CLIENT" }, barberProfile: null },
+    { id: "admin", enabled: true, role: { name: "ADMIN" }, barberProfile: null },
+    { id: "asociado", enabled: true, role: { name: "BARBER" }, barberProfile: { id: "inactivo" } },
+  ] as UsuarioAdmin[];
   assert.deepEqual(usuariosSinPerfil(usuarios, [facu]).map((u) => u.id), ["u-9"]);
   const lista = [facu, perfil("2", "Matí", false)];
   assert.equal(filtrarBarberos(lista, "", "todos").length, 2);
   assert.deepEqual(filtrarBarberos(lista, "mati", "inactivos").map((b) => b.id), ["2"]);
   assert.equal(filtrarBarberos(lista, "", "activos").length, 1);
+});
+
+test("Contraseña de alta: mínimo, espacios y límite UTF-8 sin truncar", () => {
+  const base = { name: "Prueba", surname: "Local", email: "mock@example.invalid" };
+  for (const password of ["", " ".repeat(12), "x".repeat(11), "á".repeat(37)]) {
+    assert.ok(validarCuentaBarbero({ ...base, password }).password);
+  }
+  assert.deepEqual(validarCuentaBarbero({ ...base, password: "á".repeat(36) }), {});
+});
+
+test("Alta BARBER resuelve el rol real y usa POST /users; no envía un rol elegido por el formulario", async (t) => {
+  const llamadas = simular(t, (l) => l.metodo === "GET"
+    ? Response.json({ datos: [{ id: "rol-cliente", name: "CLIENT" }, { id: "rol-barbero", name: "BARBER" }] })
+    : Response.json({ datos: { id: "nueva", role: { name: "BARBER" }, barberProfile: null } }, { status: 201 }));
+  const datos = { name: "Prueba", surname: "Local", email: "mock@example.invalid", password: crypto.randomUUID() };
+  await api.panel.crearCuentaBarbero("", datos);
+  assert.deepEqual(llamadas.map((l) => `${l.metodo} ${l.ruta}`), ["GET /api/users/roles", "POST /api/users"]);
+  assert.equal((llamadas[1]!.cuerpo as { roleId: string }).roleId, "rol-barbero");
+  assert.ok(llamadas.every((l) => l.auth === undefined));
+});
+
+test("Sin rol BARBER no crea cuentas; errores de correo duplicado no reintentan escrituras", async (t) => {
+  const datos = { name: "Prueba", surname: "Local", email: "mock@example.invalid", password: crypto.randomUUID() };
+  let sinRol = true;
+  const llamadas = simular(t, (l) => l.metodo === "GET"
+    ? Response.json({ datos: sinRol ? [] : [{ id: "rol-barbero", name: "BARBER" }] })
+    : Response.json({ error: { codigo: "EMAIL_DUPLICADO", mensaje: "Correo ya registrado." } }, { status: 409 }));
+  await assert.rejects(api.panel.crearCuentaBarbero("", datos), (e: unknown) => e instanceof ErrorApi && e.codigo === "ROL_INEXISTENTE");
+  assert.equal(llamadas.length, 1);
+  sinRol = false;
+  await assert.rejects(api.panel.crearCuentaBarbero("", datos), (e: unknown) => e instanceof ErrorApi && e.codigo === "EMAIL_DUPLICADO");
+  assert.equal(llamadas.filter((l) => l.metodo === "POST").length, 1);
 });
 
 test("Permisos de presentación: secciones solo para ADMIN", () => {
