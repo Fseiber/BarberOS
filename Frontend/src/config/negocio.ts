@@ -14,9 +14,10 @@ export const negocio = {
   ],
 } as const;
 
-export function equipoPublico<T extends { displayName: string }>(perfiles: T[]): T[] {
-  return negocio.equipo.flatMap(({ nombre }) => {
-    const perfil = perfiles.find((p) => p.displayName.trim().toLowerCase() === nombre.toLowerCase());
-    return perfil ? [perfil] : [];
-  });
+/** Orden de presentación; la API decide qué perfiles pueden mostrarse. */
+export function equipoPublico<T extends { displayName: string }>(perfiles: readonly T[]): T[] {
+  const orden = new Map<string, number>(negocio.equipo.map(({ nombre }, indice) => [nombre.toLowerCase(), indice]));
+  const posicion = (perfil: T) => orden.get(perfil.displayName.trim().toLowerCase()) ?? orden.size;
+  // Sort estable sobre una copia: incluye todos, conserva IDs y el orden API de los nuevos.
+  return [...perfiles].sort((a, b) => posicion(a) - posicion(b));
 }

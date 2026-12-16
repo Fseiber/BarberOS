@@ -72,7 +72,7 @@ export default async function HomePage() {
       <section aria-labelledby="barbers-title" className="border-y border-line bg-surface/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
           <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div id="barbers-title"><SectionTitle eyebrow="02 / El equipo" title="Elegí con quién." description="Facu, Mati, Gustavo y Gabriel. Cuatro opciones para tu próximo turno." /></div>
+            <div id="barbers-title"><SectionTitle eyebrow="02 / El equipo" title="Elegí con quién." description="Conocé a nuestros profesionales y elegí con quién reservar tu próximo turno." /></div>
             <Link href="/barberos" className="public-text-link">Conocer al equipo <span aria-hidden="true">↗</span></Link>
           </div>
           {barberos.error && <ErrorRecargable error={barberos.error} titulo="No pudimos cargar los barberos" />}

@@ -6,7 +6,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { cargarBarberos } from "@/lib/datos-publicos";
 import { equipoPublico } from "@/config/negocio";
 
-export const metadata: Metadata = { title: "Barberos | BarberOS", description: "Conocé a Facu, Mati, Gustavo y Gabriel. Elegí con quién reservar tu próximo turno." };
+export const metadata: Metadata = { title: "Barberos | BarberOS", description: "Conocé a nuestros profesionales. Elegí con quién reservar tu próximo turno." };
 
 export default async function BarbersPage() {
   const { datos: barberos, error } = await cargarBarberos();
@@ -15,7 +15,7 @@ export default async function BarbersPage() {
     <div className="public-theme">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <p className="public-page-number" aria-hidden="true">02 / EL EQUIPO</p>
-        <SectionTitle as="h1" eyebrow="Elegí con quién atenderte" title="Cuatro nombres. Tu próximo estilo." description="Facu, Mati, Gustavo y Gabriel. Consultá los servicios de cada uno y encontrá un horario que vaya con vos." />
+        <SectionTitle as="h1" eyebrow="Elegí con quién atenderte" title="El equipo. Tu próximo estilo." description="Conocé a nuestros profesionales, consultá sus servicios y encontrá un horario que vaya con vos." />
         <h2 className="sr-only">Profesionales de BarberOS</h2>
         <div className="mt-12">
           {error && <ErrorRecargable error={error} titulo="No pudimos cargar los barberos" />}
