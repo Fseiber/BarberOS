@@ -1,130 +1,130 @@
-# Plan de rediseÒo integral del frontend
-
-## Base auditada
-
-- Proyecto: C:\Users\Seiber\Desktop\BarberOS.
-- Rama de trabajo: feature/redesign-barberos-ui, creada desde main limpio, commit 385de7a.
-- main y la referencia local origin/main coinciden: 0 commits de diferencia.
-  No se hizo fetch ni se comprobÛ el estado actual del despliegue.
-- Next.js 16.5.0, React 19.3.1, TypeScript 5.9, Tailwind CSS 4.
-- Entorno disponible: Node 24.21.0 y npm 11.19.0; dependencias ya instaladas.
-- Las autorizaciones de este nuevo pedido permiten rama, documentaciÛn y commits
-  locales por etapa. No autorizan push, merge, despliegue o cambios de backend.
-
-## Referencia pendiente
-
-El adjunto recibido contiene exclusivamente Texto pegado.txt; no incluye la imagen
-mencionada como referencia principal. No confundir los wireframes en docs/diseno
-con esa imagen. Hasta recibirla quedan pendientes composiciÛn, tipografÌa final,
-direcciÛn fotogr·fica y comparaciÛn visual. No se declara implementado el rediseÒo.
-
-## Inventario y alcance por pantalla
-
-| Rutas | Componentes que se reutilizan | IntervenciÛn visual |
-| --- | --- | --- |
-| / | HomePage, Header, Navbar, Footer, SectionTitle | Hero con imagen licenciada, presentaciÛn, proceso de reserva, cat·logo y equipo reales |
-| /servicios | ServiceCard y estados compartidos | Tarjetas, iconografÌa, precio y duraciÛn, enlaces reales |
-| /barberos | BarberCard, equipoPublico | Tarjetas din·micas para todos los perfiles, servicios y avatar disponibles |
-| /reservar | FormularioReserva, Paso, ProgresoReserva, ResumenReserva | Pasos, calendario, selecciÛn, datos, resumen y confirmaciÛn |
-| /reserva/[id] | GestionReserva | Ticket, estado, detalles y cancelaciÛn autorizada |
-| /panel/login, /registro | FormularioLogin, FormularioRegistro | Formularios y mensajes coherentes |
-| /cuenta | CuentaCliente | PresentaciÛn de la cuenta CLIENT existente |
-| /panel, /panel/agenda | ProveedorSesion, MarcoPanel, Agenda, CalendarioSemana, TurnoPanel | Dashboard y agenda seg˙n permisos; /panel conserva su redirecciÛn |
-| /panel/servicios | ServiciosPanel, FormularioServicio | Cat·logo administrativo y acciones existentes |
-| /panel/barberos | BarberosPanel y formularios de perfil/cuenta/asignaciÛn | GestiÛn profesional, estados y confirmaciones |
-| /panel/horarios | HorariosPanel, intervalos y bloqueos existentes | Editor semanal, excepciones, conflictos y ayudas |
-
-No crear mÛdulos de usuarios, historial CLIENT, reprogramaciÛn ni mÈtricas que
-no existan. La API de usuarios no equivale a un panel visual de usuarios terminado.
-
-## AuditorÌa visual del cÛdigo
-
-globals.css combina tokens dorados originales con public-theme azul y reglas
-booking-theme/panel-theme. Hay colores literales en JSX y CSS, botones y campos
-con convenciones distintas. Unificar el sistema, sin acumular otra capa de
-excepciones ni cambiar handlers o contratos.
-
-La base responsive incluye men˙ p˙blico mÛvil, grillas adaptables, panel lateral
-en escritorio y agenda diaria en mÛvil. La revisiÛn de navegador y las medidas
-360/390 px, tablet y escritorio est·n pendientes. La inspecciÛn de cÛdigo no
-demuestra ausencia de desbordamiento ni accesibilidad completa.
-
-Reutilizar Button/EnlaceBoton, EstadoCarga, EstadoVacio, MensajeError,
-EtiquetaEstado, SectionTitle, tarjetas y calendarios. Extraer primitivas visuales
-solo cuando eliminen duplicaciÛn. Mantener etiquetas y sem·ntica accesibles.
-
-## Tokens y decisiones propuestas
-
-- Fondo: #090B10; superficie: #101827.
-- Texto: #F8F8F8; secundario: #A8AFBC.
-- AcciÛn principal: #C91D25; hover: #E12A32.
-- Dorado de identidad: #C6A46A, limitado a pequeÒos detalles.
-- AÒadir borde, foco, selecciÛn y estados sem·nticos contrastados.
-- Diferenciar marca, error, Èxito y estados de turno mediante texto e iconos.
-- TÌtulos editoriales elegantes; controles, navegaciÛn y paneles sans-serif.
-- Fuentes locales o de sistema para evitar dependencia de red en build.
-- Espaciado consistente, controles t·ctiles amplios, foco visible y movimiento reducido.
-- Imagen del hero: asset local con licencia documentada o creado para el proyecto;
-  ambientaciÛn sin atribuir una fotografÌa genÈrica al negocio o a sus profesionales.
-
-Confirmar proporciones y composiciÛn con la referencia antes de implementar.
-
-## Etapas de implementaciÛn
-
-0. AuditorÌa, baseline y este plan. Recibir imagen y completar revisiÛn responsive.
-1. Tokens y componentes comunes. Validar regresiones, typecheck, lint y build;
-   commit local de sistema de diseÒo.
-2. Inicio, servicios, barberos, header y footer con datos reales; revisar mÛvil
-   y escritorio; verificar y crear commit local.
-3. Reservas, gestiÛn, login, registro y cuenta; conservar flujo y validaciones;
-   pruebas simuladas de escritura y navegador aislado; verificar y commit local.
-4. Paneles ADMIN/BARBER y gestiones ya existentes; conservar permisos, intervalos,
-   bloqueos, versiones y reactivaciones; verificar y commit local.
-5. Responsive, teclado, contraste, foco, modales, tablas, calendarios, textos largos,
-   im·genes, carga, error y vacÌo. Suite completa e informe final con evidencias,
-   limitaciones y lista real de commits. Sin push ni despliegue.
-
-## Invariantes funcionales
-
-Preservar Backend completo, Prisma, migraciones, PostgreSQL, seeds, HTTP, JWT,
-cookies HttpOnly, CSRF, roles y permisos. La sesiÛn actual usa cookie; no volver
-al almacenamiento legado de JWT en el navegador ni introducir Server Actions.
-
-Conservar useSesionVerificada y la identidad de componentes: revalidar sesiÛn
-no debe perder borradores. Mantener normalizaciÛn Android 1430 -> 14:30, incluso
-al guardar sin blur, y sus lÌmites. No volver a filtrar barberos por nombres.
-
-Conservar baja lÛgica/reactivaciÛn, conflictos TURNOS_AFECTADOS, exclusiÛn del
-combo, zona Argentina, disponibilidad, idempotencia, snapshots, superposiciÛn,
-token privado y reglas temporales de estados y cancelaciÛn.
-
-## Baseline ejecutado
-
-Comando desde Frontend:
-
-node --require ../Backend/tests/helpers/register-typescript.cjs --test tests/*.test.ts tests/*.test.cjs
-
-Resultado antes del rediseÒo: 135 aprobadas, 0 fallidas, 0 omitidas.
-Incluye horarios Android, sesiÛn/borradores, cat·logo, baja lÛgica de barberos,
-servicios, agenda y flujo de reservas con respuestas simuladas.
-No se escribieron datos en PostgreSQL ni se crearon reservas reales.
-
-Typecheck, lint, build y validaciÛn en navegador del rediseÒo: pendientes,
-porque todavÌa no se modificÛ cÛdigo visual. No equivaler tests simulados
-a una prueba real de navegador o a teclado Android fÌsico.
-
-## Aislamiento de pruebas
-
-No usar producciÛn como fixture. Revisar BARBEROS_API_URL antes de levantar Next
-y emplear API en memoria para todas las escrituras. La configuraciÛn actual exige
-un origen HTTPS explÌcito en build de producciÛn; prever un origen de prueba
-aislado y nunca guardar credenciales en documentaciÛn, capturas o commits.
-
-Antes de cada etapa ejecutar los checks pertinentes; al final ejecutar toda la
-suite frontend, typecheck, lint, build y controles de permisos/flujo en navegador.
-El informe final solo se crear· cuando existan resultados del rediseÒo.
-
-## Referencia recibida
-Imagen aportada por el usuario: barberÌa oscura, botones rojos, tÌtulos serif,
-superficies azul oscuro, barber pole tricolor y detalles dorados. Se adopta su
-lenguaje visual sin replicar mÈtricas, historial o reprogramaciÛn ilustrativos.
+# Plan de redise√±o integral del frontend
+
+## Base auditada
+
+- Proyecto: C:\Users\Seiber\Desktop\BarberOS.
+- Rama de trabajo: feature/redesign-barberos-ui, creada desde main limpio, commit 385de7a.
+- main y la referencia local origin/main coinciden: 0 commits de diferencia.
+  No se hizo fetch ni se comprob√≥ el estado actual del despliegue.
+- Next.js 16.5.0, React 19.3.1, TypeScript 5.9, Tailwind CSS 4.
+- Entorno disponible: Node 24.21.0 y npm 11.19.0; dependencias ya instaladas.
+- Las autorizaciones de este nuevo pedido permiten rama, documentaci√≥n y commits
+  locales por etapa. No autorizan push, merge, despliegue o cambios de backend.
+
+## Referencia pendiente
+
+El adjunto recibido contiene exclusivamente Texto pegado.txt; no incluye la imagen
+mencionada como referencia principal. No confundir los wireframes en docs/diseno
+con esa imagen. Hasta recibirla quedan pendientes composici√≥n, tipograf√≠a final,
+direcci√≥n fotogr√°fica y comparaci√≥n visual. No se declara implementado el redise√±o.
+
+## Inventario y alcance por pantalla
+
+| Rutas | Componentes que se reutilizan | Intervenci√≥n visual |
+| --- | --- | --- |
+| / | HomePage, Header, Navbar, Footer, SectionTitle | Hero con imagen licenciada, presentaci√≥n, proceso de reserva, cat√°logo y equipo reales |
+| /servicios | ServiceCard y estados compartidos | Tarjetas, iconograf√≠a, precio y duraci√≥n, enlaces reales |
+| /barberos | BarberCard, equipoPublico | Tarjetas din√°micas para todos los perfiles, servicios y avatar disponibles |
+| /reservar | FormularioReserva, Paso, ProgresoReserva, ResumenReserva | Pasos, calendario, selecci√≥n, datos, resumen y confirmaci√≥n |
+| /reserva/[id] | GestionReserva | Ticket, estado, detalles y cancelaci√≥n autorizada |
+| /panel/login, /registro | FormularioLogin, FormularioRegistro | Formularios y mensajes coherentes |
+| /cuenta | CuentaCliente | Presentaci√≥n de la cuenta CLIENT existente |
+| /panel, /panel/agenda | ProveedorSesion, MarcoPanel, Agenda, CalendarioSemana, TurnoPanel | Dashboard y agenda seg√∫n permisos; /panel conserva su redirecci√≥n |
+| /panel/servicios | ServiciosPanel, FormularioServicio | Cat√°logo administrativo y acciones existentes |
+| /panel/barberos | BarberosPanel y formularios de perfil/cuenta/asignaci√≥n | Gesti√≥n profesional, estados y confirmaciones |
+| /panel/horarios | HorariosPanel, intervalos y bloqueos existentes | Editor semanal, excepciones, conflictos y ayudas |
+
+No crear m√≥dulos de usuarios, historial CLIENT, reprogramaci√≥n ni m√©tricas que
+no existan. La API de usuarios no equivale a un panel visual de usuarios terminado.
+
+## Auditor√≠a visual del c√≥digo
+
+globals.css combina tokens dorados originales con public-theme azul y reglas
+booking-theme/panel-theme. Hay colores literales en JSX y CSS, botones y campos
+con convenciones distintas. Unificar el sistema, sin acumular otra capa de
+excepciones ni cambiar handlers o contratos.
+
+La base responsive incluye men√∫ p√∫blico m√≥vil, grillas adaptables, panel lateral
+en escritorio y agenda diaria en m√≥vil. La revisi√≥n de navegador y las medidas
+360/390 px, tablet y escritorio est√°n pendientes. La inspecci√≥n de c√≥digo no
+demuestra ausencia de desbordamiento ni accesibilidad completa.
+
+Reutilizar Button/EnlaceBoton, EstadoCarga, EstadoVacio, MensajeError,
+EtiquetaEstado, SectionTitle, tarjetas y calendarios. Extraer primitivas visuales
+solo cuando eliminen duplicaci√≥n. Mantener etiquetas y sem√°ntica accesibles.
+
+## Tokens y decisiones propuestas
+
+- Fondo: #090B10; superficie: #101827.
+- Texto: #F8F8F8; secundario: #A8AFBC.
+- Acci√≥n principal: #C91D25; hover: #E12A32.
+- Dorado de identidad: #C6A46A, limitado a peque√±os detalles.
+- A√±adir borde, foco, selecci√≥n y estados sem√°nticos contrastados.
+- Diferenciar marca, error, √©xito y estados de turno mediante texto e iconos.
+- T√≠tulos editoriales elegantes; controles, navegaci√≥n y paneles sans-serif.
+- Fuentes locales o de sistema para evitar dependencia de red en build.
+- Espaciado consistente, controles t√°ctiles amplios, foco visible y movimiento reducido.
+- Imagen del hero: asset local con licencia documentada o creado para el proyecto;
+  ambientaci√≥n sin atribuir una fotograf√≠a gen√©rica al negocio o a sus profesionales.
+
+Confirmar proporciones y composici√≥n con la referencia antes de implementar.
+
+## Etapas de implementaci√≥n
+
+0. Auditor√≠a, baseline y este plan. Recibir imagen y completar revisi√≥n responsive.
+1. Tokens y componentes comunes. Validar regresiones, typecheck, lint y build;
+   commit local de sistema de dise√±o.
+2. Inicio, servicios, barberos, header y footer con datos reales; revisar m√≥vil
+   y escritorio; verificar y crear commit local.
+3. Reservas, gesti√≥n, login, registro y cuenta; conservar flujo y validaciones;
+   pruebas simuladas de escritura y navegador aislado; verificar y commit local.
+4. Paneles ADMIN/BARBER y gestiones ya existentes; conservar permisos, intervalos,
+   bloqueos, versiones y reactivaciones; verificar y commit local.
+5. Responsive, teclado, contraste, foco, modales, tablas, calendarios, textos largos,
+   im√°genes, carga, error y vac√≠o. Suite completa e informe final con evidencias,
+   limitaciones y lista real de commits. Sin push ni despliegue.
+
+## Invariantes funcionales
+
+Preservar Backend completo, Prisma, migraciones, PostgreSQL, seeds, HTTP, JWT,
+cookies HttpOnly, CSRF, roles y permisos. La sesi√≥n actual usa cookie; no volver
+al almacenamiento legado de JWT en el navegador ni introducir Server Actions.
+
+Conservar useSesionVerificada y la identidad de componentes: revalidar sesi√≥n
+no debe perder borradores. Mantener normalizaci√≥n Android 1430 -> 14:30, incluso
+al guardar sin blur, y sus l√≠mites. No volver a filtrar barberos por nombres.
+
+Conservar baja l√≥gica/reactivaci√≥n, conflictos TURNOS_AFECTADOS, exclusi√≥n del
+combo, zona Argentina, disponibilidad, idempotencia, snapshots, superposici√≥n,
+token privado y reglas temporales de estados y cancelaci√≥n.
+
+## Baseline ejecutado
+
+Comando desde Frontend:
+
+node --require ../Backend/tests/helpers/register-typescript.cjs --test tests/*.test.ts tests/*.test.cjs
+
+Resultado antes del redise√±o: 135 aprobadas, 0 fallidas, 0 omitidas.
+Incluye horarios Android, sesi√≥n/borradores, cat√°logo, baja l√≥gica de barberos,
+servicios, agenda y flujo de reservas con respuestas simuladas.
+No se escribieron datos en PostgreSQL ni se crearon reservas reales.
+
+Typecheck, lint, build y validaci√≥n en navegador del redise√±o: pendientes,
+porque todav√≠a no se modific√≥ c√≥digo visual. No equivaler tests simulados
+a una prueba real de navegador o a teclado Android f√≠sico.
+
+## Aislamiento de pruebas
+
+No usar producci√≥n como fixture. Revisar BARBEROS_API_URL antes de levantar Next
+y emplear API en memoria para todas las escrituras. La configuraci√≥n actual exige
+un origen HTTPS expl√≠cito en build de producci√≥n; prever un origen de prueba
+aislado y nunca guardar credenciales en documentaci√≥n, capturas o commits.
+
+Antes de cada etapa ejecutar los checks pertinentes; al final ejecutar toda la
+suite frontend, typecheck, lint, build y controles de permisos/flujo en navegador.
+El informe final solo se crear√° cuando existan resultados del redise√±o.
+
+## Referencia recibida
+Imagen aportada por el usuario: barber√≠a oscura, botones rojos, t√≠tulos serif,
+superficies azul oscuro, barber pole tricolor y detalles dorados. Se adopta su
+lenguaje visual sin replicar m√©tricas, historial o reprogramaci√≥n ilustrativos.

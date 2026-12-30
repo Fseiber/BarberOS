@@ -11,7 +11,7 @@ export function BarberCard({ barber, servicios }: BarberCardProps) {
   return (
     <article className="public-barber-card">
       <div className="public-avatar-panel">
-        <span aria-hidden="true" className="absolute top-5 left-5 text-xs font-medium tracking-widest text-[#A9C6FF]">BARBEROS / EQUIPO</span>
+        <span aria-hidden="true" className="absolute top-5 left-5 text-xs font-medium tracking-widest text-[#C6A46A]">BARBEROS / EQUIPO</span>
         <Image src={presentacion?.avatar ?? "/avatars/barber-1.svg"} alt={`Avatar ilustrado de ${barber.displayName}`} width={260} height={260} className="relative mt-3 h-60 w-60 max-w-full object-contain" />
       </div>
       <div className="flex flex-1 flex-col p-6">

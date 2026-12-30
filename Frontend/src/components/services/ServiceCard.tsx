@@ -6,6 +6,7 @@ export function ServiceCard({ service }: { service: Servicio }) {
   const esCombo = service.name.trim().toLowerCase() === "combo completo";
   return (
     <article className={`public-service-card ${esCombo ? "public-service-featured" : ""}`}>
+      <div aria-hidden="true" className="mb-6 text-3xl text-accent">✂</div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <span className="rounded-full border border-current/20 px-3 py-1 text-xs">
           <span className="sr-only">Duración: </span>{formatearDuracion(service.durationMin)}
