@@ -1,3 +1,4 @@
+import { Brand } from "@/components/ui/Brand";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -15,7 +16,7 @@ export function MarcoPanel({ usuario, cerrarSesion, children }: {
       <aside className="panel-sidebar">
         <div>
           <p className="eyebrow mb-3">Espacio de trabajo</p>
-          <p className="text-lg font-semibold">BarberOS <span className="text-sm font-normal text-muted">/ Panel</span></p>
+          <p><Brand /><span className="mt-2 block text-xs text-muted">Panel de trabajo</span></p>
         </div>
         <nav aria-label="Secciones del panel" className="mt-6">
           {[{ href: "/panel/agenda", texto: "Agenda" }, ...(permisos.esAdmin ? [
