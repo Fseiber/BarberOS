@@ -225,3 +225,22 @@ body {
 .experience-strip h2 { margin-bottom: .6rem; font-size: 1rem; font-weight: 600; }
 .experience-strip p { font-size: .8rem; color: var(--muted); line-height: 1.7; }
 @media(min-width:768px) { .experience-strip { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 2.5rem 2rem; } }
+
+/* Recorrido de reservas y autenticación: presentación sin modificar eventos. */
+.booking-progress { border-radius: 12px; background: #101827; }
+.booking-progress-number { height: 32px; width: 32px; font-weight: 700; }
+.booking-progress-button[aria-current="step"] { color: #FFB4B8; }
+.booking-progress-button[aria-current="step"] .booking-progress-number { border-color: var(--accent); color: white; }
+.booking-option { transition: border-color .15s ease, background .15s ease; }
+.booking-option:hover { border-color: #8C727A; }
+.booking-option:has(input:checked) { border-color: #EF7078; box-shadow: inset 3px 0 var(--accent); }
+.booking-summary { border-top: 3px solid var(--accent); }
+.booking-field, .panel-control { font-size: 1rem; line-height: 1.5; }
+.booking-field::placeholder, .panel-control::placeholder { color: #A8AFBC; opacity: .8; }
+.booking-navigation button { min-height: 48px; }
+.booking-ticket-heading { background: #101827; border-top: 3px solid var(--accent); }
+.auth-page { background: #090B10; }
+.auth-page > div > div { position: relative; overflow: hidden; border-radius: 14px; border-color: #3D485B; }
+.auth-page > div > div::before { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 3px; content: ""; background: linear-gradient(110deg,#C91D25 0 33%,#F8F8F8 33% 66%,#245591 66%); }
+.auth-page h1.font-display { font-family: Georgia,serif; font-weight: 500; letter-spacing: -.035em; }
+@media(prefers-reduced-motion:reduce) { .booking-option { transition: none; } }
