@@ -1,0 +1,86 @@
+[
+  {
+    "path": "/",
+    "width": 360,
+    "content": 345,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 360
+  },
+  {
+    "path": "/barberos",
+    "width": 360,
+    "content": 345,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 360
+  },
+  {
+    "path": "/servicios",
+    "width": 360,
+    "content": 345,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 360
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "content": 375,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 390
+  },
+  {
+    "path": "/barberos",
+    "width": 390,
+    "content": 375,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 390
+  },
+  {
+    "path": "/servicios",
+    "width": 390,
+    "content": 375,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 390
+  },
+  {
+    "path": "/",
+    "width": 768,
+    "content": 753,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 768
+  },
+  {
+    "path": "/barberos",
+    "width": 768,
+    "content": 753,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 768
+  },
+  {
+    "path": "/servicios",
+    "width": 768,
+    "content": 753,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 768
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "content": 1425,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 1440
+  },
+  {
+    "path": "/barberos",
+    "width": 1440,
+    "content": 1425,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 1440
+  },
+  {
+    "path": "/servicios",
+    "width": 1440,
+    "content": 1425,
+    "font": "archivo, \"archivo Fallback\", Arial, Helvetica, sans-serif",
+    "viewport": 1440
+  }
+]

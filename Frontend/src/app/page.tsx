@@ -16,31 +16,30 @@ export default async function HomePage() {
   return (
     <div className="public-theme">
       <section id="inicio" aria-labelledby="welcome-title" className="public-hero border-b border-line">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-12 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-12">
           <div className="relative">
             <p className="public-kicker mb-7 flex items-center gap-3"><span className="size-2 rounded-full bg-accent" aria-hidden="true" />BARBERÍA / {negocio.direccion}</p>
             <h1 id="welcome-title" className="font-display max-w-2xl text-[clamp(2.8rem,6vw,5.6rem)] leading-[1.02] font-medium tracking-[-0.045em]">
-              Tu estilo.<br /><span className="text-[#EF5960]">Tu momento.</span>
+              Tu estilo.<br /><span className="text-[#EF5960]">Tu tiempo.</span><br />Tu barbería.
             </h1>
             <p className="mt-7 max-w-md text-base leading-8 text-muted sm:text-lg">
-              Corte, barba y esos detalles que hacen la diferencia.
-              Elegí tu servicio, tu barbero y el momento para vos.
+              Elegí servicio, profesional y horario. Reservá en pocos pasos.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <EnlaceBoton href="/reservar" className="public-primary">Reservar turno <span aria-hidden="true">↗</span></EnlaceBoton>
               <EnlaceBoton href="/servicios" variant="secondary" className="public-secondary">Explorar servicios</EnlaceBoton>
             </div>
-            <p className="mt-7 flex items-center gap-3 text-xs text-muted"><span aria-hidden="true" className="h-px w-7 bg-[#596171]" />Sin crear una cuenta. Elegís y reservás online.</p>
+            <p className="mt-7 flex items-center gap-3 text-xs text-muted"><span aria-hidden="true" className="h-px w-7 bg-[#596171]" />Reservá sin crear una cuenta.</p>
           </div>
           <figure className="public-hero-art">
-            <Image src="/images/barberia-editorial.svg" alt="Ilustración de un sillón de barbería frente a un espejo iluminado" width={720} height={760} priority className="w-full object-cover" />
+            <Image src="/images/barberia-editorial.svg" alt="Ilustración de un sillón de barbería frente a un espejo iluminado" width={720} height={760} priority className="max-h-[440px] w-full object-contain" />
             <figcaption className="hero-caption"><span className="brand-stripe" /><span>El oficio de cuidar tu estilo.</span><small>Ilustración de ambientación</small></figcaption>
           </figure>
         </div>
       </section>
 
       <section aria-label="Reservar en BarberOS" className="experience-strip">
-        {[["01", "Elegí tu estilo", "Servicios, precios y duraciones claros."], ["02", "Encontrá tu momento", "Elegí profesional y un horario disponible."], ["03", "Gestioná tu visita", "Guardá el acceso privado de tu reserva."]].map(([numero, titulo, texto]) => <div key={numero}><span>{numero}</span><h2>{titulo}</h2><p>{texto}</p></div>)}
+        {[["01", "Elegí", "Servicio y profesional."], ["02", "Encontrá horario", "Día y hora disponibles."], ["03", "Confirmá", "Conservá abierta la pestaña de tu reserva."]].map(([numero, titulo, texto]) => <div key={numero}><span>{numero}</span><h2>{titulo}</h2><p>{texto}</p></div>)}
       </section>
 
       <section aria-labelledby="services-title" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
@@ -50,7 +49,7 @@ export default async function HomePage() {
         </div>
         {servicios.error && <ErrorRecargable error={servicios.error} titulo="No pudimos cargar los servicios" />}
         {servicios.datos?.length === 0 && <EstadoVacio titulo="Todavía no hay servicios disponibles" />}
-        {servicios.datos && servicios.datos.length > 0 && <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{servicios.datos.map((service) => <ServiceCard key={service.id} service={service} />)}</div>}
+        {servicios.datos && servicios.datos.length > 0 && <div className="grid gap-3">{servicios.datos.map((service) => <ServiceCard key={service.id} service={service} />)}</div>}
       </section>
 
       <section aria-labelledby="barbers-title" className="border-y border-line bg-surface/40">
@@ -61,8 +60,7 @@ export default async function HomePage() {
           </div>
           {barberos.error && <ErrorRecargable error={barberos.error} titulo="No pudimos cargar los barberos" />}
           {equipo?.length === 0 && <EstadoVacio titulo="Todavía no hay barberos disponibles" />}
-          {equipo && equipo.length > 0 && <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{equipo.map((barber) => <BarberCard key={barber.id} barber={barber} servicios={barber.servicios} />)}</div>}
-          <p className="mt-5 text-xs text-muted">Avatares ilustrados de presentación.</p>
+          {equipo && equipo.length > 0 && <div className="grid gap-4 lg:grid-cols-2">{equipo.map((barber) => <BarberCard key={barber.id} barber={barber} servicios={barber.servicios} />)}</div>}
         </div>
       </section>
 

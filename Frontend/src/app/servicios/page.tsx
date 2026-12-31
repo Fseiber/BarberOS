@@ -12,14 +12,13 @@ export default async function ServicesPage() {
   return (
     <div className="public-theme">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
-        <p className="public-page-number" aria-hidden="true">01 / SERVICIOS</p>
-        <SectionTitle as="h1" eyebrow="Hecho para vos" title="Elegí cómo renovar tu estilo." description="Un corte, el cuidado de tu barba o todo junto. Consultá el precio y la duración, elegí y reservá." />
+        <SectionTitle as="h1" title="Servicios y precios" description="Elegí tu servicio. Consultá la duración y reservá tu horario." />
         <h2 className="sr-only">Catálogo de servicios</h2>
         <div className="mt-12">
           {error && <ErrorRecargable error={error} titulo="No pudimos cargar los servicios" />}
           {servicios?.length === 0 && <EstadoVacio titulo="Todavía no hay servicios disponibles" descripcion="Volvé a visitarnos pronto." />}
           {servicios && servicios.length > 0 && (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{servicios.map((servicio) => <ServiceCard key={servicio.id} service={servicio} />)}</div>
+            <div className="grid gap-3">{servicios.map((servicio) => <ServiceCard key={servicio.id} service={servicio} />)}</div>
           )}
         </div>
         <p className="mt-8 text-xs leading-6 text-muted">Importes en pesos argentinos. La disponibilidad y el total se verifican al reservar.</p>

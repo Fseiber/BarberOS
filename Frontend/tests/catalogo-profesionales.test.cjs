@@ -51,11 +51,13 @@ test("Dos IDs distintos con el mismo nombre no se fusionan ni se descartan", () 
   const perfiles = [perfil("facu-a", "Facu"), perfil("facu-b", "Facu"), perfil("otro-a", "Ana"), perfil("otro-b", "Ana")];
   assert.deepEqual(equipoPublico(perfiles).map(p => p.id), perfiles.map(p => p.id));
 });
-test("Conserva cada avatar conocido y el fallback existente para nuevos/renombrados", () => {
-  for (const [nombre, avatar] of [["Facu", "facu"], ["Mati", "mati"], ["Gustavo", "gustavo"], ["Gabriel", "gabriel"], ["Ana", "barber-1"], ["Facundo", "barber-1"]]) {
+test("Iniciales reales y fondo estable por ID, incluso al renombrar", () => {
+  const { colorAvatar } = require('../src/components/barbers/AvatarBarbero.tsx');
+  for (const nombre of ['Facu', 'Mati', 'Gustavo', 'Gabriel', 'Ana Torres', 'Facundo']) {
     const html = renderToStaticMarkup(React.createElement(BarberCard, { barber: perfil("id", nombre), servicios: [] }));
-    assert.ok(html.includes(`/avatars/${avatar}.svg`));
-    assert.ok(html.includes(`Avatar ilustrado de ${nombre}`));
+    assert.ok(html.includes(colorAvatar('id')));
+    assert.ok(html.includes(nombre === 'Ana Torres' ? '>AT<' : `>${nombre[0]}<`));
+    assert.doesNotMatch(html, /<img/);
   }
 });
 
@@ -64,7 +66,7 @@ for (const [nombre, Pagina] of [["Inicio", HomePage], ["Barberos", BarbersPage]]
     respuesta = { datos: [perfil("facu-a", "Facu"), perfil("facu-b", "Facu"), perfil("rename", "Facundo"), perfil("new", "Ana")] };
     const html = renderToStaticMarkup(await Pagina());
     for (const id of ["facu-a", "facu-b", "rename", "new"]) assert.ok(html.includes(`barbero=${id}`));
-    assert.match(html, /Avatar ilustrado de Ana/);
+    assert.match(html, /barber-initials/);
     assert.doesNotMatch(html, /Todavía no hay barberos|Cuatro opciones|Cuatro nombres/);
   });
   test(`${nombre}: lista de solo nuevos no produce falso estado vacío`, async () => {
@@ -88,3 +90,24 @@ for (const [nombre, Pagina] of [["Inicio", HomePage], ["Barberos", BarbersPage]]
     assert.doesNotMatch(html, /Todavía no hay barberos|public-barber-card/);
   });
 }
+
+for (const cantidad of [0, 1, 4, 25]) {
+  test(`Barberos: cantidad dinámica ${cantidad}, biografía solo cuando existe`, async () => {
+    respuesta = { datos: Array.from({ length: cantidad }, (_, i) => ({ ...perfil(`dynamic-${i}`, `Nombre ${i}`), bio: i === 0 ? 'Biografía de API' : null })) };
+    const html = renderToStaticMarkup(await BarbersPage());
+    assert.equal((html.match(/class="public-barber-card"/g) ?? []).length, cantidad);
+    for (let i = 0; i < cantidad; i++) assert.ok(html.includes(`barbero=dynamic-${i}`));
+    if (cantidad) assert.match(html, /Biografía de API/);
+    assert.doesNotMatch(html, /Sin biografía/);
+  });
+}
+
+test('Carta de precios respeta descripción API del combo y sus valores', () => {
+  const { ServiceCard } = require('../src/components/services/ServiceCard.tsx');
+  const html = renderToStaticMarkup(React.createElement(ServiceCard, { service: { id: 'combo-api', name: 'Combo completo', description: 'Texto real del catálogo', price: '17000.00', durationMin: 60 } }));
+  assert.match(html, /Texto real del catálogo/);
+  assert.match(html, /17\.000/);
+  assert.match(html, /1 h/);
+  assert.match(html, /servicio=combo-api/);
+  assert.doesNotMatch(html, /Incluye corte, barba y cejas/);
+});
