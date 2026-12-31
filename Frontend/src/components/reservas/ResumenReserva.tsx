@@ -4,13 +4,15 @@ import { etiquetaFecha, horaLocal } from "@/lib/reservas";
 type Props = {
   servicios: string[]; barbero: string; fecha: string | null; inicio?: string;
   precio: string; duracion: number; zona?: string;
+  movil?: boolean;
 };
 
-export function ResumenReserva({ servicios, barbero, fecha, inicio, precio, duracion, zona }: Props) {
+export function ResumenReserva({ servicios, barbero, fecha, inicio, precio, duracion, zona, movil = false }: Props) {
+  const tituloId = movil ? "seleccion-movil-titulo" : "seleccion-titulo";
   return (
-    <aside className="booking-summary" aria-labelledby="seleccion-titulo">
+    <aside className={movil ? "booking-summary booking-summary-mobile" : "booking-summary booking-summary-desktop"} aria-labelledby={tituloId}>
       <p className="eyebrow mb-3">Tu próxima visita</p>
-      <h2 id="seleccion-titulo" className="text-xl font-semibold tracking-tight">Así viene tu reserva</h2>
+      <h2 id={tituloId} className="text-xl font-semibold tracking-tight">Así viene tu reserva</h2>
       <dl className="mt-6 grid gap-5 text-sm">
         <div><dt className="text-xs text-muted">Servicios</dt><dd className="mt-2 leading-6">{servicios.length ? servicios.join(" + ") : "Elegí tus servicios"}</dd></div>
         <div><dt className="text-xs text-muted">Profesional</dt><dd className="mt-2">{barbero}</dd></div>

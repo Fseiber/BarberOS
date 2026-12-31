@@ -1,0 +1,30 @@
+[
+  {
+    "width": 360,
+    "content": 345,
+    "footer": "fixed",
+    "summaryDesktop": "none",
+    "viewport": 360
+  },
+  {
+    "width": 390,
+    "content": 375,
+    "footer": "fixed",
+    "summaryDesktop": "none",
+    "viewport": 390
+  },
+  {
+    "width": 768,
+    "content": 753,
+    "footer": "fixed",
+    "summaryDesktop": "none",
+    "viewport": 768
+  },
+  {
+    "width": 1440,
+    "content": 1425,
+    "footer": "static",
+    "summaryDesktop": "block",
+    "viewport": 1440
+  }
+]
