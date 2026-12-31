@@ -10,6 +10,7 @@ import { formatearDuracion, formatearPrecio } from "@/lib/formato";
 import { fechaHoraLocal, horaLocal, interpretarAcceso, leerAccesoCrudo } from "@/lib/reservas";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import type { TurnoPublico } from "@/types/api";
+import { AVISO_ACCESO_PRIVADO } from "@/lib/mensajes-ux";
 
 // sessionStorage no emite eventos dentro de la misma pestaña: alcanza con leerlo al renderizar.
 const sinSuscripcion = () => () => {};
@@ -90,6 +91,7 @@ export function GestionReserva({ id, recienCreada }: { id: string; recienCreada:
         <EtiquetaEstado estado={turno.status} />
       </div>
       {turno.status === "CANCELLED" && <p role="status" className="mb-6 rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-5 text-sm leading-7 text-emerald-200">Tu turno está cancelado. Si querés volver, podés elegir un nuevo horario.</p>}
+      {recienCreada && <div role="note" className="booking-notice mb-6"><p className="font-semibold">Conservá el acceso a tu turno</p><p className="mt-2">{AVISO_ACCESO_PRIVADO}</p></div>}
       <section aria-labelledby="detalle-titulo" className="booking-management-card">
         <div className="booking-ticket-heading">
           <div><p className="eyebrow mb-3">Fecha y hora · Argentina</p><p className="text-2xl font-semibold leading-tight tracking-tight first-letter:uppercase">{fechaHoraLocal(turno.startsAt)}</p><p className="mt-3 text-sm text-muted">Hasta las {horaLocal(turno.endsAt)} h · {formatearDuracion(turno.totalDurationMin)}</p></div>
@@ -135,7 +137,7 @@ export function GestionReserva({ id, recienCreada }: { id: string; recienCreada:
           )}
         </div>
       </section>
-      <p className="mt-6 max-w-2xl text-xs leading-7 text-muted">El acceso privado queda guardado solo en esta pestaña y vence 24 horas después del turno. Si la cerrás o cambiás de dispositivo, comunicate con la barbería. No compartas el acceso de gestión.</p>
+      {!recienCreada && <p className="mt-6 max-w-2xl text-sm leading-7 text-muted">{AVISO_ACCESO_PRIVADO}</p>}
       <div className="mt-6 flex flex-wrap gap-3"><EnlaceBoton href="/" variant="secondary" className="public-secondary">Volver al inicio</EnlaceBoton>{turno.status === "CANCELLED" && <EnlaceBoton href="/reservar" className="public-primary">Reservar otro turno ↗</EnlaceBoton>}</div>
     </div>
   );
