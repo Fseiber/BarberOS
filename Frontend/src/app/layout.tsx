@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import "./globals.css";
+
+const archivo = localFont({ src: "./fonts/Archivo.woff2", variable: "--font-archivo", display: "swap", weight: "100 900" });
+const bodoni = localFont({ src: "./fonts/BodoniModa.woff2", variable: "--font-bodoni", display: "swap", weight: "400 900", preload: false });
 
 export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
@@ -13,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-AR" data-scroll-behavior="smooth">
+    <html lang="es-AR" data-scroll-behavior="smooth" className={`${archivo.variable} ${bodoni.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#contenido"

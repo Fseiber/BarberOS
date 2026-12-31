@@ -9,7 +9,7 @@ export function clasesBoton(variant: Variante = "primary", className = "") {
     variant === "primary"
       ? "border-accent bg-accent text-white"
       : "border-line bg-transparent text-foreground";
-  return `inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent enabled:hover:brightness-110 disabled:cursor-not-allowed ${appearance} ${className}`;
+  return `ui-button inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border px-6 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed ${appearance} ${className}`;
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
