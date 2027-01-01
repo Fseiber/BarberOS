@@ -201,7 +201,7 @@ export function NuevoTurno({ alCrear, cerrar }: { alCrear: (turno: TurnoPublico)
           <div className="mt-4 border-t border-line pt-4">
             <p className="flex justify-between gap-3"><span className="text-muted">Duración</span><span>{formatearDuracion(cotizacion?.totalDurationMin ?? estimado.durationMin)}</span></p>
             <p className="mt-2 flex justify-between gap-3"><span className="text-muted">Total</span><strong className="text-lg">{formatearPrecio(cotizacion?.totalPrice ?? estimado.price)}</strong></p>
-            <p className="mt-2 text-xs text-muted">{cotizacion ? "Calculado por la API." : "Estimado; se confirma al consultar horarios."}</p>
+            <p className="mt-2 text-xs text-muted">{cotizacion ? "Precio y duración actualizados." : "Estimado; se confirma al consultar horarios."}</p>
           </div>
           {error && <MensajeError className="mt-4" error={{ message: error, detalles: [] }} titulo="No se pudo crear el turno" />}
           <Button type="submit" className="mt-5 w-full" disabled={enviando || !slot} aria-busy={enviando}>{enviando ? "Creando turno…" : "Crear turno"}</Button>

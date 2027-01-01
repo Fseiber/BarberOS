@@ -44,7 +44,7 @@ function AdministracionHorarios() {
     <section className="space-y-6">
       <div><p className="eyebrow mb-3">Disponibilidad</p><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Horarios</h1>
         <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Configurá la semana laboral de cada barbero y bloqueá fechas puntuales.</p>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Para un barbero nuevo: elegilo, agregá intervalos por día, escribí ambas horas (por ejemplo, 09:00 y 13:00) y pulsá Guardar horario. Los días sin intervalos quedan cerrados. También necesita servicios asignados.</p></div>
+        <details className="mt-2 max-w-xl text-sm leading-6 text-muted"><summary className="min-h-11 cursor-pointer py-3">Cómo configurar un horario</summary><p>Elegí un barbero, agregá intervalos por día, escribí ambas horas (por ejemplo, 09:00 y 13:00) y pulsá Guardar horario. Los días sin intervalos quedan cerrados. También necesita servicios asignados.</p></details></div>
       {aviso && <p role="status" className="panel-success">{aviso}</p>}
       <div className="grid gap-4 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2">
         <label className="panel-filter" htmlFor="horario-barbero">Barbero
@@ -113,9 +113,16 @@ function AgendaEditable({ barbero, agenda, recargar, avisar }: {
       <section className="rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-labelledby="titulo-semana">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div><h2 id="titulo-semana" className="text-xl font-semibold">Semana de {barbero.displayName}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">Horas locales ({agenda.timeZone}). Podés escribir cuatro dígitos, como 0900, o usar 09:00. Podés cargar varios intervalos por día, por ejemplo 09:00–13:00 y 16:00–21:00. Un día sin intervalos queda cerrado.</p></div>
-          <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">Versión {agenda.version}</span>
+            <p className="mt-2 text-sm leading-6 text-muted">Hora de Argentina. Podés escribir cuatro dígitos, como 0900, o usar 09:00. Podés cargar varios intervalos por día, por ejemplo 09:00–13:00 y 16:00–21:00. Un día sin intervalos queda cerrado.</p></div>
+          <details className="text-sm text-muted"><summary className="min-h-11 cursor-pointer py-3">Información del horario</summary><p>Zona: {agenda.timeZone} · Versión {agenda.version}</p></details>
         </div>
+        <h3 className="mt-5 text-sm font-semibold">Resumen del borrador · Guardá para aplicar los cambios</h3>
+        <dl aria-label="Resumen semanal del borrador" className="schedule-overview mt-3">
+          {DIAS_SEMANA.map(({ weekday, nombre }) => {
+            const tramos = normalizadas.filter(f => f.weekday === weekday);
+            return <div key={weekday}><dt className="text-sm font-semibold">{nombre}</dt><dd className="mt-2 text-sm leading-6 text-muted">{tramos.length ? tramos.map(f => `${f.start || "—"}–${f.end || "—"}`).join(" · ") : "Cerrado"}</dd></div>;
+          })}
+        </dl>
         <fieldset disabled={guardando} className="mt-6 grid min-w-0 gap-3">
           <legend className="sr-only">Intervalos por día</legend>
           {DIAS_SEMANA.map(({ weekday, nombre }) => {
@@ -195,7 +202,7 @@ function Bloqueos({ barbero, agenda, bloqueado, recargar, avisar }: {
   return (
     <section className="rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-labelledby="titulo-bloqueos">
       <h2 id="titulo-bloqueos" className="text-xl font-semibold">Bloqueos de fechas</h2>
-      <p className="mt-2 text-sm leading-6 text-muted">Del {agenda.from} al {agenda.to}. La API rechaza bloqueos que se superpongan con reservas pendientes.</p>
+      <p className="mt-2 text-sm leading-6 text-muted">Del {agenda.from} al {agenda.to}. No podés bloquear horarios que ya tengan reservas pendientes.</p>
       {bloqueado && <p role="status" className="mt-4 rounded-lg border border-amber-300/50 bg-amber-300/10 p-4 text-sm text-amber-100">
         Guardá o descartá los cambios del horario semanal antes de modificar bloqueos.</p>}
       {error && <MensajeError className="mt-4" error={error} titulo="No se pudo completar la operación" />}

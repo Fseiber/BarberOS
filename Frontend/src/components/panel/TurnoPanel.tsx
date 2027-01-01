@@ -50,7 +50,7 @@ export function TurnoPanel({ turno, token, esAdmin, ahora, alActualizar, revisar
     } catch (causa) {
       revisarError(causa);
       const fallo = aErrorApi(causa);
-      setError({ message: fallo.message, detalles: fallo.detalles });
+      setError({ codigo: fallo.codigo, message: fallo.message, detalles: fallo.detalles });
     } finally {
       setProcesando(false);
     }

@@ -274,7 +274,7 @@ export function FormularioReserva({ servicios, barberos, fechas, servicioInicial
                 <Button variant="secondary" className="public-secondary" disabled={disponibilidad.consultando || enviando} onClick={actualizarDisponibilidad}>Actualizar días</Button>
               </div>
               <p role="status" className="mt-4 text-xs leading-6 text-muted">
-                {disponibilidad.consultando ? "Consultando los días de la ventana permitida…" : disponibilidad.errorSemana
+                {disponibilidad.consultando ? "Buscando horarios para los próximos siete días…" : disponibilidad.errorSemana
                   ? "Hay días sin verificar. No se consideran días sin horarios." : !disponibilidad.proximaFecha
                   ? "No hay otro día con horarios después de la fecha elegida en esta ventana." : "La disponibilidad se actualiza al cambiar los servicios o el profesional."}
               </p>

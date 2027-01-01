@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { CampoPassword } from "@/components/ui/CampoPassword";
 import { MensajeError, type ErrorMostrable } from "@/components/ui/MensajeError";
 import { aErrorApi, api } from "@/lib/api";
 import { destinoSesion, limpiarSesionAnterior } from "@/lib/sesion";
@@ -81,18 +82,14 @@ export function FormularioLogin({ sesionExpirada }: { sesionExpirada: boolean })
           required
         />
       </label>
-      <label className="block text-sm">
-        Contraseña
-        <input
-          className={claseCampo}
-          type="password"
+        <CampoPassword
+          etiqueta="Contraseña"
           autoComplete="current-password"
           maxLength={1024}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-      </label>
       {error && <MensajeError error={error} titulo="No pudimos iniciar sesión" />}
       <Button type="submit" disabled={enviando} aria-busy={enviando} className="public-primary w-full">
         {enviando ? "Ingresando…" : "Ingresar"}

@@ -41,6 +41,7 @@ export function Agenda() {
     catch (error) { revisarError(error); throw error; }
   });
   const fuera = proximosFueraDeSemana(proximos.datos ?? [], dias);
+  const proximoPropio = !esAdmin ? [...(proximos.datos ?? [])].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0] : undefined;
   const barberos = useConsulta(esAdmin ? `equipo|${usuario.id}` : null, (signal) => api.barberos.listar({ limite: 100 }, { signal }));
   const agrupados = agruparTurnos(dias, agenda.datos?.datos ?? []);
   const opciones = new Map((barberos.datos?.datos ?? []).map((b) => [b.id, b.displayName]));
@@ -64,6 +65,18 @@ export function Agenda() {
           <Button variant="secondary" className="public-secondary" onClick={actualizar} disabled={agenda.cargando}>Actualizar agenda</Button>
         </div>
       </div>
+      {!esAdmin && <section aria-labelledby="barber-proximo" className="barber-next mt-6">
+        <p className="text-sm text-muted">Hoy · {etiquetaFecha(hoy, true)}</p>
+        <h2 id="barber-proximo" className="mt-3 text-xl font-semibold">Tu próximo turno</h2>
+        {proximos.cargando ? <p className="mt-3 text-sm text-muted">Consultando tus turnos…</p>
+          : proximos.error ? <MensajeError error={proximos.error} titulo="No pudimos consultar tu próximo turno" onReintentar={proximos.recargar} className="mt-3" />
+          : proximoPropio ? <div className="mt-4">
+            <p className="text-2xl font-semibold">{horaLocal(proximoPropio.startsAt)} h <span className="text-sm font-normal text-muted">· {etiquetaFecha(fechaLocal(new Date(proximoPropio.startsAt)))}</span></p>
+            <p className="mt-2 font-medium">{proximoPropio.clientName}</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{proximoPropio.services.map(s => s.name).join(" + ")}</p>
+            <Button variant="secondary" className="mt-4" onClick={() => { elegirFecha(fechaLocal(new Date(proximoPropio.startsAt))); }}>Ver ese día</Button>
+          </div> : <p className="mt-3 text-sm text-muted">No hay turnos pendientes en los próximos siete días.</p>}
+      </section>}
       <div className="panel-week-controls">
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" className="public-secondary px-3" aria-label="Semana anterior" onClick={() => elegirFecha(sumarDias(fecha, -7))}>←</Button>
@@ -98,6 +111,7 @@ export function Agenda() {
       {esAdmin && barberos.error && <MensajeError error={barberos.error} titulo="No pudimos cargar el filtro de barberos" onReintentar={barberos.recargar} className="mb-5" />}
       {agenda.cargando && <EstadoCarga mensaje="Cargando agenda semanal…" />}
       {agenda.error && <MensajeError error={{
+        codigo: agenda.error.codigo,
         message: agenda.error.estado === 403 ? "No tenés permisos para consultar esta agenda."
           : agenda.error.codigo === "PERFIL_NO_ENCONTRADO" ? "Tu cuenta no tiene un perfil de barbero asociado." : agenda.error.message,
         detalles: agenda.error.detalles,

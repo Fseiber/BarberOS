@@ -94,7 +94,7 @@ function AdministracionServicios() {
             {!visibles.length && <EstadoVacio titulo={busqueda ? "Sin coincidencias" : activos ? "No hay servicios activos" : "No hay servicios inactivos"}
               descripcion={busqueda ? "Probá con otro nombre." : activos ? "Podés agregar el primer servicio con el botón Nuevo servicio." : "Los servicios que desactives aparecerán acá para volver a activarlos."} />}
             <div className="grid min-w-0 gap-4 xl:grid-cols-2">
-              {visibles.map((servicio) => <article key={servicio.id} className="min-w-0 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+              {visibles.map((servicio) => <article key={servicio.id} data-active={servicio.active} className="panel-catalog-card min-w-0 rounded-xl border border-line bg-surface p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="min-w-0 break-words text-lg font-semibold">{servicio.name}</h2>
                   {servicio.active
@@ -102,13 +102,13 @@ function AdministracionServicios() {
                     : <span className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted">Inactivo</span>}
                 </div>
                 <p className="mt-3 whitespace-pre-line break-words text-sm leading-7 text-muted">{servicio.description || "Sin descripción."}</p>
-                <dl className="my-5 flex flex-wrap gap-x-8 gap-y-3">
+                <dl className="my-4 flex flex-wrap gap-x-8 gap-y-3">
                   <div><dt className="text-xs text-muted">Precio (ARS)</dt><dd className="mt-1 text-xl font-semibold text-accent">{formatearPrecio(servicio.price)}</dd></div>
                   <div><dt className="text-xs text-muted">Duración</dt><dd className="mt-1 font-medium">{servicio.durationMin} minutos</dd></div>
                 </dl>
                 <div className="flex flex-wrap gap-3 border-t border-line pt-4">
                   {servicio.active && <Button variant="secondary" onClick={() => abrir(servicio)} disabled={procesando}>Editar {servicio.name}</Button>}
-                  <Button variant="secondary" disabled={procesando || formulario !== null} onClick={() => { setConfirmacion(servicio); setErrorAccion(null); setAviso(null); }}>
+                  <Button variant="secondary" className={servicio.active ? "panel-action-danger" : ""} disabled={procesando || formulario !== null} onClick={() => { setConfirmacion(servicio); setErrorAccion(null); setAviso(null); }}>
                     {servicio.active ? "Desactivar" : "Activar"} {servicio.name}</Button>
                 </div>
                 {confirmacion?.id === servicio.id && <div role="group" aria-label={(servicio.active ? "Confirmar desactivación de " : "Confirmar activación de ") + servicio.name} className="mt-4 rounded-xl border border-amber-300/50 p-4">

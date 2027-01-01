@@ -1,0 +1,38 @@
+[
+  {
+    "width": 360,
+    "adminLinks": [
+      "/panel/agenda"
+    ],
+    "content": 345,
+    "next": "Hoy · jueves, 31 de diciembreTu próximo turno10:00 h · vie, 1 eneCliente de prueba 1Corte clásicoVer ese día",
+    "viewport": 360
+  },
+  {
+    "width": 390,
+    "adminLinks": [
+      "/panel/agenda"
+    ],
+    "content": 375,
+    "next": "Hoy · jueves, 31 de diciembreTu próximo turno10:00 h · vie, 1 eneCliente de prueba 1Corte clásicoVer ese día",
+    "viewport": 390
+  },
+  {
+    "width": 768,
+    "adminLinks": [
+      "/panel/agenda"
+    ],
+    "content": 753,
+    "next": "Hoy · jueves, 31 de diciembreTu próximo turno10:00 h · vie, 1 eneCliente de prueba 1Corte clásicoVer ese día",
+    "viewport": 768
+  },
+  {
+    "width": 1440,
+    "adminLinks": [
+      "/panel/agenda"
+    ],
+    "content": 1425,
+    "next": "Hoy · jueves, 31 de diciembreTu próximo turno10:00 h · vie, 1 eneCliente de prueba 1Corte clásicoVer ese día",
+    "viewport": 1440
+  }
+]

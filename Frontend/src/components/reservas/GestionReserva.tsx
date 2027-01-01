@@ -72,7 +72,7 @@ export function GestionReserva({ id, recienCreada }: { id: string; recienCreada:
       setPreguntando(false);
     } catch (error) {
       const fallo = aErrorApi(error);
-      setErrorCancelar({ message: fallo.message, detalles: fallo.detalles });
+      setErrorCancelar({ codigo: fallo.codigo, message: fallo.message, detalles: fallo.detalles });
     } finally {
       setCancelando(false);
     }

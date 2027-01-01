@@ -1,0 +1,58 @@
+[
+  {
+    "route": "/panel/login",
+    "width": 360,
+    "content": 345,
+    "minInputHeight": 48,
+    "viewport": 360
+  },
+  {
+    "route": "/registro",
+    "width": 360,
+    "content": 345,
+    "minInputHeight": 48,
+    "viewport": 360
+  },
+  {
+    "route": "/panel/login",
+    "width": 390,
+    "content": 375,
+    "minInputHeight": 48,
+    "viewport": 390
+  },
+  {
+    "route": "/registro",
+    "width": 390,
+    "content": 375,
+    "minInputHeight": 48,
+    "viewport": 390
+  },
+  {
+    "route": "/panel/login",
+    "width": 768,
+    "content": 753,
+    "minInputHeight": 48,
+    "viewport": 768
+  },
+  {
+    "route": "/registro",
+    "width": 768,
+    "content": 753,
+    "minInputHeight": 48,
+    "viewport": 768
+  },
+  {
+    "route": "/panel/login",
+    "width": 1440,
+    "content": 1425,
+    "minInputHeight": 48,
+    "viewport": 1440
+  },
+  {
+    "route": "/registro",
+    "width": 1440,
+    "content": 1425,
+    "minInputHeight": 48,
+    "viewport": 1440
+  }
+]
