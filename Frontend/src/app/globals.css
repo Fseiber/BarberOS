@@ -263,6 +263,7 @@ body {
   .booking-mobile-toggle { min-height: 48px; cursor: pointer; padding: .75rem 1.25rem; font-size: .875rem; }
   .booking-mobile-toggle > span { float: right; margin-left: .5rem; }
   .booking-summary-mobile { max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; border-radius: 0; padding: 1rem 1.25rem; }
+  .booking-summary-mobile:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
   .booking-summary-mobile .eyebrow { display: none; }
   .booking-navigation { padding: .75rem 1.25rem; }
   .booking-progress { padding: .75rem .5rem; }

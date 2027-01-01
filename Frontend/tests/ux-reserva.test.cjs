@@ -66,6 +66,7 @@ test('Servicios, precio, duración, navegación y borrador sobreviven al resumen
     // El DOM mínimo expone un botón submit; el resumen es solo lectura.
     h.find((n, p) => { if (n.nodeName === 'button' && p.type === 'submit') nodes.push(n); return false; });
     assert.equal(nodes.length, 1);
+    assert.ok(h.find((n, p) => n.nodeName === 'aside' && p.tabIndex === 0 && p['aria-labelledby'] === 'seleccion-movil-titulo'));
   } finally { await h.unmount(); }
 });
 
