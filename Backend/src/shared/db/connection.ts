@@ -1,9 +1,9 @@
 // Cliente de conexion a la base de datos usando Prisma y PostgreSQL
 
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaPgInstants } from "./prisma-pg-instants";
 import { PrismaClient } from "../../generated/prisma/client";
 import { env } from "../../config/env";
 
-const adapter = new PrismaPg({ connectionString: env.DATABASE_URL });
+const adapter = new PrismaPgInstants({ connectionString: env.DATABASE_URL });
 
 export const prisma = new PrismaClient({ adapter });

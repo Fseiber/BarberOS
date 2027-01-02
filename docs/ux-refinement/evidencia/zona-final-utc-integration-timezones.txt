@@ -1,0 +1,41 @@
+{
+  "serverTimeZone": "UTC",
+  "fullDay": {
+    "expectedStart": "2027-01-03T03:00:00.000Z",
+    "expectedEnd": "2027-01-04T03:00:00.000Z",
+    "httpStart": "2027-01-03T03:00:00.000Z",
+    "databaseStart": "2027-01-03T03:00:00.000Z",
+    "blockedSlots": 0
+  },
+  "reservation": {
+    "expectedStart": "2027-01-03T03:00:00.000Z",
+    "httpStart": "2027-01-03T03:00:00.000Z",
+    "databaseStart": "2027-01-03T03:00:00.000Z",
+    "snapshotPreserved": true,
+    "cancelledSlotReleased": true
+  },
+  "sessionZones": [
+    {
+      "zone": "UTC",
+      "writtenInstant": "2027-01-01T02:30:00.123Z",
+      "legacyInstant": "2027-01-01T06:00:00.000Z",
+      "unchangedSession": true
+    },
+    {
+      "zone": "America/Buenos_Aires",
+      "writtenInstant": "2027-01-01T02:30:00.123Z",
+      "legacyInstant": "2027-01-01T06:00:00.000Z",
+      "unchangedSession": true
+    }
+  ],
+  "reconnectedExistingReservation": true
+}
+✔ Instantes: HTTP, PostgreSQL y Prisma coinciden sin depender de TimeZone ni reinterpretar reservas (2139.7138ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2698.9437

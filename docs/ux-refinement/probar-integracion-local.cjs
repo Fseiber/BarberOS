@@ -12,10 +12,11 @@ const { spawn, spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '../..');
 const backend = path.join(root, 'Backend');
 const evidence = path.join(__dirname, 'evidencia');
-const prefix = 'cierre-local';
+const prefix = process.env.BARBEROS_AUDIT_EVIDENCE_PREFIX || 'cierre-local';
+assert.match(prefix, /^[a-z0-9-]+$/, 'Prefijo de evidencia local inválido');
 const pgBin = process.env.BARBEROS_PG_BIN || 'C:/Program Files/PostgreSQL/18/bin';
 const postgresTimeZone = process.env.BARBEROS_AUDIT_PG_TIMEZONE || 'UTC';
-assert.ok(['UTC', 'America/Argentina/Buenos_Aires'].includes(postgresTimeZone), 'Zona de PostgreSQL de pruebas no admitida');
+assert.ok(['UTC', 'America/Buenos_Aires', 'America/Argentina/Buenos_Aires'].includes(postgresTimeZone), 'Zona de PostgreSQL de pruebas no admitida');
 const temporaryRoot = fs.realpathSync(os.tmpdir());
 let cluster, env, apiProcess, pgStarted = false;
 const password = crypto.randomBytes(32).toString('hex');
@@ -187,7 +188,12 @@ async function main() {
   node(['--import', 'tsx', 'prisma/seed.ts'], 'roles');
   node(['node_modules/typescript/bin/tsc'], 'backend-build');
   node(['node_modules/typescript/bin/tsc', '--project', 'tsconfig.scripts.json'], 'backend-typecheck');
-  for (const suite of ['appointments', 'auth', 'barbers-schedules', 'services']) {
+  if (process.env.BARBEROS_AUDIT_TRACE === '1') {
+    await startApi();
+    try { node([path.join(__dirname, 'trazar-zona.cjs')], 'timezone-trace'); }
+    finally { await stopApi(); }
+  }
+  for (const suite of ['appointments', 'auth', 'barbers-schedules', 'services', 'timezones']) {
     await startApi();
     try {
       node(['--test', `tests/${suite}.integration.test.cjs`], `integration-${suite}`);

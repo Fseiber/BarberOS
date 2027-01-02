@@ -1,6 +1,12 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const crypto=require("node:crypto");
+// Fixture del proceso de este test: cargar los validadores no necesita una base real.
+process.env.NODE_ENV = "test";
+process.env.DATABASE_URL = "postgresql://unused:unused@127.0.0.1:1/no_database";
+process.env.JWT_SECRET = crypto.randomBytes(32).toString("base64");
+process.env.TRUST_PROXY_MODE = "socket";
+process.env.TRUST_PROXY_CIDRS = "";
 const {ZodError}=require("zod");
 const {fechaReservable}=require("../src/shared/utils/booking.rules.ts");
 const {validarInicio}=require("../src/modules/appointments/appointments.availability.ts");

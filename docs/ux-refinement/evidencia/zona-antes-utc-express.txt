@@ -1,0 +1,16 @@
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health
+BarberOS backend en http://localhost:3735
+ -Health: http://localhost:3735/api/health

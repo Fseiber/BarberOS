@@ -2,6 +2,8 @@
 
 Actualización: 2 de enero de 2027. Esta actualización complementa la [auditoría anterior](auditoria-publicacion.md), que conserva sus resultados históricos. No cambia la aprobación frontend otorgada por el usuario ni autoriza publicación.
 
+**Actualización posterior de la incidencia:** [causa exacta, corrección y comparación UTC/Buenos Aires](incidencia-zona-horaria.md). La incidencia de transporte de instantes quedó corregida en código y aprobó cinco suites de integración por zona. Los apartados siguientes conservan el diagnóstico y alcance del cierre anterior.
+
 ## Rama y conservación remota
 
 Al comenzar, `feature/barberos-ux-refinement` estaba limpia. Después del fetch, contenía diez commits sobre `origin/main`, sin commits exclusivos de main: `10 0`. Se hizo push **únicamente de esta rama**, conservando el historial. Su SHA inicial remoto quedó en `1aa0081aed9d841f46311c8312d922747e71bd4b` y la comparación con su upstream fue `0 0`.
@@ -47,11 +49,11 @@ Son **cuatro suites de integración**, cada una declarada como un test con numer
 
 ## Incidencia abierta: zona horaria de PostgreSQL
 
-El primer recorrido con la zona predeterminada del clúster (`America/Buenos_Aires`, elegida por initdb) aprobó reservas y autenticación, pero falló en `Backend/tests/barbers-schedules.integration.test.cjs:165` al crear un bloqueo por fecha completa. Para el caso observado, la API devolvió `2027-01-04T06:00:00.000Z` en lugar de `2027-01-04T03:00:00.000Z`. Evidencia conservada: `cierre-zona-local-fallo-horarios.txt` y `cierre-zona-local-resultado.json`.
+El primer recorrido con la zona predeterminada del clúster (`America/Buenos_Aires`, elegida por initdb) aprobó reservas y autenticación, pero falló en `Backend/tests/barbers-schedules.integration.test.cjs:165` al crear un bloqueo por fecha completa. La traza posterior aclaró que `2027-01-04T06:00:00.000Z` era el valor SQL y `2027-01-04T03:00:00.000Z` la respuesta API; el defecto de lectura ocultaba la escritura desplazada. Evidencia original conservada: `cierre-zona-local-fallo-horarios.txt` y `cierre-zona-local-resultado.json`.
 
 El recorrido completo posterior aprobó con el mismo código de aplicación y PostgreSQL UTC explícito. Esto demuestra una diferencia de comportamiento dependiente de la configuración evaluada, **no una corrección general del problema**. La causa exacta y su tratamiento en la capa de conexión/fechas requieren revisión específica. No se modificaron normalización, reglas de horarios, adaptador, dependencias ni configuración remota para hacer pasar la prueba.
 
-**Se conserva como bloqueo técnico antes de publicar:** resolver la incidencia o establecer y verificar de forma explícita el requisito de sesiones PostgreSQL UTC, con regresiones para ambas zonas. No se conoce el valor remoto por esta tarea y no se asumió que producción esté afectada ni exenta. No debe ocultarse el fallo cambiando la expectativa de la prueba.
+**Bloqueo identificado en aquel cierre, ahora resuelto en código:** ver la [corrección posterior](incidencia-zona-horaria.md), que no fuerza UTC ni cambia expectativas de pruebas. La integridad de posibles filas históricas mal escritas no se presume ni se corrige automáticamente; se documentan sus límites por separado.
 
 ## Dependencias y comprobaciones pendientes
 
@@ -59,7 +61,7 @@ La [decisión mysql2/Prisma](decision-mysql2-prisma.md) quedó documentada: el m
 
 - **Android físico: PENDIENTE.** Continúa la [checklist manual](checklist-android-fisico.md); no se sustituye con integración HTTP o viewport de escritorio.
 - **PDF original de BarberOS: PENDIENTE de recepción y comparación.** La propuesta integral Markdown sigue siendo la referencia disponible. AgroMatch permanece excluido.
-- **Zona horaria PostgreSQL: incidencia abierta** según lo descrito arriba.
+- **Zona horaria PostgreSQL:** corregida y verificada posteriormente en ambas zonas; ver el informe enlazado.
 - La integración navegador → frontend → Express/PostgreSQL y la validación de configuración de despliegue no se acreditan con estas suites backend. Este cierre no modifica Vercel/Render ni realiza nuevas operaciones en producción.
 
 **Resultado:** cambios conservados en GitHub y preparados para revisión; integración backend real y persistencia verificadas bajo PostgreSQL UTC. **Sin merge ni despliegue.** La publicación permanece bloqueada hasta cerrar los puntos indispensables y recibir autorización posterior.

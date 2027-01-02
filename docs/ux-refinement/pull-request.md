@@ -1,23 +1,26 @@
-Refina la presentación pública y los paneles de BarberOS: jerarquía visual, catálogos dinámicos compactos, fuentes locales, estados comprensibles y navegación de reserva con resumen móvil accesible. Conserva los flujos, contratos, permisos y reglas de negocio existentes.
+Refina la UI/UX pública y los paneles de BarberOS y corrige el transporte de instantes PostgreSQL. Al crear un bloqueo de día completo en una sesión Buenos Aires, PrismaPg 7.10.1 enviaba `03:00Z` sin zona y PostgreSQL guardaba `06:00Z`; otro defecto de lectura podía devolver `03:00Z` y ocultar la escritura desplazada. Ahora HTTP, Prisma y SQL conservan el mismo instante en UTC y Buenos Aires.
 
-La auditoría añade correcciones para nombres extensos, estado accesible de las tarjetas de agenda y cierre prematuro del detalle en React Strict Mode. El lockfile frontend incorpora cuatro actualizaciones transitivas de herramientas de desarrollo evaluadas, sin cambios de major ni dependencias directas. Backend, Prisma, esquema y migraciones no cambian; el ejecutor de integración aplica las migraciones existentes exclusivamente a un clúster temporal local.
+La compatibilidad `PrismaPgInstants` conserva la zona de los parámetros y respeta los offsets de TIMESTAMPTZ al leer, en consultas normales, transacciones y reconexiones. No fuerza UTC en la sesión ni modifica esquema, migraciones o filas históricas. Mantiene las reglas de reserva, disponibilidad, idempotencia, cancelación y permisos. No se editó node_modules ni se actualizó Prisma.
 
-## Validación
+El refinamiento UI/UX incluye catálogos dinámicos compactos, fuentes locales, estados comprensibles y reserva con resumen móvil accesible. Corrige también nombres extensos, estado accesible de tarjetas de agenda y cierre prematuro del detalle en Strict Mode. Las cuatro actualizaciones transitivas anteriores del tooling frontend permanecen evaluadas, sin nuevos cambios de dependencias en la corrección de fechas.
 
-- 150 pruebas frontend aprobadas; typecheck, lint y builds aprobados, incluido build con destino API Render real.
-- 16 pruebas puras de horarios backend aprobadas.
-- Cuatro suites de integración backend aprobadas contra Express real y PostgreSQL 18.6 aislado en UTC.
-- Reserva y consulta verificadas; persistencia tras reiniciar Express y PostgreSQL; cancelación y persistencia tras un segundo reinicio; horario liberado.
-- Revisión responsive a 360, 390, 768 y 1440 px con datos sintéticos locales.
-- Frontend sin avisos conocidos en la auditoría registrada. Backend conserva tres paquetes high derivados de mysql2/Prisma: mecanismo MySQL no aplicable a las rutas PostgreSQL evaluadas; seguimiento documentado, sin actualización automática.
+## Validación final
 
-## Bloqueos y límites de esta revisión
+- 150 pruebas frontend aprobadas; typecheck, lint y build aprobados.
+- 202 pruebas unitarias backend aprobadas, incluidos los 16 casos puros de horarios; build y typecheck aprobados.
+- Cinco suites de integración backend aprobadas por cada clúster real aislado: UTC y America/Buenos_Aires.
+- La nueva regresión comprueba bloqueo completo, comparación HTTP/SQL, reserva, disponibilidad, cancelación, milisegundos, arrays/nulos, reconexión y preservación de reservas existentes. Dentro de cada clúster cambia explícitamente la zona de sesión entre UTC y Buenos Aires, sin que la corrección la fuerce.
+- Persistencia de reserva y cancelación tras reiniciar Express y PostgreSQL verificada en ambas zonas.
+- Comparación previa conservada: UTC 4/4; Buenos Aires 3/4 con el fallo original. No se alteró su expectativa para ocultarlo.
+- El aviso mysql2/Prisma sigue registrado: mecanismo MySQL no aplicable a las rutas PostgreSQL evaluadas; no se fuerza una actualización para silenciarlo.
 
-- [ ] Resolver la incidencia observada con PostgreSQL en zona local: bloqueo de día completo devuelto a 06:00Z en lugar de 03:00Z. El paso en UTC no corrige ni descarta el fallo en otra configuración.
+## Pendientes y límites
+
 - [ ] Android físico: PENDIENTE, con checklist manual.
 - [ ] PDF original de BarberOS: PENDIENTE de recepción y comparación. AgroMatch excluido.
-- [ ] Completar integración de navegador/frontend con el backend real y verificaciones de publicación en la etapa autorizada.
+- [ ] Integración de navegador/frontend con backend real y verificaciones de publicación, en la etapa autorizada.
+- No se inspeccionaron ni repararon datos de producción. Si existieran filas escritas incorrectamente con el codec anterior, necesitan una revisión específica de procedencia: no se puede restar tres horas indiscriminadamente. Los instantes existentes se conservan; no se reinterpretan ni se aplica backfill.
 
-**PR Draft para revisión. No habilitar auto-merge ni integrar a main. No desplegar a producción.** No se modificaron Vercel, Render ni credenciales de producción.
+**Mantener PR Draft, sin auto-merge. No integrar a main ni desplegar producción.** La integración GitHub/Vercel existente puede generar previews al hacer push; esto no constituye aprobación de publicación. No se modificaron Vercel, Render ni configuraciones Neon.
 
-Detalle y evidencias: [cierre para revisión](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/cierre-revision.md), [decisión mysql2](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/decision-mysql2-prisma.md) y [checklist Android](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/checklist-android-fisico.md).
+[Causa raíz y comparación](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/incidencia-zona-horaria.md) · [Auditoría y cierre](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/cierre-revision.md) · [Decisión mysql2](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/decision-mysql2-prisma.md) · [Checklist Android](https://github.com/Fseiber/BarberOS/blob/feature/barberos-ux-refinement/docs/ux-refinement/checklist-android-fisico.md).

@@ -1,0 +1,82 @@
+[
+  {
+    "case": "antes-utc",
+    "sessionDefault": "UTC",
+    "expected": "2027-01-04T03:00:00.000Z",
+    "http": "2027-01-04T03:00:00.000Z",
+    "databaseUTC": "2027-01-04T03:00:00.000Z",
+    "databaseText": "2027-01-04 03:00:00+00",
+    "epoch": 1799031600,
+    "consistent": true,
+    "suitesPassed": 4,
+    "suitesTotal": 4,
+    "integrationPassed": true,
+    "persistence": {
+      "createdAndRead": true,
+      "reservedAfterExpressAndPostgresRestart": true,
+      "cancelledAfterExpressAndPostgresRestart": true,
+      "slotReleased": true
+    },
+    "temporaryClusterRemoved": true
+  },
+  {
+    "case": "antes-buenos-aires",
+    "sessionDefault": "America/Buenos_Aires",
+    "expected": "2027-01-04T03:00:00.000Z",
+    "http": "2027-01-04T03:00:00.000Z",
+    "databaseUTC": "2027-01-04T06:00:00.000Z",
+    "databaseText": "2027-01-04 03:00:00-03",
+    "epoch": 1799042400,
+    "consistent": false,
+    "suitesPassed": 3,
+    "suitesTotal": 4,
+    "integrationPassed": false,
+    "persistence": {
+      "createdAndRead": true,
+      "reservedAfterExpressAndPostgresRestart": true,
+      "cancelledAfterExpressAndPostgresRestart": true,
+      "slotReleased": true
+    },
+    "temporaryClusterRemoved": true
+  },
+  {
+    "case": "final-utc",
+    "sessionDefault": "UTC",
+    "expected": "2027-01-04T03:00:00.000Z",
+    "http": "2027-01-04T03:00:00.000Z",
+    "databaseUTC": "2027-01-04T03:00:00.000Z",
+    "databaseText": "2027-01-04 03:00:00+00",
+    "epoch": 1799031600,
+    "consistent": true,
+    "suitesPassed": 5,
+    "suitesTotal": 5,
+    "integrationPassed": true,
+    "persistence": {
+      "createdAndRead": true,
+      "reservedAfterExpressAndPostgresRestart": true,
+      "cancelledAfterExpressAndPostgresRestart": true,
+      "slotReleased": true
+    },
+    "temporaryClusterRemoved": true
+  },
+  {
+    "case": "final-buenos-aires",
+    "sessionDefault": "America/Buenos_Aires",
+    "expected": "2027-01-04T03:00:00.000Z",
+    "http": "2027-01-04T03:00:00.000Z",
+    "databaseUTC": "2027-01-04T03:00:00.000Z",
+    "databaseText": "2027-01-04 00:00:00-03",
+    "epoch": 1799031600,
+    "consistent": true,
+    "suitesPassed": 5,
+    "suitesTotal": 5,
+    "integrationPassed": true,
+    "persistence": {
+      "createdAndRead": true,
+      "reservedAfterExpressAndPostgresRestart": true,
+      "cancelledAfterExpressAndPostgresRestart": true,
+      "slotReleased": true
+    },
+    "temporaryClusterRemoved": true
+  }
+]

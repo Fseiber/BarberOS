@@ -1,0 +1,426 @@
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\admin-password.test.cjs (373.6123ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\appointments-combo.test.cjs (449.0625ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\appointments.test.cjs (390.0536ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\auth-cookie.test.cjs (434.1589ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\barber-deactivation.test.cjs (404.6631ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\barber-onboarding.test.cjs (372.5231ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\neon-config.test.cjs (455.9731ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\neon-initial-data.test.cjs (514.7813ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\production.test.cjs (514.3319ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\schedules.test.cjs (438.3488ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\seed-demo.test.cjs (458.8123ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\services-estado.test.cjs (519.6173ms)
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\client-XItNFmsq.cjs:1:198)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\node_modules\tsx\dist\register-B1c7OH6V.cjs:1:317) {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+
+Node.js v24.18.1
+✖ tests\socket-proxy.test.cjs (409.0391ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 0
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2146.0867
+
+✖ failing tests:
+
+test at tests\admin-password.test.cjs:1:1
+✖ tests\admin-password.test.cjs (373.6123ms)
+  'test failed'
+
+test at tests\appointments-combo.test.cjs:1:1
+✖ tests\appointments-combo.test.cjs (449.0625ms)
+  'test failed'
+
+test at tests\appointments.test.cjs:1:1
+✖ tests\appointments.test.cjs (390.0536ms)
+  'test failed'
+
+test at tests\auth-cookie.test.cjs:1:1
+✖ tests\auth-cookie.test.cjs (434.1589ms)
+  'test failed'
+
+test at tests\barber-deactivation.test.cjs:1:1
+✖ tests\barber-deactivation.test.cjs (404.6631ms)
+  'test failed'
+
+test at tests\barber-onboarding.test.cjs:1:1
+✖ tests\barber-onboarding.test.cjs (372.5231ms)
+  'test failed'
+
+test at tests\neon-config.test.cjs:1:1
+✖ tests\neon-config.test.cjs (455.9731ms)
+  'test failed'
+
+test at tests\neon-initial-data.test.cjs:1:1
+✖ tests\neon-initial-data.test.cjs (514.7813ms)
+  'test failed'
+
+test at tests\production.test.cjs:1:1
+✖ tests\production.test.cjs (514.3319ms)
+  'test failed'
+
+test at tests\schedules.test.cjs:1:1
+✖ tests\schedules.test.cjs (438.3488ms)
+  'test failed'
+
+test at tests\seed-demo.test.cjs:1:1
+✖ tests\seed-demo.test.cjs (458.8123ms)
+  'test failed'
+
+test at tests\services-estado.test.cjs:1:1
+✖ tests\services-estado.test.cjs (519.6173ms)
+  'test failed'
+
+test at tests\socket-proxy.test.cjs:1:1
+✖ tests\socket-proxy.test.cjs (409.0391ms)
+  'test failed'

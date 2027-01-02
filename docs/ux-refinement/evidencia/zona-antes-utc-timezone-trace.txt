@@ -1,0 +1,92 @@
+{
+  "httpRequest": {
+    "date": "2027-01-04",
+    "kind": "TIME_OFF"
+  },
+  "calendarToInstant": "2027-01-04T03:00:00.000Z",
+  "httpResponseStart": "2027-01-04T03:00:00.000Z",
+  "nativePg": {
+    "text": "2027-01-04 03:00:00+00",
+    "starts_at": "2027-01-04T03:00:00.000Z",
+    "epoch": 1799031600,
+    "type": "timestamp with time zone",
+    "timezone": "UTC"
+  },
+  "prismaRead": "2027-01-04T03:00:00.000Z",
+  "prismaDirectWriteRead": "2027-01-04T03:00:00.000Z",
+  "prismaDirectStored": {
+    "text": "2027-01-04 03:00:00+00",
+    "starts_at": "2027-01-04T03:00:00.000Z",
+    "epoch": 1799031600
+  },
+  "adapterWire": [
+    {
+      "prismaArgs": [
+        "01a2d73a-f3aa-7239-a4fe-3d8841ae6ee9",
+        "01a2d73a-f23b-73d8-b067-f39569946dad",
+        "2027-01-04T03:00:00.000Z",
+        "2027-01-05T03:00:00.000Z",
+        "TIME_OFF",
+        true,
+        "2027-01-02T16:28:14.634Z",
+        "2027-01-02T16:28:14.634Z"
+      ],
+      "argTypes": [
+        {
+          "arity": "scalar",
+          "scalarType": "string",
+          "dbType": "UUID"
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "string",
+          "dbType": "UUID"
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "datetime",
+          "dbType": "TIMESTAMPTZ"
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "datetime",
+          "dbType": "TIMESTAMPTZ"
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "string",
+          "dbType": null
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "boolean",
+          "dbType": "BOOLEAN"
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "datetime",
+          "dbType": "TIMESTAMPTZ"
+        },
+        {
+          "arity": "scalar",
+          "scalarType": "datetime",
+          "dbType": "TIMESTAMPTZ"
+        }
+      ]
+    },
+    {
+      "sql": "INSERT INTO \"public\".\"schedule_blocks\" (\"id\",\"barber_id\",\"starts_at\",\"ends_at\",\"kind\",\"active\",\"created_at\",\"updated_at\") VALUES ($1,$2,$3,$4,CAST($5::text AS \"public\".\"ScheduleBlockKind\"),$6,$7,$8) RETURNING \"public\".\"schedule_blocks\".\"id\", \"public\".\"schedule_blocks\".\"barber_id\", \"public\".\"schedule_blocks\".\"starts_at\", \"public\".\"schedule_blocks\".\"ends_at\", \"public\".\"schedule_blocks\".\"kind\"::text, \"public\".\"schedule_blocks\".\"reason\", \"public\".\"schedule_blocks\".\"active\", \"public\".\"schedule_blocks\".\"created_at\", \"public\".\"schedule_blocks\".\"updated_at\"",
+      "values": [
+        "01a2d73a-f3aa-7239-a4fe-3d8841ae6ee9",
+        "01a2d73a-f23b-73d8-b067-f39569946dad",
+        "2027-01-04 03:00:00",
+        "2027-01-05 03:00:00",
+        "TIME_OFF",
+        true,
+        "2027-01-02 16:28:14.634",
+        "2027-01-02 16:28:14.634"
+      ],
+      "timestampParser": "2027-01-04T00:00:00+00:00"
+    }
+  ]
+}

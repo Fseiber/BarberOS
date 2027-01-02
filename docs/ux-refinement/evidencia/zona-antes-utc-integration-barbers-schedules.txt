@@ -1,0 +1,89 @@
+Catálogo de barberos público: HTTP 200
+Agenda propia sin perfil: HTTP 404
+Alta sin token: HTTP 401
+Alta BARBER prohibida: HTTP 403
+UUID inválido: HTTP 400
+Cuenta inexistente: HTTP 400
+CLIENT no elegible: HTTP 409
+Cuenta desactivada no elegible: HTTP 409
+Nombre vacío: HTTP 400
+Crear perfil BARBER: HTTP 201
+Crear perfil ADMIN: HTTP 201
+Crear segundo perfil: HTTP 201
+Perfil duplicado: HTTP 409
+Consultar perfil público: HTTP 200
+Editar perfil: HTTP 200
+PATCH perfil vacío: HTTP 400
+No cambiar usuario del perfil: HTTP 400
+Lista administrativa: HTTP 200
+Lista administrativa sin token: HTTP 401
+Lista administrativa BARBER: HTTP 403
+Crear servicio de prueba: HTTP 201
+Crear servicio largo: HTTP 201
+Crear servicio a desactivar: HTTP 201
+Desactivar servicio ficticio: HTTP 204
+Asignaciones duplicadas: HTTP 400
+Asignación inexistente: HTTP 400
+Asignación inactiva: HTTP 400
+Asignar servicios: HTTP 200
+Servicios por barbero públicos: HTTP 200
+Retirar asignación lógicamente: HTTP 200
+Reactivar sin duplicar: HTTP 200
+Consultar jornada inicial: HTTP 200
+Guardar jornada partida: HTTP 200
+BARBER consulta su agenda: HTTP 200
+BARBER no consulta otro perfil: HTTP 403
+BARBER no cambia horarios: HTTP 403
+Agenda privada sin token: HTTP 401
+No inyectar otro usuario en agenda propia: HTTP 400
+Semana superpuesta: HTTP 400
+Semana invertida: HTTP 400
+Sin versión: HTTP 400
+Semana concurrente A: HTTP 200
+Semana concurrente B: HTTP 409
+Consultar versión vigente: HTTP 200
+Restaurar jornada de prueba: HTTP 200
+Disponibilidad pública partida: HTTP 200
+Día libre semanal: HTTP 200
+Servicio no asignado: HTTP 404
+Fecha inválida: HTTP 400
+Rango demasiado grande: HTTP 400
+Bloqueo sin zona: HTTP 400
+Bloqueo invertido: HTTP 400
+Bloqueo parcial: HTTP 201
+Disponibilidad descuenta bloqueo: HTTP 200
+Editar bloqueo: HTTP 200
+No editar bloqueo ajeno: HTTP 404
+Listar bloqueos ADMIN: HTTP 200
+Bloqueos privados sin token: HTTP 401
+BARBER no administra bloqueos: HTTP 403
+Día libre completo: HTTP 201
+Día bloqueado sin slots: HTTP 200
+Baja lógica de ausencia: HTTP 204
+Disponibilidad recuperada: HTTP 200
+Repetir baja de bloqueo: HTTP 404
+Asignar servicio al ADMIN barbero: HTTP 200
+ADMIN consulta su agenda profesional: HTTP 200
+Desactivar perfil ADMIN: HTTP 204
+Cuenta ADMIN conserva sesión: HTTP 200
+Desactivar perfil BARBER: HTTP 204
+Perfil inactivo no público: HTTP 404
+Inactivo sin disponibilidad: HTTP 404
+ADMIN consulta perfil inactivo: HTTP 200
+Reactivar perfil: HTTP 200
+Cuenta BARBER desactivada: HTTP 204
+Cuenta desactivada oculta perfil: HTTP 404
+No reactivar perfil con cuenta deshabilitada: HTTP 409
+JWT del BARBER desactivado rechazado: HTTP 401
+Catálogo final público: HTTP 200
+Peticiones fase 4 verificadas: 78
+Registros preexistentes conservados en todas las tablas
+✔ Barberos, jornadas, bloqueos, concurrencia y disponibilidad (2508.6254ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2857.3098
