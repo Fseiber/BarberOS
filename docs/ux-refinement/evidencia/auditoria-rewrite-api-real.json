@@ -1,0 +1,14 @@
+{
+  "buildLog": "auditoria-build-api-real.txt",
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/api/:ruta*",
+        "destination": "https://barberos-api-oese.onrender.com/api/:ruta*",
+        "regex": "^/api(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      }
+    ],
+    "fallback": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Navegación visual por cinco pasos; sin confirmar ni cancelar; simulador",
+  "page": "reserva-paso-5",
+  "width": 390,
+  "active": "Teléfono",
+  "footerPosition": "static",
+  "scroll": 375,
+  "submits": 1
+}

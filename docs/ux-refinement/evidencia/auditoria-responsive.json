@@ -1,0 +1,229 @@
+{
+  "environment": "Simulador visual en memoria; no Express/PostgreSQL",
+  "measurements": [
+    {
+      "path": "/",
+      "emptyButtons": 0,
+      "h1": [
+        "Tu estilo.Tu tiempo.Tu barbería."
+      ],
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/",
+      "emptyButtons": 0,
+      "h1": [
+        "Tu estilo.Tu tiempo.Tu barbería."
+      ],
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/",
+      "emptyButtons": 0,
+      "h1": [
+        "Tu estilo.Tu tiempo.Tu barbería."
+      ],
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/",
+      "emptyButtons": 0,
+      "h1": [
+        "Tu estilo.Tu tiempo.Tu barbería."
+      ],
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/servicios",
+      "emptyButtons": 0,
+      "h1": [
+        "Servicios y precios"
+      ],
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/servicios",
+      "emptyButtons": 0,
+      "h1": [
+        "Servicios y precios"
+      ],
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/servicios",
+      "emptyButtons": 0,
+      "h1": [
+        "Servicios y precios"
+      ],
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/servicios",
+      "emptyButtons": 0,
+      "h1": [
+        "Servicios y precios"
+      ],
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/barberos",
+      "emptyButtons": 0,
+      "h1": [
+        "¿Quién te corta hoy?"
+      ],
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/barberos",
+      "emptyButtons": 0,
+      "h1": [
+        "¿Quién te corta hoy?"
+      ],
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/barberos",
+      "emptyButtons": 0,
+      "h1": [
+        "¿Quién te corta hoy?"
+      ],
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/barberos",
+      "emptyButtons": 0,
+      "h1": [
+        "¿Quién te corta hoy?"
+      ],
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/panel/login",
+      "emptyButtons": 0,
+      "h1": [
+        "Iniciá sesión"
+      ],
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/panel/login",
+      "emptyButtons": 0,
+      "h1": [
+        "Iniciá sesión"
+      ],
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/panel/login",
+      "emptyButtons": 0,
+      "h1": [
+        "Iniciá sesión"
+      ],
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/panel/login",
+      "emptyButtons": 0,
+      "h1": [
+        "Iniciá sesión"
+      ],
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/panel/agenda",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/panel/agenda",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/panel/agenda",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/panel/agenda",
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/panel/servicios",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/panel/servicios",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/panel/servicios",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/panel/servicios",
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/panel/barberos",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/panel/barberos",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/panel/barberos",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/panel/barberos",
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "path": "/panel/horarios",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "path": "/panel/horarios",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "path": "/panel/horarios",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "path": "/panel/horarios",
+      "scroll": 1425,
+      "width": 1440
+    }
+  ]
+}

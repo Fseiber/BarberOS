@@ -1,0 +1,24 @@
+✔ Buenos Aires: fecha y medianoche se convierten a UTC (8.1321ms)
+✔ Jornada partida: el servicio no atraviesa el descanso ni el cierre (3.4885ms)
+✔ Bloqueo parcial excluye todo servicio que lo atraviesa (10.0868ms)
+✔ Día libre semanal y bloqueo completo producen cero slots (2.5335ms)
+✔ Intervalos consecutivos se unen para un servicio completo (1.043ms)
+✔ No ofrecer horarios pasados ni duraciones inválidas (2.1163ms)
+✔ Zod rechaza superposición (9.1178ms)
+✔ Zod rechaza duplicados (0.64ms)
+✔ Zod rechaza intervalo invertido (0.5352ms)
+✔ Zod rechaza intervalo vacío (0.7399ms)
+✔ Zod rechaza hora inválida (1.3985ms)
+✔ Zod rechaza día inválido (0.6946ms)
+✔ Zod acepta horarios partidos, semana vacía y cierre 24:00 (0.9218ms)
+✔ Zod exige versión y evita asignaciones duplicadas (2.1476ms)
+✔ Zod rechaza fechas imposibles, rango extenso y claves desconocidas (5.1694ms)
+✔ Bloqueos requieren date o ambos instantes con zona; sin mezclarlos (19.2277ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1801.602
