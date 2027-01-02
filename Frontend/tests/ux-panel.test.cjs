@@ -5,7 +5,26 @@ const h = require('./helpers/dom-sesion.cjs');
 const { React } = h;
 const { CampoPassword } = h.requireSource('components/ui/CampoPassword.tsx');
 const { Agenda } = h.requireSource('components/panel/Agenda.tsx');
+const { CalendarioSemana } = h.requireSource('components/panel/CalendarioSemana.tsx');
 after(() => h.restoreClock());
+
+test('La agenda semanal anuncia el estado del turno y conserva la apertura del detalle', async () => {
+  const date = '2027-01-04';
+  const states = ['RESERVED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'];
+  const labels = ['Reservado', 'Cancelado', 'Completado', 'Ausente'];
+  const turns = states.map((status, i) => ({ id: `accessible-${i}`, status, clientName: `Cliente ${i}`, startsAt: `${date}T10:00:00-03:00`, barber: { displayName: 'Profesional' }, services: [{ name: 'Corte' }] }));
+  let opened;
+  try {
+    await h.mount(() => React.createElement(CalendarioSemana, { dias: [date], hoy: date, seleccion: date, turnos: { [date]: turns }, seleccionar: () => {}, abrir: turn => { opened = turn; } }));
+    for (const [i, label] of labels.entries()) {
+      const button = h.find(n => n.nodeName === 'button' && h.props(n)['aria-label']?.startsWith(`Ver turno de Cliente ${i},`));
+      assert.ok(button);
+      assert.ok(h.props(button)['aria-label'].endsWith(`, ${label}`));
+      await h.action(() => h.props(button).onClick());
+      assert.equal(opened, turns[i]);
+    }
+  } finally { await h.unmount(); }
+});
 
 test('Mostrar y ocultar contraseña conserva input, valor, autocomplete y validaciones sin enviar', async () => {
   let submits = 0;

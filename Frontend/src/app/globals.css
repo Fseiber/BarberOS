@@ -177,7 +177,7 @@ body {
 .public-primary, button.bg-accent { color: #F8F8F8; }
 .public-theme h1, .public-theme h2 { text-wrap: balance; }
 .panel-theme h1, .panel-theme h2, .booking-theme h2 { font-family: var(--font-sans); letter-spacing: -.025em; }
-.public-theme p, .public-theme dd { overflow-wrap: anywhere; }
+.public-theme p, .public-theme dd, .public-service-card h3, .public-barber-card h3, .public-barber-card li, .booking-option { overflow-wrap: anywhere; }
 .brand-lockup { display: inline-flex; align-items: center; gap: .7rem; color: #F8F8F8; font-family: Georgia, serif; font-size: 1.65rem; font-weight: 700; letter-spacing: -.05em; }
 .brand-lockup strong { color: #EF5960; font-weight: inherit; }
 .brand-mark { width: 32px; height: 42px; flex: none; }

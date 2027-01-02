@@ -11,7 +11,10 @@ export function DetalleTurnoAgenda({ cerrar, ...props }: ComponentProps<typeof T
     return () => { actual?.close(); };
   }, []);
   return (
-    <dialog ref={dialogo} className="public-theme panel-theme panel-detail-dialog" aria-labelledby="detalle-turno-dialog" onClose={cerrar}>
+    <dialog ref={dialogo} className="public-theme panel-theme panel-detail-dialog" aria-labelledby="detalle-turno-dialog" onClose={() => {
+      // Strict Mode puede reabrirlo antes de entregar el evento close de la limpieza.
+      if (!dialogo.current?.open) cerrar();
+    }}>
       <div className="mb-4 flex items-center justify-between gap-4">
         <h2 id="detalle-turno-dialog" className="text-xl font-semibold">Detalle del turno</h2>
         <button type="button" className="panel-close-detail" onClick={() => dialogo.current?.close()} aria-label="Cerrar detalle">×</button>

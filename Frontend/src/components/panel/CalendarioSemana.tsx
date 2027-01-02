@@ -1,4 +1,4 @@
-import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { ESTADOS_TURNO, EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import { etiquetaFecha, horaLocal, partesFecha } from "@/lib/reservas";
 import type { TurnoInterno } from "@/types/api";
 
@@ -23,7 +23,7 @@ export function CalendarioSemana({ dias, hoy, seleccion, turnos, seleccionar, ab
           <p className="mb-4 text-xs text-muted">{(turnos[dia] ?? []).length} turnos</p>
           {(turnos[dia] ?? []).map((turno) => (
             <button key={turno.id} type="button" data-status={turno.status} className="panel-appointment" onClick={() => abrir(turno)}
-              aria-label={`Ver turno de ${turno.clientName}, ${horaLocal(turno.startsAt)}, ${turno.barber.displayName}`}>
+              aria-label={`Ver turno de ${turno.clientName}, ${horaLocal(turno.startsAt)}, ${turno.barber.displayName}, ${ESTADOS_TURNO[turno.status].texto}`}>
               <span className="block text-sm font-semibold">{horaLocal(turno.startsAt)}</span>
               <span className="mt-2 block truncate text-xs font-medium">{turno.clientName}</span>
               <span className="mt-1 line-clamp-2 text-xs leading-5 text-muted">{turno.services.map((s) => s.name).join(" + ")}</span>
