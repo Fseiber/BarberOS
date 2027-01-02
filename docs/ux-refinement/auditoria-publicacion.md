@@ -2,6 +2,8 @@
 
 Fecha: 2 de enero de 2027. Rama: `feature/barberos-ux-refinement`.
 
+**Actualización posterior:** el usuario autorizó conservar la rama en GitHub y preparar un PR sin merge ni despliegue. Los nuevos resultados de integración real, la decisión mysql2 y una incidencia de zona horaria están en [cierre para revisión](cierre-revision.md). Este documento conserva el estado observado durante la auditoría inicial.
+
 **Veredicto: NO-GO para publicar.** Los controles locales aprobados permiten continuar la revisión, pero no acreditan Android físico ni integración con Express y PostgreSQL reales de pruebas. Tampoco se verificaron las variables y el despliegue candidato en la cuenta de Vercel. No se hizo push, PR, merge ni despliegue en esta auditoría.
 
 ## Referencias y alcance

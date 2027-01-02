@@ -1,0 +1,14 @@
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health
+BarberOS backend en http://localhost:3268
+ -Health: http://localhost:3268/api/health

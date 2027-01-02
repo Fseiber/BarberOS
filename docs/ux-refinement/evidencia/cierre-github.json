@@ -1,0 +1,13 @@
+{
+  "observedAt": "2027-01-02T16:14:29.993Z",
+  "stage": "creacion-antes-del-commit-documental-de-cierre",
+  "number": 1,
+  "url": "https://github.com/Fseiber/BarberOS/pull/1",
+  "state": "open",
+  "draft": true,
+  "autoMerge": null,
+  "merged": false,
+  "base": "main",
+  "head": "feature/barberos-ux-refinement",
+  "headSha": "1aa0081aed9d841f46311c8312d922747e71bd4b"
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2027-01-02T16:08:24.303Z",
+  "isolated": true,
+  "productionAccess": false,
+  "suites": [
+    {
+      "suite": "appointments",
+      "passed": true
+    },
+    {
+      "suite": "auth",
+      "passed": true
+    }
+  ],
+  "persistence": {},
+  "success": false,
+  "postgresPort": 3110,
+  "apiUrl": "http://127.0.0.1:3111",
+  "failure": "integration-barbers-schedules no aprobó; ver evidencia\n\n1 !== 0\n",
+  "temporaryClusterRemoved": true
+}
