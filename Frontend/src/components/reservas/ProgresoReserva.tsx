@@ -20,7 +20,7 @@ export function ProgresoReserva({ actual, disponible, cambiar }: {
           );
         })}
       </ol>
-      <p role="status" className="mt-5 text-xs text-muted">Paso {actual} de 5 · {pasos[actual - 1]}</p>
+      <p role="status" className="sr-only">Paso {actual} de 5 · {pasos[actual - 1]}</p>
     </nav>
   );
 }

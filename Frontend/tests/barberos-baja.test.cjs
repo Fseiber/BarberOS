@@ -54,7 +54,8 @@ for (const [estado, codigo] of [[409, "TURNOS_AFECTADOS"], [403, "SIN_PERMISOS"]
       await click("Desactivar barbero"); await click("Confirmar desactivación");
       assert.deepEqual(requests, ["DELETE"]); assert.equal(perfil.active, true);
       assert.ok(h.find(n => n.textContent === "Activo"));
-      assert.ok(h.find(n => n.textContent === codigo));
+      const esperado = require('../src/lib/mensajes-ux.ts').mensajeComprensible({ codigo, message: codigo });
+      assert.ok(h.find(n => n.textContent === esperado));
       assert.equal(h.find(n => n.textContent.includes("desactivado. Ya no recibe")), undefined);
       if (estado === 409) assert.ok(h.find(n => n.textContent.includes("resolvé las reservas pendientes")));
     } finally { await h.unmount(); }

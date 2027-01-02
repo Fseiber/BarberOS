@@ -1,0 +1,79 @@
+Bootstrap concurrente omitido: ya existe un administrador activo
+Comando inicial sin TTY: rechazado sin crear una cuenta
+Health: HTTP 200
+Catálogo público: HTTP 200
+Servicio inexistente público: HTTP 404
+Login formato inválido: HTTP 400
+Login formato inválido: HTTP 400
+Login formato inválido: HTTP 400
+Login formato inválido: HTTP 400
+Contraseña incorrecta: HTTP 401
+Cuenta inexistente: HTTP 401
+Cuenta desactivada: HTTP 401
+CLIENT con acceso al login: HTTP 200
+Login ADMIN: HTTP 200
+Login BARBER: HTTP 200
+Me ADMIN: HTTP 200
+Me BARBER: HTTP 200
+Me sin token: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+JWT inválido/alterado/vencido: HTTP 401
+Token en query rechazado: HTTP 401
+Registro público inválido: HTTP 400
+CLIENT consulta su identidad: HTTP 200
+Usuarios sin token: HTTP 401
+Usuarios ADMIN: HTTP 200
+Administración sin token GET: HTTP 401
+BARBER sin permiso GET: HTTP 403
+Administración sin token GET: HTTP 401
+BARBER sin permiso GET: HTTP 403
+Administración sin token POST: HTTP 401
+BARBER sin permiso POST: HTTP 403
+Administración sin token PATCH: HTTP 401
+BARBER sin permiso PATCH: HTTP 403
+Administración sin token DELETE: HTTP 401
+BARBER sin permiso DELETE: HTTP 403
+Administración sin token POST: HTTP 401
+BARBER sin permiso POST: HTTP 403
+Administración sin token PATCH: HTTP 401
+BARBER sin permiso PATCH: HTTP 403
+Administración sin token DELETE: HTTP 401
+BARBER sin permiso DELETE: HTTP 403
+Autodesactivación ADMIN rechazada: HTTP 409
+Rol actual leído desde BD: HTTP 403
+Permiso restaurado desde BD: HTTP 200
+ADMIN desactiva cuenta de prueba: HTTP 204
+Token rechazado tras baja: HTTP 401
+Login rechazado tras baja: HTTP 401
+Límite cuenta intento 1: HTTP 401
+Límite cuenta intento 2: HTTP 401
+Límite cuenta intento 3: HTTP 401
+Límite cuenta intento 4: HTTP 401
+Límite cuenta intento 5: HTTP 401
+Límite cuenta intento 6: HTTP 401
+Límite cuenta intento 7: HTTP 401
+Límite cuenta intento 8: HTTP 401
+Límite cuenta intento 9: HTTP 401
+Límite cuenta intento 10: HTTP 401
+Límite cuenta excedido: HTTP 429
+Límite IP: 100 intentos admitidos; intento 101 devuelve 429
+Peticiones JWT verificadas: 65; adicionales límite IP: 101
+Cuentas ficticias desactivadas; ninguna cuenta real creada
+✔ JWT, permisos, límites e inicialización administrativa (11566.6226ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12164.4945

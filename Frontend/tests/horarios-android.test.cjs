@@ -136,7 +136,8 @@ for (const [status, codigo] of [[400, "DATOS_INVALIDOS"], [409, "TURNOS_AFECTADO
       assert.equal(requests.length, 1);
       assert.equal(agenda.version, 7);
       assert.equal(h.props(campo("fin")).value, "14:30");
-      assert.ok(h.find(n => n.textContent.includes(codigo)));
+      const esperado = require('../src/lib/mensajes-ux.ts').mensajeComprensible({ codigo, message: codigo });
+      assert.ok(h.find(n => n.textContent.includes(esperado)));
       if (codigo === "AGENDA_DESACTUALIZADA") assert.equal(h.props(h.button("Guardar horario")).disabled, true);
     } finally { await h.unmount(); }
   });

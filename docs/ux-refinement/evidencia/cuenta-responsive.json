@@ -1,0 +1,22 @@
+[
+  {
+    "width": 360,
+    "content": 345,
+    "viewport": 360
+  },
+  {
+    "width": 390,
+    "content": 375,
+    "viewport": 390
+  },
+  {
+    "width": 768,
+    "content": 753,
+    "viewport": 768
+  },
+  {
+    "width": 1440,
+    "content": 1425,
+    "viewport": 1440
+  }
+]

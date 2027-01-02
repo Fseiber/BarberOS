@@ -1,0 +1,8 @@
+mysql2@3.24.4
+node_modules/mysql2
+  mysql2@"3.24.4" from prisma@7.10.1
+  node_modules/prisma
+    dev prisma@"^7.10.1" from the root project
+    peerOptional prisma@"*" from @prisma/client@7.10.1
+    node_modules/@prisma/client
+      @prisma/client@"^7.10.1" from the root project

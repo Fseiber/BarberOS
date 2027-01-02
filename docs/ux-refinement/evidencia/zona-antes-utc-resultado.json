@@ -1,0 +1,35 @@
+{
+  "date": "2027-01-02T16:27:51.252Z",
+  "isolated": true,
+  "productionAccess": false,
+  "suites": [
+    {
+      "suite": "appointments",
+      "passed": true
+    },
+    {
+      "suite": "auth",
+      "passed": true
+    },
+    {
+      "suite": "barbers-schedules",
+      "passed": true
+    },
+    {
+      "suite": "services",
+      "passed": true
+    }
+  ],
+  "persistence": {
+    "createdAndRead": true,
+    "reservedAfterExpressAndPostgresRestart": true,
+    "cancelledAfterExpressAndPostgresRestart": true,
+    "slotReleased": true
+  },
+  "success": true,
+  "postgresPort": 3734,
+  "apiUrl": "http://127.0.0.1:3735",
+  "postgresTimeZone": "UTC",
+  "mysql2RequiredByExpress": false,
+  "temporaryClusterRemoved": true
+}

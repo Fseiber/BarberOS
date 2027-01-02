@@ -1,5 +1,5 @@
 type SectionTitleProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   as?: "h1" | "h2";
@@ -13,7 +13,7 @@ export function SectionTitle({
 }: SectionTitleProps) {
   return (
     <div className="max-w-2xl">
-      <p className="eyebrow mb-4">{eyebrow}</p>
+      {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
       <Heading className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
         {title}
       </Heading>

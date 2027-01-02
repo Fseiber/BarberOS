@@ -1,0 +1,62 @@
+2027-01-02 13:24:32.652 -03 [5548] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+2027-01-02 13:24:32.653 -03 [5548] LOG:  listening on IPv4 address "127.0.0.1", port 3546
+2027-01-02 13:24:32.814 -03 [9204] LOG:  database system was shut down at 2027-01-02 13:24:28 -03
+2027-01-02 13:24:32.849 -03 [5548] LOG:  database system is ready to accept connections
+2027-01-02 13:24:49.351 -03 [6128] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:24:53.778 -03 [8784] ERROR:  conflicting key value violates exclusion constraint "appointments_no_overlap"
+2027-01-02 13:24:53.778 -03 [8784] DETAIL:  Key (barber_id, tstzrange(starts_at, ends_at, '[)'::text))=(01a2d737-dc02-749e-be36-724e2fb92338, ["2027-01-03 12:00:00-03","2027-01-03 13:00:00-03")) conflicts with existing key (barber_id, tstzrange(starts_at, ends_at, '[)'::text))=(01a2d737-dc02-749e-be36-724e2fb92338, ["2027-01-03 12:00:00-03","2027-01-03 13:00:00-03")).
+2027-01-02 13:24:53.778 -03 [8784] STATEMENT:  INSERT INTO appointments (id,client_name,client_phone,barber_id,starts_at,ends_at,total_duration_min,total_price,
+	        request_key_hash,request_payload_hash,management_expires_at,updated_at)
+	        SELECT $1,'Prueba GiST','+5491100000000',barber_id,starts_at,ends_at,total_duration_min,total_price,$2,request_payload_hash,
+	        management_expires_at,now() FROM appointments WHERE id=$3
+2027-01-02 13:24:53.952 -03 [4952] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:24:53.952 -03 [4524] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:07.633 -03 [976] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:11.742 -03 [3772] ERROR:  duplicate key value violates unique constraint "barber_profiles_user_id_key"
+2027-01-02 13:25:11.742 -03 [3772] DETAIL:  Key (user_id)=(8487a9b8-475d-4784-894d-f9cc6ca40b40) already exists.
+2027-01-02 13:25:11.742 -03 [3772] STATEMENT:  INSERT INTO "public"."barber_profiles" ("id","user_id","display_name","bio","active","schedule_version","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING "public"."barber_profiles"."id", "public"."barber_profiles"."display_name", "public"."barber_profiles"."bio", "public"."barber_profiles"."active", "public"."barber_profiles"."created_at", "public"."barber_profiles"."updated_at", "public"."barber_profiles"."user_id", "public"."barber_profiles"."schedule_version"
+2027-01-02 13:25:12.965 -03 [1792] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:12.965 -03 [3772] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:15.759 -03 [8660] ERROR:  duplicate key value violates unique constraint "services_name_key"
+2027-01-02 13:25:15.759 -03 [8660] DETAIL:  Key (name)=(Prueba servicios e6b392c9-47c8-4dec-b9c9-171bda7aa5aa) already exists.
+2027-01-02 13:25:15.759 -03 [8660] STATEMENT:  INSERT INTO "public"."services" ("id","name","description","duration_min","price","active","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING "public"."services"."id", "public"."services"."name", "public"."services"."description", "public"."services"."price", "public"."services"."duration_min", "public"."services"."active", "public"."services"."created_at", "public"."services"."updated_at"
+2027-01-02 13:25:15.926 -03 [3420] ERROR:  duplicate key value violates unique constraint "services_name_key"
+2027-01-02 13:25:15.926 -03 [3420] DETAIL:  Key (name)=(Prueba servicios e6b392c9-47c8-4dec-b9c9-171bda7aa5aa gratuito) already exists.
+2027-01-02 13:25:15.926 -03 [3420] STATEMENT:  UPDATE "public"."services" SET "name" = $1, "updated_at" = $2 WHERE ("public"."services"."id" = $3 AND "public"."services"."active" = $4) RETURNING "public"."services"."id", "public"."services"."name", "public"."services"."description", "public"."services"."price", "public"."services"."duration_min", "public"."services"."active", "public"."services"."created_at", "public"."services"."updated_at"
+2027-01-02 13:25:17.314 -03 [8336] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2027-01-02 13:25:17.314 -03 [8336] DETAIL:  Key (email)=(regresion-services-4ab217cc-baef-4e2e-8c9e-e00faa16a7c5@example.com) already exists.
+2027-01-02 13:25:17.314 -03 [8336] STATEMENT:  INSERT INTO "public"."users" ("id","name","surname","email","password_hash","phone","enabled","created_at","updated_at","role_id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING "public"."users"."id"
+2027-01-02 13:25:17.523 -03 [6676] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:17.525 -03 [8336] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:19.858 -03 [7660] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:19.979 -03 [5548] LOG:  received fast shutdown request
+2027-01-02 13:25:19.982 -03 [5548] LOG:  aborting any active transactions
+2027-01-02 13:25:19.998 -03 [5548] LOG:  background worker "logical replication launcher" (PID 6908) exited with exit code 1
+2027-01-02 13:25:20.011 -03 [2296] LOG:  shutting down
+2027-01-02 13:25:20.013 -03 [2296] LOG:  checkpoint starting: shutdown immediate
+2027-01-02 13:25:25.014 -03 [2296] LOG:  checkpoint complete: wrote 1134 buffers (6.9%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.208 s, sync=4.769 s, total=5.003 s; sync files=360, longest=0.943 s, average=0.014 s; distance=5841 kB, estimate=5841 kB; lsn=0/1D9CDB0, redo lsn=0/1D9CDB0
+2027-01-02 13:25:25.727 -03 [5548] LOG:  database system is shut down
+2027-01-02 13:25:26.080 -03 [7996] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+2027-01-02 13:25:26.082 -03 [7996] LOG:  listening on IPv4 address "127.0.0.1", port 3546
+2027-01-02 13:25:26.258 -03 [4912] LOG:  database system was shut down at 2027-01-02 13:25:24 -03
+2027-01-02 13:25:26.646 -03 [7996] LOG:  database system is ready to accept connections
+2027-01-02 13:25:28.774 -03 [8344] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:28.862 -03 [7996] LOG:  received fast shutdown request
+2027-01-02 13:25:28.885 -03 [7996] LOG:  aborting any active transactions
+2027-01-02 13:25:28.890 -03 [7996] LOG:  background worker "logical replication launcher" (PID 6628) exited with exit code 1
+2027-01-02 13:25:28.900 -03 [1516] LOG:  shutting down
+2027-01-02 13:25:28.903 -03 [1516] LOG:  checkpoint starting: shutdown immediate
+2027-01-02 13:25:29.144 -03 [1516] LOG:  checkpoint complete: wrote 13 buffers (0.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.143 s, total=0.244 s; sync files=11, longest=0.017 s, average=0.013 s; distance=51 kB, estimate=51 kB; lsn=0/1DA9C50, redo lsn=0/1DA9C50
+2027-01-02 13:25:29.223 -03 [7996] LOG:  database system is shut down
+2027-01-02 13:25:29.554 -03 [2616] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+2027-01-02 13:25:29.555 -03 [2616] LOG:  listening on IPv4 address "127.0.0.1", port 3546
+2027-01-02 13:25:29.701 -03 [8676] LOG:  database system was shut down at 2027-01-02 13:25:29 -03
+2027-01-02 13:25:29.734 -03 [2616] LOG:  database system is ready to accept connections
+2027-01-02 13:25:31.514 -03 [4572] LOG:  could not receive data from client: unrecognized winsock error 10054
+2027-01-02 13:25:31.595 -03 [2616] LOG:  received fast shutdown request
+2027-01-02 13:25:31.618 -03 [2616] LOG:  aborting any active transactions
+2027-01-02 13:25:31.624 -03 [2616] LOG:  background worker "logical replication launcher" (PID 4392) exited with exit code 1
+2027-01-02 13:25:31.636 -03 [2380] LOG:  shutting down
+2027-01-02 13:25:31.645 -03 [2380] LOG:  checkpoint starting: shutdown immediate
+2027-01-02 13:25:31.761 -03 [2380] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.032 s, total=0.125 s; sync files=3, longest=0.014 s, average=0.011 s; distance=1 kB, estimate=1 kB; lsn=0/1DAA0C0, redo lsn=0/1DAA0C0
+2027-01-02 13:25:31.823 -03 [2616] LOG:  database system is shut down

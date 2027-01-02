@@ -1,0 +1,24 @@
+{
+  "checkboxes": [
+    {
+      "checked": true
+    },
+    {
+      "checked": false
+    },
+    {
+      "checked": false
+    },
+    {
+      "checked": false
+    }
+  ],
+  "duplicates": [],
+  "focusOutline": "rgb(233, 200, 142) solid 3px",
+  "focusedType": "checkbox",
+  "formSubmitButtons": 0,
+  "summaryIds": [
+    "seleccion-movil-titulo",
+    "seleccion-titulo"
+  ]
+}

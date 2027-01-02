@@ -1,0 +1,82 @@
+Perfil ficticio: HTTP 201
+Perfil ficticio: HTTP 201
+Servicio 0.10: HTTP 201
+Servicio 0.20: HTTP 201
+Asignar servicios: HTTP 200
+Agenda inicial: HTTP 200
+Semana de prueba: HTTP 200
+Asignar servicios: HTTP 200
+Agenda inicial: HTTP 200
+Semana de prueba: HTTP 200
+Disponibilidad: HTTP 200
+Disponibilidad: HTTP 200
+Cliente simultáneo A: HTTP 201
+Cliente simultáneo B: HTTP 409
+Turno consecutivo: HTTP 201
+Otro barbero simultáneo: HTTP 201
+Disponibilidad: HTTP 200
+Cualquier barbero: HTTP 201
+Confirmación idempotente A: HTTP 201
+Confirmación idempotente B: HTTP 200
+Acceso válido tras respuesta perdida: HTTP 200
+Acceso válido tras respuesta perdida: HTTP 200
+Clave repetida con datos distintos: HTTP 409
+Token privado inválido: HTTP 404
+Sin token privado: HTTP 404
+Token de otro turno rechazado: HTTP 404
+Token privado vencido: HTTP 404
+El acceso original sigue válido: HTTP 200
+Cualquier barbero simultáneo A: HTTP 201
+Cualquier barbero simultáneo B: HTTP 201
+Cambio de catálogo ficticio: HTTP 200
+Snapshot histórico conservado: HTTP 200
+Reintento conserva contrato antiguo: HTTP 200
+Nueva confirmación con cotización vieja: HTTP 409
+Disponibilidad: HTTP 200
+Confirmar precio vigente: HTTP 201
+Reserva manual ADMIN: HTTP 201
+Reserva manual BARBER prohibida: HTTP 403
+Detalle ADMIN: HTTP 200
+Listado general sin token: HTTP 401
+Listado general BARBER: HTTP 403
+Listado ADMIN por fecha: HTTP 200
+Agenda propia BARBER: HTTP 200
+No cambiar filtro de agenda propia: HTTP 400
+BARBER no gestiona ajenos: HTTP 403
+No completar antes del fin: HTTP 409
+Leer versión para cambiar jornada: HTTP 200
+No invalidar turnos mediante jornada: HTTP 409
+No bloquear turnos confirmados: HTTP 409
+No desactivar perfil con reservas: HTTP 409
+Disponibilidad: HTTP 200
+Cancelación pública: HTTP 200
+Disponibilidad: HTTP 200
+Cancelación repetida idempotente: HTTP 200
+Disponibilidad anterior reutilizada: HTTP 200
+Cancelación administrativa: HTTP 200
+BARBER no cancela administrativamente: HTTP 403
+No cancelar después de iniciar: HTTP 409
+BARBER completa turno propio: HTTP 200
+No cambiar un estado final: HTTP 409
+ADMIN marca NO_SHOW: HTTP 200
+Restricción GiST independiente de la API: SQLSTATE 23P01 confirmado
+Validación de reserva: HTTP 400
+Validación de reserva: HTTP 400
+Validación de reserva: HTTP 400
+Validación de reserva: HTTP 400
+Validación de reserva: HTTP 400
+Validación de reserva: HTTP 400
+Validación de reserva: HTTP 400
+Clave de idempotencia requerida: HTTP 400
+Disponibilidad fuera de 7 días: HTTP 400
+Ruta antigua respeta 7 días: HTTP 400
+Peticiones de reservas verificadas: 71
+✔ Reservas: concurrencia, snapshots, acceso privado recuperable y permisos (3660.9872ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4004.0378

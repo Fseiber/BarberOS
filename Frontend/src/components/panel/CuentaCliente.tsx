@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useConsulta } from "@/hooks/useConsulta";
 import { api, aErrorApi, type ErrorApi } from "@/lib/api";
 import { destinoLogin, destinoSesion, limpiarSesionAnterior } from "@/lib/sesion";
-import { Button } from "@/components/ui/Button";
+import { Button, EnlaceBoton } from "@/components/ui/Button";
 import { EstadoCarga } from "@/components/ui/EstadoCarga";
 import { MensajeError } from "@/components/ui/MensajeError";
 
@@ -31,9 +30,9 @@ export function CuentaCliente() {
   return <div>
     <h1 className="font-display text-4xl">Hola, {datos.datos.name}</h1>
     <p className="mt-4 text-sm leading-7 text-muted">Tu sesión está iniciada.</p>
-    <Link href="/reservar" className="mt-6 inline-block text-accent underline underline-offset-4">Reservar un turno</Link>
+    <EnlaceBoton href="/reservar" className="public-primary mt-6 w-full">Reservar turno ↗</EnlaceBoton>
     {error && <MensajeError error={error} titulo="No pudimos cerrar la sesión" />}
-    <Button className="public-secondary mt-6 w-full" onClick={async () => {
+    <Button variant="secondary" className="public-secondary mt-4 w-full" onClick={async () => {
       setCerrando(true);
       setError(null);
       try { await api.autenticacion.cerrarSesion(); router.replace(destinoLogin()); router.refresh(); }

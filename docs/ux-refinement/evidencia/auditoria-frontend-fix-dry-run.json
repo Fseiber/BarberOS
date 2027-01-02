@@ -1,0 +1,239 @@
+change js-yaml 4.3.2 => 4.4.1
+change minimatch 11.0.10 => 11.0.33
+change brace-expansion 5.1.2 => 5.1.6
+change @isaacs/nonrecursive-glob-match 1.1.0 => 1.1.15
+{
+  "add": [],
+  "added": 0,
+  "audited": 368,
+  "change": [
+    {
+      "from": {
+        "name": "js-yaml",
+        "version": "4.3.2",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\js-yaml"
+      },
+      "to": {
+        "name": "js-yaml",
+        "version": "4.4.1",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\js-yaml"
+      }
+    },
+    {
+      "from": {
+        "name": "minimatch",
+        "version": "11.0.10",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\@typescript-eslint\\typescript-estree\\node_modules\\minimatch"
+      },
+      "to": {
+        "name": "minimatch",
+        "version": "11.0.33",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\@typescript-eslint\\typescript-estree\\node_modules\\minimatch"
+      }
+    },
+    {
+      "from": {
+        "name": "brace-expansion",
+        "version": "5.1.2",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\@typescript-eslint\\typescript-estree\\node_modules\\brace-expansion"
+      },
+      "to": {
+        "name": "brace-expansion",
+        "version": "5.1.6",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\@typescript-eslint\\typescript-estree\\node_modules\\brace-expansion"
+      }
+    },
+    {
+      "from": {
+        "name": "@isaacs/nonrecursive-glob-match",
+        "version": "1.1.0",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\@isaacs\\nonrecursive-glob-match"
+      },
+      "to": {
+        "name": "@isaacs/nonrecursive-glob-match",
+        "version": "1.1.15",
+        "path": "C:\\Users\\Seiber\\Documents\\barOS\\BarberOS\\Frontend\\node_modules\\@isaacs\\nonrecursive-glob-match"
+      }
+    }
+  ],
+  "changed": 4,
+  "funding": 147,
+  "remove": [],
+  "removed": 0,
+  "audit": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {
+      "@isaacs/nonrecursive-glob-match": {
+        "name": "@isaacs/nonrecursive-glob-match",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1255222,
+            "name": "@isaacs/nonrecursive-glob-match",
+            "dependency": "@isaacs/nonrecursive-glob-match",
+            "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+            "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-770"
+            ],
+            "cvss": {
+              "score": 5.9,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=1.0.1 <=1.1.10"
+          }
+        ],
+        "effects": [],
+        "range": "1.0.1 - 1.1.10",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": true
+      },
+      "js-yaml": {
+        "name": "js-yaml",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1255210,
+            "name": "js-yaml",
+            "dependency": "js-yaml",
+            "title": "js-yaml: Uncontrolled Resource Consumption",
+            "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+            "severity": "high",
+            "cwe": [
+              "CWE-400",
+              "CWE-407"
+            ],
+            "cvss": {
+              "score": 7.5,
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=4.0.0 <4.3.3"
+          }
+        ],
+        "effects": [],
+        "range": "4.0.0 - 4.3.2",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": true
+      },
+      "minimatch": {
+        "name": "minimatch",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1255162,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+            "url": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-407"
+            ],
+            "cvss": {
+              "score": 5.9,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=11.0.0 <11.0.25"
+          },
+          {
+            "source": 1255206,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`",
+            "url": "https://github.com/advisories/GHSA-49wm-jrhm-7jr8",
+            "severity": "low",
+            "cwe": [
+              "CWE-1289"
+            ],
+            "cvss": {
+              "score": 3.7,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+            },
+            "range": ">=11.0.3 <=11.0.11"
+          },
+          {
+            "source": 1255207,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+            "url": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v",
+            "severity": "low",
+            "cwe": [
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 3.7,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+            },
+            "range": ">=11.0.6 <=11.0.10"
+          },
+          {
+            "source": 1255223,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+            "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-770"
+            ],
+            "cvss": {
+              "score": 5.9,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=11.0.0 <=11.0.22"
+          },
+          {
+            "source": 1255234,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+            "url": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ],
+            "cvss": {
+              "score": 5.9,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=11.0.8 <11.0.14"
+          }
+        ],
+        "effects": [],
+        "range": "11.0.0 - 11.0.24",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": true
+      }
+    },
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 1,
+        "critical": 0,
+        "total": 3
+      },
+      "dependencies": {
+        "prod": 17,
+        "dev": 345,
+        "optional": 16,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 367
+      }
+    }
+  }
+}

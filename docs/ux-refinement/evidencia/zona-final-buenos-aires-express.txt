@@ -1,0 +1,18 @@
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health
+BarberOS backend en http://localhost:61466
+ -Health: http://localhost:61466/api/health

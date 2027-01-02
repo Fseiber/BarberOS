@@ -57,10 +57,10 @@ const user = { id: 'audit-admin', name: 'MOCK', role: { name: 'ADMIN' } };
 const barber = { id: 'audit-barber', userId: 'barber-user', displayName: 'MOCK profesional', active: true, version: 1 };
 let pending = [], calls = 0, writes = 0, logout = async () => { };
 const redirects = [];
-const router = { replace: p => redirects.push(p), refresh() { } };
+const router = { replace: p => redirects.push(p), push: p => redirects.push(p), refresh() { } };
 const page = (datos) => ({ datos, paginacion: { totalPaginas: 1, pagina: 1, total: datos.length } });
 const api = { autenticacion: { sesionActual: ({ signal }) => { calls++; return new Promise((resolve, reject) => pending.push({ resolve, reject, signal })); }, cerrarSesion: () => { writes++; return logout(); } }, panel: { listarBarberos: async () => page([barber]), agendaBarbero: async () => ({ version: 1, from: '2026-12-16', to: '2027-01-15', intervals: [{ weekday: 1, start: '09:00', end: '13:00' }], blocks: [] }), listarUsuarios: async () => page([]) }, servicios: { listar: async () => page([]) }, barberos: { servicios: async () => [] } };
-const { ErrorApi, aErrorApi } = require(path.join(root, 'Frontend/src/lib/api.ts'));
+const { ErrorApi, aErrorApi, generarClaveIdempotencia } = require(path.join(root, 'Frontend/src/lib/api.ts'));
 const load = Module._load;
 Module._load = function (request, parent, ...args) {
     if (request === 'next/navigation')
@@ -70,7 +70,7 @@ Module._load = function (request, parent, ...args) {
     if (request === './MarcoPanel')
         return { MarcoPanel: ({ children, cerrarSesion }) => React.createElement('main', null, React.createElement('button', { onClick: cerrarSesion }, 'Salir MOCK'), children) };
     if (request === '@/lib/api')
-        return { api, ErrorApi, aErrorApi };
+        return { api, ErrorApi, aErrorApi, generarClaveIdempotencia };
     return load.call(this, request, parent, ...args);
 };
 function descendants(n) { return [n, ...n.childNodes.flatMap(descendants)]; }

@@ -1,0 +1,30 @@
+{
+  "before": {
+    "viewport": 360,
+    "documentWidth": 1125,
+    "headingWidth": 173,
+    "headingScroll": 1084
+  },
+  "after": [
+    {
+      "page": "reserva-nombre-100",
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "page": "reserva-nombre-100",
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "page": "reserva-nombre-100",
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "page": "reserva-nombre-100",
+      "scroll": 1425,
+      "width": 1440
+    }
+  ]
+}

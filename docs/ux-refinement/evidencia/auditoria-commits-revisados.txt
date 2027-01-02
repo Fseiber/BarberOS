@@ -1,0 +1,7 @@
+23422a2 docs(ux): entregar informe y limites verificables del refinamiento
+9eec693 fix(a11y): permitir recorrer resumen movil con teclado
+5e9c8a9 style(ux): mejorar autenticacion y paneles por rol
+86aa6a9 feat(ux): refinar reserva y resumen movil accesible
+c10e519 style(ux): compactar inicio y catalogos dinamicos
+9394735 style(ux): unificar primitivas y tipografias locales
+5fe749c fix(ux): aclarar estados, conflictos y acceso privado

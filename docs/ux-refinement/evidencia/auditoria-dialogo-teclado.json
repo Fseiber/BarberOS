@@ -1,0 +1,10 @@
+{
+  "opened": {
+    "dialog": true,
+    "focus": "Cerrar detalle"
+  },
+  "closed": {
+    "dialogs": 0,
+    "focus": "Ver turno de Cliente de prueba 1, 10:00, Ana Torres, Reservado"
+  }
+}

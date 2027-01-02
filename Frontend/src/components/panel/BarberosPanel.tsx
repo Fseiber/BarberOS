@@ -102,7 +102,7 @@ function AdministracionBarberos() {
         </div>
         {!visibles.length && <EstadoVacio titulo={busqueda ? "Sin coincidencias" : "No hay perfiles"} descripcion={busqueda ? "Probá con otro nombre." : "Creá una cuenta y su perfil con el botón Nuevo barbero."} />}
         <div className="grid min-w-0 gap-4 xl:grid-cols-2">
-          {visibles.map((barbero) => <article key={barbero.id} className="min-w-0 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+          {visibles.map((barbero) => <article key={barbero.id} data-active={barbero.active} className="panel-catalog-card min-w-0 rounded-xl border border-line bg-surface p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <h2 className="min-w-0 break-words text-lg font-semibold">{barbero.displayName}</h2>
               {barbero.active
@@ -120,13 +120,13 @@ function AdministracionBarberos() {
             <div className="mt-5 flex flex-wrap gap-3 border-t border-line pt-4">
               <Button variant="secondary" disabled={ocupado} onClick={() => abrir({ tipo: "editar", barbero })}>Editar {barbero.displayName}</Button>
               {barbero.active && <Button variant="secondary" disabled={ocupado} onClick={() => abrir({ tipo: "servicios", barbero })}>Servicios</Button>}
-              <Button variant="secondary" disabled={ocupado} onClick={() => { setConfirmacion(barbero); setErrorAccion(null); setAviso(null); }}>
+              <Button variant="secondary" className={barbero.active ? "panel-action-danger" : ""} disabled={ocupado} onClick={() => { setConfirmacion(barbero); setErrorAccion(null); setAviso(null); }}>
                 {barbero.active ? "Desactivar barbero" : "Activar barbero"}</Button>
             </div>
             {confirmacion?.id === barbero.id && <div role="group" aria-label={(barbero.active ? "Confirmar desactivación de " : "Confirmar activación de ") + barbero.displayName}
               className="mt-4 rounded-xl border border-amber-300/50 p-4">
               <p className="text-sm leading-6">{barbero.active
-                ? <>¿Desactivar a «{barbero.displayName}»? Dejará de aparecer en el sitio y no recibirá reservas. Si tiene reservas pendientes, la API lo impedirá.</>
+                ? <>¿Desactivar a «{barbero.displayName}»? Dejará de aparecer en el sitio y no recibirá reservas. Si tiene reservas pendientes, tendrás que resolverlas antes.</>
                 : <>¿Activar a «{barbero.displayName}»? Volverá a aparecer en el sitio con sus servicios y horario vigentes.</>}</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button disabled={procesando} aria-busy={procesando} onClick={() => void cambiarEstado()}>

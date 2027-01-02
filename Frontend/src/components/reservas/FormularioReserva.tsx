@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { AvatarBarbero } from "@/components/barbers/AvatarBarbero";
 import { ProgresoReserva } from "@/components/reservas/ProgresoReserva";
 import { ResumenReserva } from "@/components/reservas/ResumenReserva";
-import { negocio } from "@/config/negocio";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Paso } from "@/components/reservas/Paso";
@@ -191,27 +190,23 @@ export function FormularioReserva({ servicios, barberos, fechas, servicioInicial
   }
 
   return (
-    <form noValidate className="booking-layout"
+    <form noValidate className="booking-layout" data-booking-step={pasoActual}
       onSubmit={(evento) => { evento.preventDefault(); if (pasoActual === 5) void confirmar(); else avanzar(); }}>
       <div className="min-w-0">
         <ProgresoReserva actual={pasoActual} disponible={pasoDisponible} cambiar={irPaso} />
         <div className="booking-content">
           <Paso numero={1} activo={pasoActual === 1} titulo="¿Qué hacemos hoy?" descripcion={`Elegí hasta ${MAX_SERVICIOS} servicios o resolvé todo con el combo.`}>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="booking-services grid gap-3">
               {servicios.map((servicio) => {
                 const marcado = elegidos.includes(servicio.id);
                 const combo = servicio.name.trim().toLowerCase() === "combo completo";
                 return (
-                  <label key={servicio.id} className={`${claseOpcion} ${combo ? "booking-combo" : ""}`}>
+                  <label key={servicio.id} className={`${claseOpcion} booking-service ${combo ? "booking-combo" : ""}`}>
                     <input type="checkbox" className="sr-only" checked={marcado} disabled={enviando || (!marcado && elegidos.length >= MAX_SERVICIOS)} onChange={() => alternarServicio(servicio.id)} />
-                    <span className="flex w-full flex-col">
-                      <span className="mb-4 flex items-center justify-between gap-3">
-                        <span className="text-xs text-muted">{formatearDuracion(servicio.durationMin)}</span>
-                        <span aria-hidden="true" className="booking-check">{marcado ? "✓" : ""}</span>
-                      </span>
-                      <span className="text-lg font-semibold tracking-tight">{servicio.name}</span>
-                      {combo && <span className="mt-2 text-xs leading-6 text-muted">Corte + barba + cejas. Todo en uno.</span>}
-                      <span className="mt-4 text-xl font-semibold">{formatearPrecio(servicio.price)}</span>
+                    <span className="flex w-full items-center gap-3">
+                      <span aria-hidden="true" className="booking-check shrink-0">{marcado ? "✓" : ""}</span>
+                      <span className="min-w-0 flex-1"><span className="block font-semibold">{servicio.name}</span><span className="mt-1 block text-sm text-muted">{formatearDuracion(servicio.durationMin)}</span></span>
+                      <span className="shrink-0 font-semibold">{formatearPrecio(servicio.price)}</span>
                     </span>
                   </label>
                 );
@@ -233,14 +228,12 @@ export function FormularioReserva({ servicios, barberos, fechas, servicioInicial
                 </label>
                 {barberos.map((barbero) => {
                   const compatible = ofreceTodos(barbero);
-                  const avatar = negocio.equipo.find((persona) => persona.nombre.toLowerCase() === barbero.displayName.trim().toLowerCase())?.avatar;
                   return (
                     <label key={barbero.id} className={claseOpcion}>
                       <input type="radio" name="barbero" className="sr-only" checked={barberId === barbero.id} disabled={enviando || !compatible}
                         onChange={() => { setBarberoElegido(barbero.id); setHorario(null); setAviso(null); }} />
                       <span className="flex w-full items-center gap-3">
-                        {avatar ? <Image src={avatar} alt="" width={64} height={64} className="booking-avatar" />
-                          : <span className="booking-avatar flex items-center justify-center text-xl" aria-hidden="true">{barbero.displayName.slice(0, 1).toUpperCase()}</span>}
+                        <AvatarBarbero barbero={barbero} className="booking-avatar" />
                         <span className="min-w-0 flex-1"><span className="block font-medium">{barbero.displayName}</span>
                           {!compatible && <span className="mt-1 block text-xs leading-5 text-muted">No realiza todos los servicios elegidos.</span>}
                         </span>
@@ -281,7 +274,7 @@ export function FormularioReserva({ servicios, barberos, fechas, servicioInicial
                 <Button variant="secondary" className="public-secondary" disabled={disponibilidad.consultando || enviando} onClick={actualizarDisponibilidad}>Actualizar días</Button>
               </div>
               <p role="status" className="mt-4 text-xs leading-6 text-muted">
-                {disponibilidad.consultando ? "Consultando los días de la ventana permitida…" : disponibilidad.errorSemana
+                {disponibilidad.consultando ? "Buscando horarios para los próximos siete días…" : disponibilidad.errorSemana
                   ? "Hay días sin verificar. No se consideran días sin horarios." : !disponibilidad.proximaFecha
                   ? "No hay otro día con horarios después de la fecha elegida en esta ventana." : "La disponibilidad se actualiza al cambiar los servicios o el profesional."}
               </p>
@@ -330,7 +323,7 @@ export function FormularioReserva({ servicios, barberos, fechas, servicioInicial
                   <span id="error-nombre" className="mt-2 block text-xs text-red-300">{mostrarError("nombre")}</span>
                 </label>
                 <label className="block text-sm font-medium">Teléfono
-                  <input id="campo-telefono" className={claseCampo} type="tel" inputMode="tel" autoComplete="tel" placeholder="+54 9 11 1234 5678" maxLength={40} value={cliente.telefono} disabled={enviando}
+                  <input id="campo-telefono" aria-label="Teléfono" className={claseCampo} type="tel" inputMode="tel" autoComplete="tel" placeholder="+54 9 11 1234 5678" maxLength={40} value={cliente.telefono} disabled={enviando}
                     onChange={(e) => cambiarCliente("telefono", e.target.value)} onBlur={() => setTocados((t) => ({ ...t, telefono: true }))}
                     aria-invalid={!!mostrarError("telefono")} aria-describedby="ayuda-telefono error-telefono" />
                   <span id="ayuda-telefono" className="mt-2 block text-xs leading-6 text-muted">Usá el código de país. Ejemplo: +54 9 11 1234 5678.</span>
@@ -353,11 +346,19 @@ export function FormularioReserva({ servicios, barberos, fechas, servicioInicial
             </Paso>
           )}
 
-          <div className="booking-navigation">
+          <div className="booking-footer">
+            <details className="booking-mobile-disclosure">
+              <summary className="booking-mobile-toggle">Ver resumen <span className="font-semibold">{formatearPrecio(cotizacion?.totalPrice ?? totalEstimado.price)} · {formatearDuracion(cotizacion?.totalDurationMin ?? totalEstimado.durationMin)}</span></summary>
+              <ResumenReserva movil servicios={servicios.filter((s) => serviceIds.includes(s.id)).map((s) => s.name)}
+                barbero={nombreBarberoResumen} fecha={fecha} inicio={slot?.startsAt}
+                precio={cotizacion?.totalPrice ?? totalEstimado.price} duracion={cotizacion?.totalDurationMin ?? totalEstimado.durationMin} zona={cotizacion?.timeZone} />
+            </details>
+            <div className="booking-navigation">
             <Button variant="secondary" className="public-secondary" disabled={pasoActual === 1 || enviando} onClick={() => irPaso(pasoActual - 1)}>← Anterior</Button>
             {pasoActual < 5
               ? <Button key="siguiente" className="public-primary" disabled={!puedeAvanzar || enviando} onClick={(evento) => { evento.preventDefault(); avanzar(); }}>Siguiente →</Button>
               : <Button key="confirmar" type="submit" className="public-primary" disabled={enviando || !slot || !cotizacion} aria-busy={enviando}>{enviando ? "Confirmando…" : "Confirmar reserva"}</Button>}
+            </div>
           </div>
           <p className="px-5 pb-5 text-center text-xs leading-6 text-muted">La reserva se confirma únicamente cuando veas la pantalla de confirmación.</p>
         </div>

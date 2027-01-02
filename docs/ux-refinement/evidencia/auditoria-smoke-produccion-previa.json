@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://barberos-web-alpha.vercel.app/",
+    "status": 200,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://barberos-web-alpha.vercel.app/servicios",
+    "status": 200,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://barberos-web-alpha.vercel.app/barberos",
+    "status": 200,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://barberos-web-alpha.vercel.app/reservar",
+    "status": 200,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://barberos-web-alpha.vercel.app/panel/login",
+    "status": 200,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://barberos-web-alpha.vercel.app/api/services",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "count": 4
+  },
+  {
+    "url": "https://barberos-web-alpha.vercel.app/api/barbers",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "count": 4
+  },
+  {
+    "url": "https://barberos-api-oese.onrender.com/api/health",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "health": {
+      "status": "OK",
+      "db": "connected"
+    }
+  }
+]

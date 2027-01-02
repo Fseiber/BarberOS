@@ -1,0 +1,85 @@
+Health: HTTP 200
+Catálogo inicial: HTTP 200
+nombre ausente: HTTP 400
+nombre vacío: HTTP 400
+nombre demasiado largo: HTTP 400
+nombre con NUL: HTTP 400
+descripción demasiado larga: HTTP 400
+descripción con NUL: HTTP 400
+precio ausente: HTTP 400
+precio negativo: HTTP 400
+precio numérico JSON: HTTP 400
+precio con tres decimales: HTTP 400
+precio fuera de Decimal(10,2): HTTP 400
+precio con exponente: HTTP 400
+precio con coma: HTTP 400
+precio vacío: HTTP 400
+precio null: HTTP 400
+duración cero: HTTP 400
+duración negativa: HTTP 400
+duración fraccionaria: HTTP 400
+duración como texto: HTTP 400
+duración fuera de INTEGER: HTTP 400
+campo desconocido: HTTP 400
+JSON inválido de servicios: HTTP 400
+Cuerpo mayor a 16kb: HTTP 413
+Charset no soportado: HTTP 415
+UUID inválido GET: HTTP 400
+Servicio inexistente GET: HTTP 404
+UUID inválido PATCH: HTTP 400
+Servicio inexistente PATCH: HTTP 404
+UUID inválido DELETE: HTTP 400
+Servicio inexistente DELETE: HTTP 404
+Paginación inválida ?limite=101: HTTP 400
+Paginación inválida ?pagina=0: HTTP 400
+Paginación inválida ?limite=1.5: HTTP 400
+Paginación inválida ?active=false: HTTP 400
+Crear servicio decimal: HTTP 201
+Servicio activo público por ID: HTTP 200
+Catálogo activo sin token: HTTP 200
+Crear servicio gratuito: HTTP 201
+Crear precio máximo: HTTP 201
+Nombre duplicado: HTTP 409
+Consultar servicio: HTTP 200
+Listar servicios: HTTP 200
+Paginación válida: HTTP 200
+PATCH vacío: HTTP 400
+PATCH precio inválido: HTTP 400
+PATCH duración inválida: HTTP 400
+PATCH nombre inválido: HTTP 400
+PATCH campo no permitido: HTTP 400
+PATCH nombre duplicado: HTTP 409
+Actualizar servicio: HTTP 200
+Consultar cambios: HTTP 200
+Baja lógica: HTTP 204
+Baja lógica: HTTP 204
+Baja lógica: HTTP 204
+Consultar servicio desactivado: HTTP 404
+Actualizar servicio desactivado: HTTP 404
+Repetir baja: HTTP 404
+Catálogo tras bajas: HTTP 200
+Usuarios: UUID inválido: HTTP 400
+Usuarios: JSON inválido: HTTP 400
+Usuarios: body inválido: HTTP 400
+Usuarios: cuerpo grande: HTTP 413
+Usuarios: charset inválido: HTTP 415
+Usuarios: crear: HTTP 201
+Usuarios: email duplicado: HTTP 409
+Usuarios: listar: HTTP 200
+Usuarios: consultar: HTTP 200
+Usuarios: actualizar: HTTP 200
+Usuarios: PATCH vacío: HTTP 400
+Usuarios: baja lógica: HTTP 204
+Usuarios: consultar desactivado: HTTP 404
+Peticiones HTTP verificadas: 73
+Persistencia decimal exacta, bajas lógicas y datos preexistentes: OK
+Datos nuevos conservados: 3 servicios y 1 usuario, todos desactivados
+✔ CRUD de servicios y regresión de usuarios contra la base local (2922.2703ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3206.2251

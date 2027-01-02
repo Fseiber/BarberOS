@@ -1,0 +1,46 @@
+# Archivos de implementación y pruebas
+
+Comparación con d0426bf. Las evidencias y este informe se encuentran en docs/ux-refinement.
+
+- `Frontend/scripts/check-ux.ps1`
+- `Frontend/src/app/barberos/page.tsx`
+- `Frontend/src/app/fonts/Archivo-OFL.txt`
+- `Frontend/src/app/fonts/Archivo.woff2`
+- `Frontend/src/app/fonts/BodoniModa-OFL.txt`
+- `Frontend/src/app/fonts/BodoniModa.woff2`
+- `Frontend/src/app/fonts/README.md`
+- `Frontend/src/app/globals.css`
+- `Frontend/src/app/layout.tsx`
+- `Frontend/src/app/page.tsx`
+- `Frontend/src/app/servicios/page.tsx`
+- `Frontend/src/components/barbers/AvatarBarbero.tsx`
+- `Frontend/src/components/barbers/BarberCard.tsx`
+- `Frontend/src/components/panel/Agenda.tsx`
+- `Frontend/src/components/panel/BarberosPanel.tsx`
+- `Frontend/src/components/panel/CalendarioSemana.tsx`
+- `Frontend/src/components/panel/CuentaCliente.tsx`
+- `Frontend/src/components/panel/FormularioLogin.tsx`
+- `Frontend/src/components/panel/FormularioRegistro.tsx`
+- `Frontend/src/components/panel/HorariosPanel.tsx`
+- `Frontend/src/components/panel/NuevoTurno.tsx`
+- `Frontend/src/components/panel/ServiciosPanel.tsx`
+- `Frontend/src/components/panel/TurnoPanel.tsx`
+- `Frontend/src/components/reservas/FormularioReserva.tsx`
+- `Frontend/src/components/reservas/GestionReserva.tsx`
+- `Frontend/src/components/reservas/Paso.tsx`
+- `Frontend/src/components/reservas/ProgresoReserva.tsx`
+- `Frontend/src/components/reservas/ResumenReserva.tsx`
+- `Frontend/src/components/services/ServiceCard.tsx`
+- `Frontend/src/components/ui/Button.tsx`
+- `Frontend/src/components/ui/CampoPassword.tsx`
+- `Frontend/src/components/ui/EtiquetaEstado.tsx`
+- `Frontend/src/components/ui/MensajeError.tsx`
+- `Frontend/src/components/ui/SectionTitle.tsx`
+- `Frontend/src/lib/mensajes-ux.ts`
+- `Frontend/tests/barberos-baja.test.cjs`
+- `Frontend/tests/catalogo-profesionales.test.cjs`
+- `Frontend/tests/helpers/dom-sesion.cjs`
+- `Frontend/tests/horarios-android.test.cjs`
+- `Frontend/tests/ux-estados.test.cjs`
+- `Frontend/tests/ux-panel.test.cjs`
+- `Frontend/tests/ux-reserva.test.cjs`

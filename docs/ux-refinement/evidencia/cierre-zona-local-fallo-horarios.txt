@@ -1,0 +1,92 @@
+Catálogo de barberos público: HTTP 200
+Agenda propia sin perfil: HTTP 404
+Alta sin token: HTTP 401
+Alta BARBER prohibida: HTTP 403
+UUID inválido: HTTP 400
+Cuenta inexistente: HTTP 400
+CLIENT no elegible: HTTP 409
+Cuenta desactivada no elegible: HTTP 409
+Nombre vacío: HTTP 400
+Crear perfil BARBER: HTTP 201
+Crear perfil ADMIN: HTTP 201
+Crear segundo perfil: HTTP 201
+Perfil duplicado: HTTP 409
+Consultar perfil público: HTTP 200
+Editar perfil: HTTP 200
+PATCH perfil vacío: HTTP 400
+No cambiar usuario del perfil: HTTP 400
+Lista administrativa: HTTP 200
+Lista administrativa sin token: HTTP 401
+Lista administrativa BARBER: HTTP 403
+Crear servicio de prueba: HTTP 201
+Crear servicio largo: HTTP 201
+Crear servicio a desactivar: HTTP 201
+Desactivar servicio ficticio: HTTP 204
+Asignaciones duplicadas: HTTP 400
+Asignación inexistente: HTTP 400
+Asignación inactiva: HTTP 400
+Asignar servicios: HTTP 200
+Servicios por barbero públicos: HTTP 200
+Retirar asignación lógicamente: HTTP 200
+Reactivar sin duplicar: HTTP 200
+Consultar jornada inicial: HTTP 200
+Guardar jornada partida: HTTP 200
+BARBER consulta su agenda: HTTP 200
+BARBER no consulta otro perfil: HTTP 403
+BARBER no cambia horarios: HTTP 403
+Agenda privada sin token: HTTP 401
+No inyectar otro usuario en agenda propia: HTTP 400
+Semana superpuesta: HTTP 400
+Semana invertida: HTTP 400
+Sin versión: HTTP 400
+Semana concurrente A: HTTP 200
+Semana concurrente B: HTTP 409
+Consultar versión vigente: HTTP 200
+Restaurar jornada de prueba: HTTP 200
+Disponibilidad pública partida: HTTP 200
+Día libre semanal: HTTP 200
+Servicio no asignado: HTTP 404
+Fecha inválida: HTTP 400
+Rango demasiado grande: HTTP 400
+Bloqueo sin zona: HTTP 400
+Bloqueo invertido: HTTP 400
+Bloqueo parcial: HTTP 201
+Disponibilidad descuenta bloqueo: HTTP 200
+Editar bloqueo: HTTP 200
+No editar bloqueo ajeno: HTTP 404
+Listar bloqueos ADMIN: HTTP 200
+Bloqueos privados sin token: HTTP 401
+BARBER no administra bloqueos: HTTP 403
+Día libre completo: HTTP 201
+✖ Barberos, jornadas, bloqueos, concurrencia y disponibilidad (2253.8139ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2566.8096
+
+✖ failing tests:
+
+test at tests\barbers-schedules.integration.test.cjs:10:1
+✖ Barberos, jornadas, bloqueos, concurrencia y disponibilidad (2253.8139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '2027-01-04T06:00:00.000Z'
+  - '2027-01-04T03:00:00.000Z'
+                 ^
+
+      at TestContext.<anonymous> (C:\Users\Seiber\Documents\barOS\BarberOS\Backend\tests\barbers-schedules.integration.test.cjs:165:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2027-01-04T06:00:00.000Z',
+    expected: '2027-01-04T03:00:00.000Z',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

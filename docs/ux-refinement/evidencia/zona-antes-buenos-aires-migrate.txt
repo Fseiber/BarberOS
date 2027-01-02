@@ -1,0 +1,25 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "barberos", schema "public" at "127.0.0.1:3546"
+
+4 migrations found in prisma/migrations
+
+Applying migration `20261108213407_create_users_and_roles`
+Applying migration `20261108215038_create_services`
+Applying migration `20261202000000_add_barbers_schedules`
+Applying migration `20261202010000_add_appointments`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261108213407_create_users_and_roles/
+    └─ migration.sql
+  └─ 20261108215038_create_services/
+    └─ migration.sql
+  └─ 20261202000000_add_barbers_schedules/
+    └─ migration.sql
+  └─ 20261202010000_add_appointments/
+    └─ migration.sql
+
+All migrations have been successfully applied.

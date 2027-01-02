@@ -1,0 +1,98 @@
+[
+  {
+    "route": "agenda",
+    "width": 360,
+    "content": 345,
+    "viewport": 360
+  },
+  {
+    "route": "barberos",
+    "width": 360,
+    "content": 345,
+    "viewport": 360
+  },
+  {
+    "route": "servicios",
+    "width": 360,
+    "content": 345,
+    "viewport": 360
+  },
+  {
+    "route": "horarios",
+    "width": 360,
+    "content": 345,
+    "viewport": 360
+  },
+  {
+    "route": "agenda",
+    "width": 390,
+    "content": 375,
+    "viewport": 390
+  },
+  {
+    "route": "barberos",
+    "width": 390,
+    "content": 375,
+    "viewport": 390
+  },
+  {
+    "route": "servicios",
+    "width": 390,
+    "content": 375,
+    "viewport": 390
+  },
+  {
+    "route": "horarios",
+    "width": 390,
+    "content": 375,
+    "viewport": 390
+  },
+  {
+    "route": "agenda",
+    "width": 768,
+    "content": 753,
+    "viewport": 768
+  },
+  {
+    "route": "barberos",
+    "width": 768,
+    "content": 753,
+    "viewport": 768
+  },
+  {
+    "route": "servicios",
+    "width": 768,
+    "content": 753,
+    "viewport": 768
+  },
+  {
+    "route": "horarios",
+    "width": 768,
+    "content": 753,
+    "viewport": 768
+  },
+  {
+    "route": "agenda",
+    "width": 1440,
+    "content": 1425,
+    "viewport": 1440
+  },
+  {
+    "route": "barberos",
+    "width": 1440,
+    "content": 1425,
+    "viewport": 1440
+  },
+  {
+    "route": "servicios",
+    "width": 1440,
+    "content": 1425,
+    "viewport": 1440
+  },
+  {
+    "route": "horarios",
+    "width": 1440,
+    "content": 1425,
+    "viewport": 1440
+  }
+]
